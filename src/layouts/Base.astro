@@ -26,8 +26,8 @@ const listenEndpoint = (import.meta.env.PUBLIC_LISTEN_ENDPOINT || '').trim();
 const listenKey = (import.meta.env.PUBLIC_LISTEN_API_KEY || '').trim();
 
 /* The widget itself lives in the AfriSpeech/afrilisten repository now, not here,
-   and is served straight off its `main` branch through jsDelivr. */
-const listenWidgetUrl = 'https://cdn.jsdelivr.net/gh/AfriSpeech/afrilisten@main/public/afrilisten.js';
+   and is served from the pinned Africa TTS release through jsDelivr. */
+const listenWidgetUrl = 'https://cdn.jsdelivr.net/gh/AfriSpeech/afrilisten@0e6cba0/public/afrilisten.js';
 ---
 
 <!doctype html>
