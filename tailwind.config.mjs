@@ -17,6 +17,7 @@ export default {
           700: '#2D6A4F',
           800: '#1B4332',
           900: '#081C15',
+          950: '#04120C',
         },
         // Text scale — near-black with a green cast.
         neutral: {
@@ -71,7 +72,7 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['Geist Variable', 'Geist', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
         mono: ['Geist Mono Variable', 'Geist Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       borderRadius: {

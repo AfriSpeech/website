@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import Navigation from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Base title="Africa-G2P" description="Multilingual grapheme-to-phoneme conversion and phoneme-aware tokenisation for African languages and English.">
+  <Navigation slot="nav" />
+
+  <section class="bg-white border-b border-neutral-200 pt-20 pb-14 sm:pt-24 sm:pb-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-4">Flagship / Phonetics</p>
+      <h1 class="text-3xl sm:text-4xl font-bold text-forest-800 tracking-tight mb-4">Africa-G2P</h1>
+      <p class="max-w-2xl text-lg text-ink-500 leading-relaxed">
+        Grapheme-to-phoneme conversion and phoneme-aware tokenisation for African languages and English,
+        with an IPA word-level lexicon for audible, readable transcriptions.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-neutral-50 border-b border-neutral-200 py-14 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-3 gap-10">
+      <div class="lg:col-span-2">
+        <h2 class="text-2xl font-bold text-forest-800 mb-4">Text to sound, language by language</h2>
+        <p class="text-ink-600 leading-relaxed mb-4">
+          Africa-G2P maps written text to phonemes while preserving orthography and handling the mixed Latin,
+          Arabic and other scripts used across African languages. It produces readable IPA transcriptions,
+          phoneme IDs for text-to-speech front ends, and phoneme-aware tokens for language models.
+        </p>
+        <p class="text-ink-600 leading-relaxed mb-6">
+          Built as open source tooling with a Google Colab notebook and a Hugging Face space, so it can be
+          tested without setting up an environment.
+        </p>
+        <div class="flex flex-wrap gap-5 text-sm font-semibold">
+          <a href="https://github.com/AfriSpeech/africa-g2p" target="_blank" rel="noopener" class="text-forest-700 hover:underline underline-offset-4">GitHub &rarr;</a>
+          <a href="https://huggingface.co/spaces/AfriSpeech/g2p-demo" target="_blank" rel="noopener" class="text-forest-700 hover:underline underline-offset-4">Live demo &rarr;</a>
+          <a href="mailto:michseth@afrispeech.org" class="text-forest-700 hover:underline underline-offset-4">Contact &rarr;</a>
+        </div>
+      </div>
+      <aside class="bg-white border border-neutral-200 rounded-md p-6 h-fit">
+        <p class="font-mono text-xs text-forest-600 mb-4">At a glance</p>
+        <dl class="space-y-4 text-sm">
+          <div><dt class="text-ink-500">Coverage</dt><dd class="font-semibold text-forest-800">African languages + English</dd></div>
+          <div><dt class="text-ink-500">Output</dt><dd class="font-semibold text-forest-800">IPA, phoneme IDs, tokens</dd></div>
+          <div><dt class="text-ink-500">Try it</dt><dd class="font-semibold text-forest-800">Colab + HF Space</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="bg-white py-14 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="p-6 border border-neutral-200 rounded-md">
+        <h3 class="font-semibold text-forest-800 mb-2">For TTS</h3>
+        <p class="text-sm text-ink-600 leading-relaxed">Front-end phoneme conversion for multilingual speech synthesis.</p>
+      </div>
+      <div class="p-6 border border-neutral-200 rounded-md">
+        <h3 class="font-semibold text-forest-800 mb-2">For LLMs</h3>
+        <p class="text-sm text-ink-600 leading-relaxed">Phoneme-aware tokenisation that makes scripts more consistent.</p>
+      </div>
+      <div class="p-6 border border-neutral-200 rounded-md">
+        <h3 class="font-semibold text-forest-800 mb-2">For people</h3>
+        <p class="text-sm text-ink-600 leading-relaxed">IPA transcriptions that make African text audible and readable.</p>
+      </div>
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+</Base>

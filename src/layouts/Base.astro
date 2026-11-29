@@ -36,6 +36,9 @@ const listenWidgetUrl = 'https://cdn.jsdelivr.net/gh/AfriSpeech/afrilisten@main/
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
     <meta name="generator" content={Astro.generator} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
 
@@ -64,7 +67,7 @@ const listenWidgetUrl = 'https://cdn.jsdelivr.net/gh/AfriSpeech/afrilisten@main/
       />
     )}
   </head>
-  <body class="bg-paper text-ink-500 font-sans antialiased">
+  <body id="top" class="bg-white text-ink-600 font-sans antialiased">
     <slot name="nav" />
     <main>
       <slot />
@@ -80,11 +83,11 @@ const listenWidgetUrl = 'https://cdn.jsdelivr.net/gh/AfriSpeech/afrilisten@main/
 
   @layer base {
     html { color-scheme: light; scroll-behavior: smooth; }
-    body { font-size: 16px; line-height: 1.65; background: #FAFAFA; overflow-x: clip; }
+    body { font-size: 16px; line-height: 1.65; background: #FFFFFF; overflow-x: clip; }
     ::selection { background: rgba(82, 183, 136, 0.3); color: #0A281A; }
 
     h1, h2, h3, h4, h5, h6 {
-      color: #343B36;
+      color: #1B4332;
       font-weight: 700;
       margin-top: 0;
     }

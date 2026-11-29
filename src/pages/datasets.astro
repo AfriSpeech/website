@@ -2,136 +2,80 @@
 import Base from '../layouts/Base.astro';
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
-import DatasetCard from '../components/DatasetCard.astro';
 
 const datasets = [
   {
-    name: 'Africa Corpus',
-    description: 'Monolingual and parallel text data for 693 African languages. The largest African language corpus on HuggingFace.',
-    rows: '16.6M',
-    languages: '276',
-    downloads: 285,
-    href: 'https://huggingface.co/datasets/AfriSpeech/africa-corpus',
-    tags: ['Parallel', 'Monolingual', 'Text'],
+    name: 'Africa Papers',
+    description: 'Pan-African academic knowledge corpus: peer-reviewed research, preprints, agricultural manuals and scientific literature produced in and about Africa.',
+    stats: '844,807 papers · 10.15B tokens · all 54 African countries',
+    href: 'https://huggingface.co/datasets/AfriSpeech/africa-papers',
+    license: 'CC-BY-4.0',
   },
   {
-    name: 'African Speech IPA',
-    description: 'Audio paired with IPA phoneme transcriptions for 934 African languages. Used for training CTC phoneme recognisers.',
-    rows: '776K',
-    languages: '934',
-    downloads: 723,
-    href: 'https://huggingface.co/datasets/AfriSpeech/african-speech-ipa',
-    tags: ['Speech', 'IPA', 'Phonemes'],
+    name: 'Africa MT Corpus',
+    description: 'Large-scale parallel translation data for African languages, released as small and large collections for research and model training.',
+    stats: 'Small + large collections · multilingual parallel text',
+    href: 'https://huggingface.co/datasets?search=africa-mt-corpus&author=AfriSpeech',
+    license: 'CC-BY-NC-4.0 (large)',
   },
   {
-    name: 'African Speech Public v1',
-    description: 'Public release of African speech data covering multiple languages and recording conditions.',
-    rows: '779K',
-    languages: '195',
-    downloads: 227,
-    href: 'https://huggingface.co/datasets/AfriSpeech/african-speech-public_v1',
-    tags: ['Speech', 'Public'],
+    name: 'Africa Nouns',
+    description: 'Multilingual noun phrases derived from Africa Papers and AfriNews, with country-level subsets for domain-aware vocabulary.',
+    stats: '2.78M English + 2.81M French noun phrases · 56 country subsets',
+    href: 'https://huggingface.co/datasets/AfriSpeech/africa-nouns',
+    license: 'CC-BY-4.0',
   },
   {
-    name: 'GRN African Speech',
-    description: 'Speech data from GRN (Global Recordings Network) covering over 1,000 African language communities.',
-    rows: '739K',
-    languages: '86',
-    downloads: 84,
-    href: 'https://huggingface.co/datasets/AfriSpeech/grn-african-speech',
-    tags: ['Speech', 'GRN', 'Religious'],
-  },
-  {
-    name: 'Open Bible Speech African',
-    description: 'Bible audio recordings in African languages from YouVersion. Widely used for ASR and TTS training.',
-    rows: '553K',
-    languages: '1.09K',
-    downloads: 1495,
-    href: 'https://huggingface.co/datasets/AfriSpeech/open-bible-speech-african',
-    tags: ['Speech', 'Bible', 'YouVersion'],
-  },
-  {
-    name: 'African Transcribed Speech (Monolingual)',
-    description: 'Transcribed speech data in monolingual format for training speech recognition models.',
-    rows: '552K',
-    languages: '113',
-    downloads: 116,
-    href: 'https://huggingface.co/datasets/AfriSpeech/african-transcribed-speech-monolingual',
-    tags: ['Speech', 'Transcribed', 'ASR'],
-  },
-  {
-    name: 'African Transcribed Speech (Parallel)',
-    description: 'Parallel transcribed speech data for multilingual and cross-lingual speech research.',
-    rows: '53',
-    languages: 'Multiple',
-    downloads: 55,
-    href: 'https://huggingface.co/datasets/AfriSpeech/african-transcribed-speech-parallel',
-    tags: ['Speech', 'Parallel', 'Multilingual'],
-  },
-  {
-    name: 'YouVersion African Speech',
-    description: 'Speech data extracted from YouVersion Bible audio across African languages.',
-    rows: '98.9K',
-    languages: '104',
-    downloads: 103,
-    href: 'https://huggingface.co/datasets/AfriSpeech/youversion-african-speech',
-    tags: ['Speech', 'YouVersion', 'Bible'],
+    name: 'AfriNews',
+    description: 'Cleaned news articles from African outlets, organised by country for language research and information extraction.',
+    stats: '5,073,027 articles · 230+ outlets · 47 countries',
+    href: 'https://huggingface.co/datasets/AfriSpeech/afrinews',
+    license: 'CC-BY-4.0',
   },
 ];
 ---
 
-<Base title="Datasets" description="Open speech and text datasets for African languages. Freely available on HuggingFace." listen>
+<Base title="Flagship Datasets" description="AfriSpeech flagship datasets: Africa Papers, Africa MT Corpus, Africa Nouns and AfriNews.">
   <Navigation slot="nav" />
 
-  <section class="pt-24 pb-16 sm:pt-28 sm:pb-20 bg-mist">
-    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl">
-        <h1 class="text-3xl sm:text-4xl font-bold text-neutral-900 tracking-tight mb-4">Datasets</h1>
-        <p class="text-lg text-neutral-600 leading-relaxed">
-          Curated speech and text datasets covering hundreds of African languages. All datasets are freely available on HuggingFace.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="py-16 sm:py-20 bg-paper">
-    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {datasets.map(ds => (
-          <DatasetCard {...ds} />
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="py-16 sm:py-20 bg-mist">
-    <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 class="text-2xl font-semibold text-neutral-900 tracking-tight mb-4">All Datasets on HuggingFace</h2>
-      <p class="text-neutral-600 mb-6 max-w-lg mx-auto text-base">
-        Browse all 8 AfriSpeech datasets directly on HuggingFace.
+  <section class="bg-white border-b border-neutral-200 pt-20 pb-14 sm:pt-24 sm:pb-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-4">Flagship datasets</p>
+      <h1 class="text-3xl sm:text-4xl font-bold text-forest-800 tracking-tight mb-4">The data behind the work</h1>
+      <p class="max-w-2xl text-lg text-ink-500 leading-relaxed">
+        Four collections power much of AfriSpeech's research: African academic papers, multilingual
+        translation data, noun phrases, and news from across the continent.
       </p>
-      <a href="https://huggingface.co/AfriSpeech" target="_blank" rel="noopener" class="inline-flex items-center px-8 py-4 rounded-card bg-forest-700 text-white font-bold text-base uppercase hover:bg-forest-800 transition-all hover:-translate-y-1">
-        View on HuggingFace
+    </div>
+  </section>
+
+  <section class="bg-neutral-50 border-b border-neutral-200 py-14 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+      {datasets.map((ds, i) => (
+        <article class="bg-white border border-neutral-200 rounded-md p-6">
+          <p class="font-mono text-xs text-forest-600 mb-2">{String(i + 1).padStart(2, '0')} / Dataset</p>
+          <h2 class="text-xl font-bold text-forest-800 mb-3">{ds.name}</h2>
+          <p class="text-ink-600 leading-relaxed mb-4">{ds.description}</p>
+          <p class="text-sm font-medium text-forest-700 mb-5">{ds.stats}</p>
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold">
+            <a href={ds.href} target="_blank" rel="noopener" class="text-forest-700 hover:underline underline-offset-4">Hugging Face &rarr;</a>
+            <span class="text-ink-500 font-normal">{ds.license}</span>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-white py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-ink-600 mb-4">
+        Looking for the full catalogue, including speech and OCR datasets?
+      </p>
+      <a href="https://huggingface.co/AfriSpeech" target="_blank" rel="noopener" class="inline-flex items-center px-5 py-2.5 rounded-full border border-neutral-300 text-ink-700 text-sm font-semibold hover:bg-neutral-50 transition-colors">
+        Browse all datasets on Hugging Face &rarr;
       </a>
     </div>
   </section>
 
   <Footer slot="footer" />
 </Base>
-
-<script>
-  (async () => {
-    try {
-      const r = await fetch('https://huggingface.co/api/datasets?author=AfriSpeech&limit=50');
-      const list = await r.json();
-      const map = {};
-      list.forEach(d => { map[d.id] = d.downloads; });
-      document.querySelectorAll('[data-hf]').forEach(el => {
-        const n = map[el.dataset.hf];
-        if (n == null) return;
-        const span = el.querySelector('.download-count');
-        if (span) span.textContent = n.toLocaleString();
-      });
-    } catch (e) {}
-  })();
-</script>

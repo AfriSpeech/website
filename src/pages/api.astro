@@ -1,0 +1,168 @@
+---
+import Base from '../layouts/Base.astro';
+import Navigation from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
+
+const bundles = [
+  { requests: '2,500,000', price: '$9,999', hour: '$1.80' },
+  { requests: '5,000,000', price: '$17,998', hour: '$1.62' },
+  { requests: '7,500,000', price: '$25,497', hour: '$1.53' },
+  { requests: '10,000,000', price: '$31,997', hour: '$1.44' },
+];
+
+const benefits = [
+  'Dedicated setup and service, with your own GPU resources — never shared',
+  'Use your bundle over 20 months, at your own pace',
+  'Deployment customised to your usage and integration needs',
+  'All 92 languages in every bundle',
+  'API keys, a usage dashboard and a usage report',
+  'Audio in Opus and MP3',
+  'Email support',
+];
+
+const requestRules = [
+  'One request is one spoken sentence of up to 120 characters.',
+  'Longer text is split at sentence boundaries into sentences of at most 120 characters. Each sentence is one request.',
+  'One API call can batch up to 10 requests (up to 1,200 characters total).',
+  'Failed requests and errors on our side do not count.',
+];
+
+const terms = [
+  ['Who can use it', 'NGOs, government bodies, universities, schools, broadcasters, community organisations and companies. Every project gets a dedicated setup, shaped around your usage and integration needs.'],
+  ['Billing', 'Pay as you go. Buy bundles in advance by bank transfer, mobile money or card.'],
+  ['Legal form', 'Registered in Malawi as a company limited by guarantee.'],
+  ['Contract', 'No subscription. Buy a bundle when you need one and use it at your own pace.'],
+  ['Running out', 'Buy another bundle at any time. Unused requests stay in your account.'],
+  ['Validity', 'Each bundle is valid for 20 months from purchase. Use requests at your own pace in any of the 92 languages; unused requests expire at the end of the 20 months.'],
+  ['Price changes', 'Prices are fixed for 12 months. Any change is announced 60 days ahead.'],
+  ['Start small', 'Buy the smallest bundle to run a test batch before you go live.'],
+];
+---
+
+<Base title="Dedicated Text-to-Speech API" description="Dedicated API and support for deploying Africa-TTS. Pay-as-you-go bundles from 2.5 million requests, valid for 20 months.">
+  <Navigation slot="nav" />
+
+  <section class="bg-white border-b border-neutral-200 pt-20 pb-14 sm:pt-24 sm:pb-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-4">Hosted Africa-TTS</p>
+      <h1 class="max-w-3xl text-3xl sm:text-4xl font-bold text-forest-800 tracking-tight leading-tight mb-4">
+        Dedicated Text-to-Speech API for African Languages
+      </h1>
+      <p class="max-w-2xl text-lg text-ink-500 leading-relaxed">
+        Dedicated API and support for deploying Africa-TTS — Africa's top open-source
+        text-to-speech model.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-neutral-50 border-b border-neutral-200 py-14 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl font-bold text-forest-800 mb-6">What you get</h2>
+      <p class="max-w-3xl text-ink-600 leading-relaxed mb-8">
+        A hosted text-to-speech API for 92 African languages. Every project gets its own dedicated
+        deployment, service and GPU resources — nothing is shared. You buy a bundle of requests at
+        one published price, and we shape the deployment around how you use it. No subscription, no
+        monthly commitment.
+      </p>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-3 max-w-4xl">
+        {benefits.map(item => (
+          <li class="flex gap-3 text-sm text-ink-600">
+            <span class="mt-2 w-1.5 h-1.5 rounded-full bg-forest-500 shrink-0"></span>
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="max-w-3xl text-sm text-ink-500 mt-8 leading-relaxed">
+        The model is open source. Teams with their own GPUs can run it themselves for free. This
+        service is for projects that want it hosted and ready to use.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-white py-14 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-2">Pay as you go</p>
+      <h2 class="text-2xl font-bold text-forest-800 mb-8">Dedicated API service pricing</h2>
+
+      <div class="overflow-x-auto max-w-3xl border border-neutral-200 rounded-md">
+        <table class="w-full text-sm border-collapse">
+          <thead>
+            <tr class="bg-forest-800 text-white">
+              <th class="text-left font-semibold px-5 py-3">Requests</th>
+              <th class="text-right font-semibold px-5 py-3">Price (USD)</th>
+              <th class="text-right font-semibold px-5 py-3">Per hour of audio</th>
+            </tr>
+          </thead>
+          <tbody>
+            {bundles.map((bundle, i) => (
+              <tr class={i % 2 === 0 ? 'bg-white' : 'bg-neutral-50'}>
+                <td class="px-5 py-3 border-t border-neutral-200 text-ink-700">{bundle.requests}</td>
+                <td class="px-5 py-3 border-t border-neutral-200 text-right font-semibold text-ink-700">{bundle.price}</td>
+                <td class="px-5 py-3 border-t border-neutral-200 text-right text-ink-600">{bundle.hour}</td>
+              </tr>
+            ))}
+            <tr class="bg-white">
+              <td class="px-5 py-3 border-t border-neutral-200 text-ink-700">More than 10,000,000</td>
+              <td class="px-5 py-3 border-t border-neutral-200 text-right font-semibold text-forest-700" colspan="2">Contact us</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="max-w-3xl text-sm text-ink-500 mt-6 leading-relaxed">
+        Larger bundles cost less per hour of audio. Audio hours are estimated from an average
+        sentence of 120 characters at 15 characters per second — about 450 requests per hour.
+        The 2.5M-request bundle covers about 670 full textbooks of 450,000 characters each. Buy
+        more bundles whenever you need them; there is no monthly limit.
+      </p>
+      <p class="max-w-3xl text-sm text-ink-600 mt-4 leading-relaxed">
+        <span class="font-semibold text-forest-800">Need more than 10,000,000 requests?</span>
+        Contact us for a quote. We price larger projects the same way: GPU capacity for your
+        volume plus our team and running costs.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-neutral-50 border-y border-neutral-200 py-14 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl font-bold text-forest-800 mb-6">What counts as a request</h2>
+      <ul class="max-w-3xl space-y-3">
+        {requestRules.map(item => (
+          <li class="flex gap-3 text-ink-600 leading-relaxed">
+            <span class="mt-2.5 w-1.5 h-1.5 rounded-full bg-forest-500 shrink-0"></span>
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-white py-14 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl font-bold text-forest-800 mb-8">Terms</h2>
+      <dl class="max-w-4xl divide-y divide-neutral-200 border-t border-neutral-200">
+        {terms.map(([label, body]) => (
+          <div class="grid grid-cols-1 sm:grid-cols-[180px_1fr] gap-2 sm:gap-6 py-4">
+            <dt class="font-semibold text-forest-800 text-sm">{label}</dt>
+            <dd class="text-ink-600 text-sm leading-relaxed">{body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="bg-forest-900 text-white py-14 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl font-bold mb-3">Get started</h2>
+      <p class="max-w-2xl text-white/80 leading-relaxed mb-6">
+        Tell us your project, your languages and the number of requests you expect. We agree the
+        deployment, set up your API keys and run a test batch before you go live.
+      </p>
+      <a href="mailto:michseth@afrispeech.org" class="inline-flex items-center px-5 py-2.5 rounded-full bg-white text-forest-800 text-sm font-semibold hover:bg-forest-50 transition-colors">
+        michseth@afrispeech.org
+      </a>
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+</Base>

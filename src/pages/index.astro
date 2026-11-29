@@ -2,304 +2,165 @@
 import Base from '../layouts/Base.astro';
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
-import FeatureCard from '../components/FeatureCard.astro';
-import SpeechIdDemo from '../components/SpeechIdDemo.astro';
-import HeroWave from '../components/HeroWave.astro';
-import { getTraffic } from '../lib/github-traffic.mjs';
-import models from '../data/models.json';
-
-const traffic = await getTraffic();
-const featured = models.find(m => m.featured) || models[0];
 ---
 
-<Base title="AfriSpeech | Open-source NLP for Africa" appendSiteName={false} listen>
+<Base title="AfriSpeech | Open-source speech for African languages" appendSiteName={false} description="Africa-TTS and Africa-G2P: open-source text-to-speech and grapheme-to-phoneme tools for African languages, with a dedicated hosted API.">
   <Navigation slot="nav" />
 
-  <!-- Hero -->
-  <section class="relative bg-paper overflow-hidden">
-    <div class="container mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-36 lg:pb-28 relative z-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 xl:gap-12 items-center">
-        <div class="lg:col-span-7 xl:col-span-7 max-w-2xl">
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-neutral-900 tracking-tight leading-[1.05] mb-6">
-            Every African language deserves representation in AI
-          </h1>
-
-          <p class="text-lg sm:text-xl text-neutral-600 max-w-2xl mb-10 leading-relaxed">
-            Open-source NLP models, datasets, and tools built for African languages.
-            Try our demos right here, or dive into our research.
-          </p>
-
-          <div class="flex flex-col sm:flex-row items-start gap-3">
-            <a href="/models" class="inline-flex items-center px-5 py-2.5 rounded-md bg-forest-700 text-white text-sm font-semibold hover:bg-forest-800 transition-colors">
-              Try Live Demos
-            </a>
-            <a href="/datasets" class="inline-flex items-center px-5 py-2.5 rounded-md border border-neutral-300 text-neutral-700 text-sm font-semibold hover:bg-neutral-100 transition-colors">
-              Explore Datasets
-            </a>
-          </div>
-        </div>
-
-        <div class="hidden lg:flex lg:col-span-5 xl:col-span-5 items-center justify-center lg:justify-end">
-          <HeroWave />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Stats -->
-  <section class="bg-paper border-y border-neutral-200 py-12">
-    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-        <a href="/projects" class="group block">
-          <div class="text-3xl sm:text-4xl font-semibold text-neutral-900 mb-1 transition-colors tracking-tight">2,264</div>
-          <div class="text-sm text-neutral-900 transition-colors">Languages Supported</div>
+  <section class="bg-white border-b border-neutral-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-20 sm:pt-28 sm:pb-24">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-4">AfriSpeech / Malawi</p>
+      <h1 class="max-w-3xl text-4xl sm:text-5xl font-bold text-forest-800 tracking-tight leading-[1.1] mb-6">
+        Open-source speech tools for African languages
+      </h1>
+      <p class="max-w-2xl text-lg text-ink-500 leading-relaxed mb-8">
+        We build the language infrastructure that others can build on. Our flagship work is
+        <a href="/africa-tts" class="text-forest-700 font-medium underline-offset-4 hover:underline">Africa-TTS</a>
+        and
+        <a href="/africa-g2p" class="text-forest-700 font-medium underline-offset-4 hover:underline">Africa-G2P</a>
+        — open, practical, and made for real African text and speech.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a href="/africa-tts" class="inline-flex items-center px-5 py-2.5 rounded-full bg-forest-700 text-white text-sm font-semibold hover:bg-forest-800 transition-colors">
+          Explore Africa-TTS
         </a>
-        <a href="/datasets" class="group block">
-          <div class="text-3xl sm:text-4xl font-semibold text-neutral-900 mb-1 transition-colors tracking-tight"><span data-dataset-downloads>3,088</span></div>
-          <div class="text-sm text-neutral-900 transition-colors">Dataset Downloads</div>
-        </a>
-        <a href="/models" class="group block">
-          <div class="text-3xl sm:text-4xl font-semibold text-neutral-900 mb-1 transition-colors tracking-tight"><span data-model-downloads>1,226</span></div>
-          <div class="text-sm text-neutral-900 transition-colors">Model Downloads</div>
-        </a>
-        <a href="https://github.com/AfriSpeech" target="_blank" rel="noopener" class="group block">
-          <div class="text-3xl sm:text-4xl font-semibold text-neutral-900 mb-1 transition-colors tracking-tight"><span data-github-clones>{traffic.clones.toLocaleString()}</span></div>
-          <div class="text-sm text-neutral-900 transition-colors">Project Downloads</div>
+        <a href="/api" class="inline-flex items-center px-5 py-2.5 rounded-full border border-neutral-300 text-ink-700 text-sm font-semibold hover:bg-neutral-50 transition-colors">
+          Hosted API pricing
         </a>
       </div>
     </div>
   </section>
 
-  <!-- What We Do -->
-  <section class="py-20 sm:py-24 bg-paper">
-    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-14">
-        <p class="font-mono text-xs uppercase tracking-widest text-neutral-600 mb-3">What we do</p>
-        <h2 class="text-3xl sm:text-4xl font-bold text-neutral-900 mb-4">Building NLP for Africa</h2>
-        <p class="text-neutral-600 max-w-2xl mx-auto text-base">
-          From speech recognition to phoneme conversion, we create tools that make it easy to work with African languages in NLP.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
-        <FeatureCard
-          icon="globe"
-          title="Language Identification"
-          description="A CPU-friendly language ID model covering 1,386 African languages. It runs on a phone or laptop and requires just 5 seconds of audio."
-        />
-        <FeatureCard
-          icon="database"
-          title="Corpus Builder"
-          description="Tools to access monolingual and parallel data for 693 African languages from multiple sources."
-        />
-        <FeatureCard
-          icon="swap"
-          title="G2P Conversion"
-          description="Rule-based grapheme-to-phoneme conversion for 400+ African languages, converting text to native orthography or IPA."
-        />
-        <FeatureCard
-          icon="folder"
-          title="8 Open Datasets"
-          description="Curated speech and text datasets freely available on HuggingFace, covering hundreds of African languages."
-        />
-      </div>
-    </div>
-  </section>
-
-  <!-- Featured Model -->
-  <section class="py-20 sm:py-24 bg-paper border-y border-neutral-200">
-    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-10">
-        <p class="font-mono text-xs uppercase tracking-widest text-neutral-600 mb-3">Live demo</p>
-        <h2 class="text-3xl sm:text-4xl font-bold text-neutral-900 mb-4">Try It Now</h2>
-        <p class="text-neutral-600 max-w-2xl mx-auto text-base">
-          {featured.description}
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
-        <div class="lg:col-span-1">
-          <h3 class="text-2xl font-semibold text-neutral-900 tracking-tight mb-3">{featured.title}</h3>
-          <p class="text-sm font-mono text-forest-700 mb-4">{featured.subtitle}</p>
-          <div class="space-y-3 mb-6">
-            {
-              featured.bullets.map(bullet => (
-                <div class="flex items-center gap-3 text-base">
-                  <span class="w-2 h-2 rounded-full bg-forest"></span>
-                  <span class="text-ink-600">{bullet}</span>
-                </div>
-              ))
-            }
-          </div>
-          <div class="flex flex-wrap gap-2 mb-6">
-            {
-              featured.tags.map(tag => (
-                <span class="text-xs px-2.5 py-1 rounded-md border border-neutral-200 bg-neutral-100 text-neutral-600 font-medium">{tag}</span>
-              ))
-            }
-          </div>
-          <div class="flex flex-wrap gap-4">
-            <a href={featured.huggingface} target="_blank" rel="noopener" class="text-base font-bold text-forest-800">HuggingFace &rarr;</a>
-            {featured.github && (
-              <a href={featured.github} target="_blank" rel="noopener" class="text-base font-bold text-neutral-600 hover:text-ink-600">GitHub &rarr;</a>
-            )}
-          </div>
-          <div class="mt-8">
-            <a href={`/models#${featured.id}`} class="text-base font-bold text-forest-800 uppercase">
-              View all models &rarr;
-            </a>
-          </div>
+  <section class="bg-neutral-50 border-b border-neutral-200 py-16 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-end justify-between gap-6 mb-10">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-2">Flagship work</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-forest-800 tracking-tight">Two tools, built to be used</h2>
         </div>
-
-        <div class="lg:col-span-2">
-          {featured.has_demo && <SpeechIdDemo />}
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Featured Datasets -->
-  <section class="py-20 sm:py-24 bg-paper">
-    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-10">
-        <p class="font-mono text-xs uppercase tracking-widest text-neutral-600 mb-3">Open data</p>
-        <h2 class="text-3xl sm:text-4xl font-bold text-neutral-900 mb-4">Open Datasets</h2>
-        <p class="text-neutral-600 max-w-2xl mx-auto text-base">
-          Curated speech and text datasets covering hundreds of African languages, freely available on HuggingFace.
-        </p>
+        <a href="https://github.com/AfriSpeech" target="_blank" rel="noopener" class="hidden sm:inline text-sm font-semibold text-forest-700 hover:underline underline-offset-4">All code on GitHub &rarr;</a>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="p-6 rounded-card border border-mist-200 bg-paper hover:shadow-card-hover transition-all">
-          <h3 class="text-lg font-bold text-neutral-900 mb-2">Africa Corpus</h3>
-          <p class="text-base text-sage mb-3">16.6M rows &middot; 276 languages &middot; Monolingual and parallel data</p>
-          <a href="https://huggingface.co/datasets/AfriSpeech/africa-corpus" target="_blank" rel="noopener" class="text-base font-bold text-forest-800">View Dataset &rarr;</a>
-        </div>
-        <div class="p-6 rounded-card border border-mist-200 bg-paper hover:shadow-card-hover transition-all">
-          <h3 class="text-lg font-bold text-neutral-900 mb-2">African Speech IPA</h3>
-          <p class="text-base text-sage mb-3">776K rows &middot; 934 languages &middot; IPA phoneme transcriptions</p>
-          <a href="https://huggingface.co/datasets/AfriSpeech/african-speech-ipa" target="_blank" rel="noopener" class="text-base font-bold text-forest-800">View Dataset &rarr;</a>
-        </div>
-        <div class="p-6 rounded-card border border-mist-200 bg-paper hover:shadow-card-hover transition-all">
-          <h3 class="text-lg font-bold text-neutral-900 mb-2">Open Bible Speech African</h3>
-          <p class="text-base text-sage mb-3">553K rows &middot; 1.09K likes &middot; Bible audio across African languages</p>
-          <a href="https://huggingface.co/datasets/AfriSpeech/open-bible-speech-african" target="_blank" rel="noopener" class="text-base font-bold text-forest-800">View Dataset &rarr;</a>
-        </div>
-        <div class="p-6 rounded-card border border-mist-200 bg-paper hover:shadow-card-hover transition-all">
-          <h3 class="text-lg font-bold text-neutral-900 mb-2">African Transcribed Speech</h3>
-          <p class="text-base text-sage mb-3">552K rows &middot; 113 languages &middot; Parallel and monolingual</p>
-          <a href="https://huggingface.co/datasets/AfriSpeech/african-transcribed-speech-monolingual" target="_blank" rel="noopener" class="text-base font-bold text-forest-800">View Dataset &rarr;</a>
-        </div>
-      </div>
-
-      <div class="text-center mt-8">
-        <a href="/datasets" class="text-base font-bold text-forest-800 uppercase">
-          View all datasets &rarr;
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Open Source Projects -->
-  <section class="py-20 sm:py-24 bg-paper border-y border-neutral-200">
-    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-10">
-        <p class="font-mono text-xs uppercase tracking-widest text-neutral-600 mb-3">Open source</p>
-        <h2 class="text-3xl sm:text-4xl font-bold text-neutral-900 mb-4">Our Projects</h2>
-        <p class="text-neutral-600 max-w-2xl mx-auto text-base">
-          Tools built by the community, for the community. All code is open-source on GitHub.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="p-6 rounded-card border border-mist-200 bg-paper hover:shadow-card-hover transition-all">
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="text-lg font-bold text-neutral-900">africa-corpus-builder</h3>
-            <span class="text-sm text-sage">14 stars</span>
-          </div>
-          <p class="text-base text-sage mb-4">Get access to monolingual and parallel data for 693 African languages</p>
-          <a href="https://github.com/AfriSpeech/africa-corpus-builder" target="_blank" rel="noopener" class="text-base font-bold text-forest-800">View Repo &rarr;</a>
-        </div>
-        <div class="p-6 rounded-card border border-mist-200 bg-paper hover:shadow-card-hover transition-all">
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="text-lg font-bold text-neutral-900">africa-g2p</h3>
-            <span class="text-sm text-sage">14 stars</span>
-          </div>
-          <p class="text-base text-sage mb-4">Rule-based grapheme-to-phoneme for 400+ African languages</p>
-          <a href="https://github.com/AfriSpeech/africa-g2p" target="_blank" rel="noopener" class="text-base font-bold text-forest-800">View Repo &rarr;</a>
-        </div>
-        <div class="p-6 rounded-card border border-mist-200 bg-paper hover:shadow-card-hover transition-all">
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="text-lg font-bold text-neutral-900">afrispeech-selector</h3>
-            <span class="text-sm text-sage">14 stars</span>
-          </div>
-          <p class="text-base text-sage mb-4">Easy access to speech data across 142 African languages for TTS and ASR</p>
-          <a href="https://github.com/AfriSpeech/afrispeech-selector" target="_blank" rel="noopener" class="text-base font-bold text-forest-800">View Repo &rarr;</a>
-        </div>
-      </div>
-
-      <div class="text-center mt-8">
-        <a href="/projects" class="text-base font-bold text-forest-800 uppercase">
-          View all projects &rarr;
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="py-20 sm:py-24 bg-paper">
-    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="bg-mist border border-neutral-200 rounded-card p-10 sm:p-14 relative overflow-hidden">
-        <div class="max-w-2xl relative z-10">
-          <h2 class="text-3xl sm:text-4xl font-bold text-neutral-900 mb-4">Get Involved</h2>
-          <p class="text-neutral-600 mb-8 leading-relaxed text-base">
-            We welcome contributions from developers, linguists, and researchers working on African language technology.
+        <article class="bg-white border border-neutral-200 rounded-md p-8 hover:shadow-card transition-shadow">
+          <p class="font-mono text-xs text-forest-600 mb-3">01 / Text to speech</p>
+          <h3 class="text-2xl font-bold text-forest-800 mb-3">Africa-TTS</h3>
+          <p class="text-ink-500 leading-relaxed mb-5">
+            Text-to-speech for 92 African languages and English, with voice cloning. Fast enough
+            on an ordinary CPU, with an OpenAI-compatible server for production use.
           </p>
-          <div class="flex flex-col sm:flex-row items-start gap-4">
-            <a href="https://github.com/AfriSpeech" target="_blank" rel="noopener" class="inline-flex items-center px-5 py-2.5 rounded-md bg-forest-700 text-white text-sm font-semibold hover:bg-forest-800 transition-colors">
-              Contribute on GitHub
-            </a>
-            <a href="mailto:hello@afrispeech.org" class="inline-flex items-center px-5 py-2.5 rounded-md border border-neutral-300 text-neutral-700 text-sm font-semibold hover:bg-neutral-100 transition-colors">
-              Email Us
-            </a>
+          <ul class="space-y-2 text-sm text-ink-600 mb-6">
+            <li>92 African languages plus English</li>
+            <li>Runs on CPU; GPU optional</li>
+            <li>Voice cloning and streaming</li>
+          </ul>
+          <div class="flex flex-wrap gap-5 text-sm font-semibold">
+            <a href="/africa-tts" class="text-forest-700 hover:underline underline-offset-4">Project page &rarr;</a>
+            <a href="https://github.com/AfriSpeech/africa-tts" target="_blank" rel="noopener" class="text-ink-600 hover:text-forest-700">GitHub &rarr;</a>
+            <a href="https://huggingface.co/spaces/AfriSpeech/africa-tts-demo" target="_blank" rel="noopener" class="text-ink-600 hover:text-forest-700">Live demo &rarr;</a>
           </div>
+        </article>
+
+        <article class="bg-white border border-neutral-200 rounded-md p-8 hover:shadow-card transition-shadow">
+          <p class="font-mono text-xs text-forest-600 mb-3">02 / Phonemes</p>
+          <h3 class="text-2xl font-bold text-forest-800 mb-3">Africa-G2P</h3>
+          <p class="text-ink-500 leading-relaxed mb-5">
+            Grapheme-to-phoneme conversion for writing systems across 869 African languages —
+            native phonemes, IPA, shared spelling and a reversible ASCII form, from one rule set.
+          </p>
+          <ul class="space-y-2 text-sm text-ink-600 mb-6">
+            <li>869 African languages</li>
+            <li>Pure Python, no runtime dependencies</li>
+            <li>Native C library for on-device use</li>
+          </ul>
+          <div class="flex flex-wrap gap-5 text-sm font-semibold">
+            <a href="/africa-g2p" class="text-forest-700 hover:underline underline-offset-4">Project page &rarr;</a>
+            <a href="https://github.com/AfriSpeech/africa-g2p" target="_blank" rel="noopener" class="text-ink-600 hover:text-forest-700">GitHub &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="border-l-4 border-forest-500 pl-6 sm:pl-8 max-w-3xl">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-2">Hosted service</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-forest-800 mb-3">Need this at scale?</h2>
+        <p class="text-ink-500 leading-relaxed mb-6">
+          Our hosted API gives each project a dedicated deployment, service and GPU resources —
+          never shared. Pay as you go, with bundles valid for 20 months.
+        </p>
+        <a href="/api" class="inline-flex items-center px-5 py-2.5 rounded-full bg-forest-700 text-white text-sm font-semibold hover:bg-forest-800 transition-colors">
+          See API plans
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-neutral-50 border-t border-neutral-200 py-16 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-end justify-between gap-6 mb-10">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-2">Flagship datasets</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-forest-800 tracking-tight">The data behind the work</h2>
         </div>
+        <a href="/datasets" class="hidden sm:inline text-sm font-semibold text-forest-700 hover:underline underline-offset-4">View datasets &rarr;</a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="bg-white border border-neutral-200 rounded-md p-6">
+          <p class="font-mono text-xs text-forest-600 mb-2">01 / Research</p>
+          <h3 class="text-lg font-bold text-forest-800 mb-2">Africa Papers</h3>
+          <p class="text-sm text-ink-600 leading-relaxed mb-4">
+            Pan-African academic knowledge corpus: 844,807 papers and 10.15B tokens from all 54 African countries.
+          </p>
+          <a href="https://huggingface.co/datasets/AfriSpeech/africa-papers" target="_blank" rel="noopener" class="text-sm font-semibold text-forest-700 hover:underline underline-offset-4">Hugging Face &rarr;</a>
+        </article>
+
+        <article class="bg-white border border-neutral-200 rounded-md p-6">
+          <p class="font-mono text-xs text-forest-600 mb-2">02 / Translation</p>
+          <h3 class="text-lg font-bold text-forest-800 mb-2">Africa MT Corpus</h3>
+          <p class="text-sm text-ink-600 leading-relaxed mb-4">
+            Large-scale parallel translation data for African languages, released in small and large collections.
+          </p>
+          <a href="https://huggingface.co/datasets?search=africa-mt-corpus&author=AfriSpeech" target="_blank" rel="noopener" class="text-sm font-semibold text-forest-700 hover:underline underline-offset-4">Hugging Face &rarr;</a>
+        </article>
+
+        <article class="bg-white border border-neutral-200 rounded-md p-6">
+          <p class="font-mono text-xs text-forest-600 mb-2">03 / Vocabulary</p>
+          <h3 class="text-lg font-bold text-forest-800 mb-2">Africa Nouns</h3>
+          <p class="text-sm text-ink-600 leading-relaxed mb-4">
+            5M+ English and French noun phrases from African sources, with 56 country subsets for domain-aware vocabulary.
+          </p>
+          <a href="https://huggingface.co/datasets/AfriSpeech/africa-nouns" target="_blank" rel="noopener" class="text-sm font-semibold text-forest-700 hover:underline underline-offset-4">Hugging Face &rarr;</a>
+        </article>
+
+        <article class="bg-white border border-neutral-200 rounded-md p-6">
+          <p class="font-mono text-xs text-forest-600 mb-2">04 / News</p>
+          <h3 class="text-lg font-bold text-forest-800 mb-2">AfriNews</h3>
+          <p class="text-sm text-ink-600 leading-relaxed mb-4">
+            5M+ news articles from 230+ outlets across 47 African countries, cleaned for language research.
+          </p>
+          <a href="https://huggingface.co/datasets/AfriSpeech/afrinews" target="_blank" rel="noopener" class="text-sm font-semibold text-forest-700 hover:underline underline-offset-4">Hugging Face &rarr;</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white border-t border-neutral-200 py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-4">More from AfriSpeech</p>
+      <div class="flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium text-ink-600">
+        <a href="/models" class="hover:text-forest-700">Models</a>
+        <a href="/datasets" class="hover:text-forest-700">Datasets</a>
+        <a href="/projects" class="hover:text-forest-700">Projects</a>
+        <a href="/blog" class="hover:text-forest-700">Blog</a>
+        <a href="/community" class="hover:text-forest-700">Community</a>
+        <a href="/about" class="hover:text-forest-700">About</a>
       </div>
     </div>
   </section>
 
   <Footer slot="footer" />
 </Base>
-
-<script>
-  (async () => {
-    const set = (sel, n) => {
-      const el = document.querySelector(sel);
-      if (el && typeof n === 'number' && !isNaN(n)) el.textContent = n.toLocaleString();
-    };
-
-    try {
-      // 1. Fetch server-tracked cumulative HF stats
-      const hf = await fetch('/api/hf-stats').then(r => r.json()).catch(() => null);
-      if (hf && hf.models && hf.datasets) {
-        set('[data-dataset-downloads]', hf.datasets.cumulative || hf.datasets.rolling30d);
-        set('[data-model-downloads]', hf.models.cumulative || hf.models.rolling30d);
-      } else {
-        // Fallback: direct HuggingFace fetch with cumulative baseline floors
-        const [ds, ms] = await Promise.all([
-          fetch('https://huggingface.co/api/datasets?author=AfriSpeech&limit=50').then(r => r.json()).catch(() => []),
-          fetch('https://huggingface.co/api/models?author=AfriSpeech&limit=50').then(r => r.json()).catch(() => []),
-        ]);
-        const dsTotal = Math.max(3088, ds.reduce((s, d) => s + (d.downloads || 0), 0));
-        const msTotal = Math.max(1226, ms.reduce((s, m) => s + (m.downloads || 0), 0));
-        set('[data-dataset-downloads]', dsTotal);
-        set('[data-model-downloads]', msTotal);
-      }
-    } catch (e) {}
-
-    try {
-      const gh = await fetch('/.netlify/functions/github-traffic').then(r => r.json());
-      if (gh.configured && gh.clones > 0) set('[data-github-clones]', gh.clones);
-    } catch (e) {}
-  })();
-</script>

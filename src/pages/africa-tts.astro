@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import Navigation from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Base title="Africa-TTS" description="Text-to-speech for 92 African languages and English, with voice cloning. Open source, CPU-first, with a hosted dedicated API.">
+  <Navigation slot="nav" />
+
+  <section class="bg-white border-b border-neutral-200 pt-20 pb-14 sm:pt-24 sm:pb-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-4">Flagship / Speech</p>
+      <h1 class="text-3xl sm:text-4xl font-bold text-forest-800 tracking-tight mb-4">Africa-TTS</h1>
+      <p class="max-w-2xl text-lg text-ink-500 leading-relaxed">
+        Text-to-speech for 92 African languages and English, with voice cloning. Built on
+        Pocket TTS, open source, and fast enough to run on an ordinary CPU.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-neutral-50 border-b border-neutral-200 py-14 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-3 gap-10">
+      <div class="lg:col-span-2">
+        <h2 class="text-2xl font-bold text-forest-800 mb-4">Made for African text</h2>
+        <p class="text-ink-600 leading-relaxed mb-4">
+          Every language has a default voice, so all you need is text and a language code. Code-switching
+          between African languages and English is handled automatically, and a short audio clip can be
+          used to clone a voice.
+        </p>
+        <p class="text-ink-600 leading-relaxed mb-6">
+          The model runs on PyTorch in full precision on CPU, or on an NVIDIA GPU if you have one. There
+          is also an OpenAI-compatible HTTP server, WebSocket streaming, sherpa-onnx mobile bundles and
+          an experimental C++ path.
+        </p>
+        <div class="flex flex-wrap gap-5 text-sm font-semibold">
+          <a href="https://github.com/AfriSpeech/africa-tts" target="_blank" rel="noopener" class="text-forest-700 hover:underline underline-offset-4">GitHub &rarr;</a>
+          <a href="https://huggingface.co/AfriSpeech/africa-tts" target="_blank" rel="noopener" class="text-forest-700 hover:underline underline-offset-4">Model &rarr;</a>
+          <a href="https://huggingface.co/spaces/AfriSpeech/africa-tts-demo" target="_blank" rel="noopener" class="text-forest-700 hover:underline underline-offset-4">Live demo &rarr;</a>
+        </div>
+      </div>
+      <aside class="bg-white border border-neutral-200 rounded-md p-6 h-fit">
+        <p class="font-mono text-xs text-forest-600 mb-4">At a glance</p>
+        <dl class="space-y-4 text-sm">
+          <div><dt class="text-ink-500">Languages</dt><dd class="font-semibold text-forest-800">92 African + English</dd></div>
+          <div><dt class="text-ink-500">Hardware</dt><dd class="font-semibold text-forest-800">CPU first, GPU optional</dd></div>
+          <div><dt class="text-ink-500">Install</dt><dd class="font-semibold text-forest-800 font-mono">pip install africa-tts</dd></div>
+          <div><dt class="text-ink-500">Code</dt><dd class="font-semibold text-forest-800">MIT</dd></div>
+          <div><dt class="text-ink-500">Model & voices</dt><dd class="font-semibold text-forest-800">CC-BY-NC-4.0</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="bg-white py-14 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="p-6 border border-neutral-200 rounded-md">
+        <h3 class="font-semibold text-forest-800 mb-2">Fast</h3>
+        <p class="text-sm text-ink-600 leading-relaxed">2.4&times; faster than real time on a four-vCPU machine.</p>
+      </div>
+      <div class="p-6 border border-neutral-200 rounded-md">
+        <h3 class="font-semibold text-forest-800 mb-2">Intelligible</h3>
+        <p class="text-sm text-ink-600 leading-relaxed">More intelligible than MMS-TTS in 21 of 27 tested languages.</p>
+      </div>
+      <div class="p-6 border border-neutral-200 rounded-md">
+        <h3 class="font-semibold text-forest-800 mb-2">Deployable</h3>
+        <p class="text-sm text-ink-600 leading-relaxed">OpenAI-compatible server, streaming, Docker and Modal support.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-forest-900 text-white py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div>
+        <h2 class="text-xl font-bold mb-2">Need this hosted at scale?</h2>
+        <p class="text-white/80 text-sm">Dedicated deployment, service and GPU resources — never shared.</p>
+      </div>
+      <a href="/api" class="inline-flex items-center px-5 py-2.5 rounded-full bg-white text-forest-800 text-sm font-semibold hover:bg-forest-50 transition-colors">See API plans</a>
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+</Base>
