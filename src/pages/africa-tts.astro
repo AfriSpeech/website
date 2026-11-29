@@ -2,6 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
+
+const speakEndpoint = (import.meta.env.PUBLIC_LISTEN_ENDPOINT || 'https://listen.afrispeech.org').trim();
+const speakKey = (import.meta.env.PUBLIC_LISTEN_API_KEY || '098c7a395adcc7ed92698eece81d3fdd6ad2e5148650675e').trim();
 ---
 
 <Base title="Africa-TTS" description="Text-to-speech for 92 African languages and English, with voice cloning. Open source, CPU-first, with a hosted dedicated API.">
@@ -15,6 +18,51 @@ import Footer from '../components/Footer.astro';
         Text-to-speech for 92 African languages and English, with voice cloning. Built on
         Pocket TTS, open source, and fast enough to run on an ordinary CPU.
       </p>
+    </div>
+  </section>
+
+  <section id="try-africa-tts" class="bg-neutral-50 border-b border-neutral-200 py-14 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-4">Try it / Hosted on H200</p>
+        <h2 class="text-2xl font-bold text-forest-800 mb-3">Hear Africa-TTS in your browser</h2>
+        <p class="text-ink-600 leading-relaxed">
+          Type text, choose a language, and generate audio with the full-precision model running on
+          AfriSpeech&rsquo;s H200 GPU. No Hugging Face sign-in needed.
+        </p>
+      </div>
+
+      <form id="tts-demo-form" class="mt-8 bg-white border border-neutral-200 rounded-md p-6 shadow-card">
+        <div class="grid grid-cols-1 md:grid-cols-[1fr_220px] gap-6">
+          <div>
+            <label for="tts-demo-text" class="block text-sm font-semibold text-forest-800 mb-2">Text</label>
+            <textarea id="tts-demo-text" rows="4" maxlength="500" required class="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm text-ink-700 focus:border-forest-600 focus:ring-2 focus:ring-forest-100">Akwaaba! Yɛreka Akan asa. This demo runs on the AfriSpeech H200 GPU.</textarea>
+          </div>
+          <div>
+            <label for="tts-demo-lang" class="block text-sm font-semibold text-forest-800 mb-2">Language</label>
+            <select id="tts-demo-lang" class="w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-ink-700 focus:border-forest-600 focus:ring-2 focus:ring-forest-100">
+              <option value="twi" selected>Twi</option>
+              <option value="aka">Akan</option>
+              <option value="ewe">Ewe</option>
+              <option value="hau">Hausa</option>
+              <option value="yor">Yoruba</option>
+              <option value="eng">English</option>
+              <option value="swh">Swahili</option>
+              <option value="zul">Zulu</option>
+            </select>
+            <p class="text-xs text-ink-500 mt-2">Longer text is synthesized in sentence-sized chunks.</p>
+          </div>
+        </div>
+        <div class="mt-6 flex flex-wrap items-center gap-4">
+          <button id="tts-demo-button" type="submit" class="inline-flex items-center px-5 py-2.5 rounded-full bg-forest-800 text-white text-sm font-semibold hover:bg-forest-900 transition-colors disabled:opacity-60 disabled:cursor-not-allowed">Generate speech</button>
+          <span id="tts-demo-status" class="text-sm text-ink-500" aria-live="polite"></span>
+        </div>
+      </form>
+
+      <div id="tts-demo-result" class="hidden mt-6 bg-white border border-neutral-200 rounded-md p-6">
+        <audio id="tts-demo-audio" controls class="w-full"></audio>
+        <p id="tts-demo-meta" class="text-xs text-ink-500 mt-3"></p>
+      </div>
     </div>
   </section>
 
@@ -35,7 +83,7 @@ import Footer from '../components/Footer.astro';
         <div class="flex flex-wrap gap-5 text-sm font-semibold">
           <a href="https://github.com/AfriSpeech/africa-tts" target="_blank" rel="noopener" class="text-forest-700 hover:underline underline-offset-4">GitHub &rarr;</a>
           <a href="https://huggingface.co/AfriSpeech/africa-tts" target="_blank" rel="noopener" class="text-forest-700 hover:underline underline-offset-4">Model &rarr;</a>
-          <a href="https://huggingface.co/spaces/AfriSpeech/africa-tts-demo" target="_blank" rel="noopener" class="text-forest-700 hover:underline underline-offset-4">Live demo &rarr;</a>
+          <a href="/africa-tts/#try-africa-tts" class="text-forest-700 hover:underline underline-offset-4">Live demo &darr;</a>
         </div>
       </div>
       <aside class="bg-white border border-neutral-200 rounded-md p-6 h-fit">
@@ -79,4 +127,67 @@ import Footer from '../components/Footer.astro';
   </section>
 
   <Footer slot="footer" />
+
+  <script define:vars={{ speakEndpoint, speakKey }}>
+    const form = document.querySelector('#tts-demo-form');
+    const button = document.querySelector('#tts-demo-button');
+    const status = document.querySelector('#tts-demo-status');
+    const result = document.querySelector('#tts-demo-result');
+    const audio = document.querySelector('#tts-demo-audio');
+    const meta = document.querySelector('#tts-demo-meta');
+    const endpoint = speakEndpoint.replace(/\/$/, '');
+    let objectUrl = null;
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const text = document.querySelector('#tts-demo-text').value.trim();
+      const lang = document.querySelector('#tts-demo-lang').value;
+      if (!text) {
+        status.textContent = 'Enter some text first.';
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = 'Generating…';
+      status.textContent = 'Synthesizing on the H200…';
+
+      try {
+        const response = await fetch(`${endpoint}/speak`, {
+          method: 'POST',
+          headers: {
+            'content-type': 'application/json',
+            'x-listen-key': speakKey,
+          },
+          body: JSON.stringify({ text, lang }),
+        });
+        if (!response.ok) {
+          const data = await response.json().catch(() => ({}));
+          throw new Error(data.error || `Request failed (${response.status})`);
+        }
+
+        const blob = await response.blob();
+        if (objectUrl) URL.revokeObjectURL(objectUrl);
+        objectUrl = URL.createObjectURL(blob);
+        audio.src = objectUrl;
+        audio.load();
+        result.classList.remove('hidden');
+
+        const voice = response.headers.get('x-africa-tts-voice') || lang;
+        const chunks = response.headers.get('x-africa-tts-chunks') || '1';
+        meta.textContent = `Voice: ${voice} · ${chunks} chunk${chunks === '1' ? '' : 's'} · generated on AfriSpeech H200`;
+        status.textContent = 'Ready.';
+        await audio.play().catch(() => {});
+      } catch (error) {
+        status.textContent = error.message || 'Could not generate speech.';
+        result.classList.add('hidden');
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Generate speech';
+      }
+    });
+
+    window.addEventListener('pagehide', () => {
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    });
+  </script>
 </Base>
