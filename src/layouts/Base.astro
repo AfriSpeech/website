@@ -17,7 +17,7 @@ interface Props {
 import '@fontsource-variable/geist';
 import '@fontsource-variable/geist-mono';
 
-const { title, listen = false, noindex = false, description = 'Building open-source NLP tools for African languages. Models, datasets, and demos for 1,386 African languages.', image = '/images/afrispeech-logo.png', appendSiteName = true } = Astro.props;
+const { title, listen = true, noindex = false, description = 'Building open-source NLP tools for African languages. Models, datasets, and demos for 1,386 African languages.', image = '/images/afrispeech-logo.png', appendSiteName = true } = Astro.props;
 const pageTitle = appendSiteName ? `${title} | AfriSpeech` : title;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
