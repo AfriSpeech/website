@@ -33,6 +33,29 @@ const traffic = await getTraffic();
     </div>
   </section>
 
+  <section class="bg-white border-b border-neutral-200 py-10 sm:py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 text-center">
+        <a href="/projects" class="group block">
+          <div class="text-2xl sm:text-3xl font-bold text-forest-800 tracking-tight mb-1 transition-colors group-hover:text-forest-700">2,264</div>
+          <div class="text-xs sm:text-sm text-ink-500 transition-colors group-hover:text-ink-700">Languages Supported</div>
+        </a>
+        <a href="/datasets" class="group block">
+          <div class="text-2xl sm:text-3xl font-bold text-forest-800 tracking-tight mb-1 transition-colors group-hover:text-forest-700"><span data-dataset-downloads>3,088</span></div>
+          <div class="text-xs sm:text-sm text-ink-500 transition-colors group-hover:text-ink-700">Dataset Downloads</div>
+        </a>
+        <a href="/models" class="group block">
+          <div class="text-2xl sm:text-3xl font-bold text-forest-800 tracking-tight mb-1 transition-colors group-hover:text-forest-700"><span data-model-downloads>1,226</span></div>
+          <div class="text-xs sm:text-sm text-ink-500 transition-colors group-hover:text-ink-700">Model Downloads</div>
+        </a>
+        <a href="https://github.com/AfriSpeech" target="_blank" rel="noopener" class="group block">
+          <div class="text-2xl sm:text-3xl font-bold text-forest-800 tracking-tight mb-1 transition-colors group-hover:text-forest-700"><span data-github-clones>{traffic.clones.toLocaleString()}</span></div>
+          <div class="text-xs sm:text-sm text-ink-500 transition-colors group-hover:text-ink-700">Project Downloads</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <section class="bg-neutral-50 border-b border-neutral-200 py-16 sm:py-20">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-end justify-between gap-6 mb-10">
@@ -80,29 +103,6 @@ const traffic = await getTraffic();
             <a href="https://github.com/AfriSpeech/africa-g2p" target="_blank" rel="noopener" class="text-ink-600 hover:text-forest-700">GitHub &rarr;</a>
           </div>
         </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="bg-neutral-50 border-b border-neutral-200 py-10 sm:py-12">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 text-center">
-        <a href="/projects" class="group block">
-          <div class="text-2xl sm:text-3xl font-bold text-forest-800 tracking-tight mb-1 transition-colors group-hover:text-forest-700">2,264</div>
-          <div class="text-xs sm:text-sm text-ink-500 transition-colors group-hover:text-ink-700">Languages Supported</div>
-        </a>
-        <a href="/datasets" class="group block">
-          <div class="text-2xl sm:text-3xl font-bold text-forest-800 tracking-tight mb-1 transition-colors group-hover:text-forest-700"><span data-dataset-downloads>3,088</span></div>
-          <div class="text-xs sm:text-sm text-ink-500 transition-colors group-hover:text-ink-700">Dataset Downloads</div>
-        </a>
-        <a href="/models" class="group block">
-          <div class="text-2xl sm:text-3xl font-bold text-forest-800 tracking-tight mb-1 transition-colors group-hover:text-forest-700"><span data-model-downloads>1,226</span></div>
-          <div class="text-xs sm:text-sm text-ink-500 transition-colors group-hover:text-ink-700">Model Downloads</div>
-        </a>
-        <a href="https://github.com/AfriSpeech" target="_blank" rel="noopener" class="group block">
-          <div class="text-2xl sm:text-3xl font-bold text-forest-800 tracking-tight mb-1 transition-colors group-hover:text-forest-700"><span data-github-clones>{traffic.clones.toLocaleString()}</span></div>
-          <div class="text-xs sm:text-sm text-ink-500 transition-colors group-hover:text-ink-700">Project Downloads</div>
-        </a>
       </div>
     </div>
   </section>
