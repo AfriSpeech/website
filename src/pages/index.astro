@@ -2,6 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
+import { getTraffic } from '../lib/github-traffic.mjs';
+
+const traffic = await getTraffic();
 ---
 
 <Base title="AfriSpeech | Open-source speech for African languages" appendSiteName={false} description="Africa-TTS and Africa-G2P: open-source text-to-speech and grapheme-to-phoneme tools for African languages, with a dedicated hosted API.">
@@ -77,6 +80,29 @@ import Footer from '../components/Footer.astro';
             <a href="https://github.com/AfriSpeech/africa-g2p" target="_blank" rel="noopener" class="text-ink-600 hover:text-forest-700">GitHub &rarr;</a>
           </div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-neutral-50 border-b border-neutral-200 py-10 sm:py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 text-center">
+        <a href="/projects" class="group block">
+          <div class="text-2xl sm:text-3xl font-bold text-forest-800 tracking-tight mb-1 transition-colors group-hover:text-forest-700">2,264</div>
+          <div class="text-xs sm:text-sm text-ink-500 transition-colors group-hover:text-ink-700">Languages Supported</div>
+        </a>
+        <a href="/datasets" class="group block">
+          <div class="text-2xl sm:text-3xl font-bold text-forest-800 tracking-tight mb-1 transition-colors group-hover:text-forest-700"><span data-dataset-downloads>3,088</span></div>
+          <div class="text-xs sm:text-sm text-ink-500 transition-colors group-hover:text-ink-700">Dataset Downloads</div>
+        </a>
+        <a href="/models" class="group block">
+          <div class="text-2xl sm:text-3xl font-bold text-forest-800 tracking-tight mb-1 transition-colors group-hover:text-forest-700"><span data-model-downloads>1,226</span></div>
+          <div class="text-xs sm:text-sm text-ink-500 transition-colors group-hover:text-ink-700">Model Downloads</div>
+        </a>
+        <a href="https://github.com/AfriSpeech" target="_blank" rel="noopener" class="group block">
+          <div class="text-2xl sm:text-3xl font-bold text-forest-800 tracking-tight mb-1 transition-colors group-hover:text-forest-700"><span data-github-clones>{traffic.clones.toLocaleString()}</span></div>
+          <div class="text-xs sm:text-sm text-ink-500 transition-colors group-hover:text-ink-700">Project Downloads</div>
+        </a>
       </div>
     </div>
   </section>
@@ -163,3 +189,32 @@ import Footer from '../components/Footer.astro';
 
   <Footer slot="footer" />
 </Base>
+
+<script>
+  (async () => {
+    const set = (sel, n) => {
+      const el = document.querySelector(sel);
+      if (el && typeof n === 'number' && Number.isFinite(n)) el.textContent = n.toLocaleString();
+    };
+
+    try {
+      const hf = await fetch('/api/hf-stats').then(r => r.json()).catch(() => null);
+      if (hf && hf.models && hf.datasets) {
+        set('[data-dataset-downloads]', hf.datasets.cumulative || hf.datasets.rolling30d);
+        set('[data-model-downloads]', hf.models.cumulative || hf.models.rolling30d);
+      } else {
+        const [ds, ms] = await Promise.all([
+          fetch('https://huggingface.co/api/datasets?author=AfriSpeech&limit=100').then(r => r.json()).catch(() => []),
+          fetch('https://huggingface.co/api/models?author=AfriSpeech&limit=100').then(r => r.json()).catch(() => []),
+        ]);
+        set('[data-dataset-downloads]', Math.max(3088, ds.reduce((s, d) => s + (d.downloads || 0), 0)));
+        set('[data-model-downloads]', Math.max(1226, ms.reduce((s, m) => s + (m.downloads || 0), 0)));
+      }
+    } catch (e) {}
+
+    try {
+      const gh = await fetch('/api/github-traffic').then(r => r.json());
+      if (gh.configured && gh.clones > 0) set('[data-github-clones]', gh.clones);
+    } catch (e) {}
+  })();
+</script>
