@@ -24,19 +24,18 @@ const speakKey = (import.meta.env.PUBLIC_LISTEN_API_KEY || '098c7a395adcc7ed9269
   <section id="try-africa-tts" class="bg-neutral-50 border-b border-neutral-200 py-14 sm:py-16">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl">
-        <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-4">Try it / Hosted on H200</p>
-        <h2 class="text-2xl font-bold text-forest-800 mb-3">Hear Africa-TTS in your browser</h2>
-        <p class="text-ink-600 leading-relaxed">
-          Type text, choose a language, and generate audio with the full-precision model running on
-          AfriSpeech&rsquo;s H200 GPU. No Hugging Face sign-in needed.
-        </p>
+<p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-4">Try it</p>
+          <h2 class="text-2xl font-bold text-forest-800 mb-3">Hear Africa-TTS in your browser</h2>
+          <p class="text-ink-600 leading-relaxed">
+            Type text, choose a language, and generate audio with the full-precision model. No Hugging Face sign-in needed.
+          </p>
       </div>
 
       <form id="tts-demo-form" class="mt-8 bg-white border border-neutral-200 rounded-md p-6 shadow-card">
         <div class="grid grid-cols-1 md:grid-cols-[1fr_220px] gap-6">
           <div>
             <label for="tts-demo-text" class="block text-sm font-semibold text-forest-800 mb-2">Text</label>
-            <textarea id="tts-demo-text" rows="4" maxlength="500" required class="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm text-ink-700 focus:border-forest-600 focus:ring-2 focus:ring-forest-100">Akwaaba! Yɛreka Akan asa. This demo runs on the AfriSpeech H200 GPU.</textarea>
+            <textarea id="tts-demo-text" rows="4" maxlength="500" required class="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm text-ink-700 focus:border-forest-600 focus:ring-2 focus:ring-forest-100">Akwaaba! Yɛreka Akan asa. Medaase.</textarea>
           </div>
           <div>
             <label for="tts-demo-lang" class="block text-sm font-semibold text-forest-800 mb-2">Language</label>
@@ -149,7 +148,7 @@ const speakKey = (import.meta.env.PUBLIC_LISTEN_API_KEY || '098c7a395adcc7ed9269
 
       button.disabled = true;
       button.textContent = 'Generating…';
-      status.textContent = 'Synthesizing on the H200…';
+      status.textContent = 'Synthesising…';
 
       try {
         const response = await fetch(`${endpoint}/speak`, {
@@ -174,7 +173,7 @@ const speakKey = (import.meta.env.PUBLIC_LISTEN_API_KEY || '098c7a395adcc7ed9269
 
         const voice = response.headers.get('x-africa-tts-voice') || lang;
         const chunks = response.headers.get('x-africa-tts-chunks') || '1';
-        meta.textContent = `Voice: ${voice} · ${chunks} chunk${chunks === '1' ? '' : 's'} · generated on AfriSpeech H200`;
+        meta.textContent = `Voice: ${voice} · ${chunks} chunk${chunks === '1' ? '' : 's'}`;
         status.textContent = 'Ready.';
         await audio.play().catch(() => {});
       } catch (error) {
