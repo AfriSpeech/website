@@ -28,7 +28,9 @@ const requestRules = [
 ];
 
 const terms = [
-  ['Who can use it', 'NGOs, government bodies, universities, schools, broadcasters, community organisations and companies. Every project gets a dedicated setup, shaped around your usage and integration needs.'],
+  ['Who can use it', 'NGOs, government bodies, universities, schools, broadcasters, community organisations and non-commercial teams. Every project gets a dedicated setup, shaped around your usage and integration needs.'],
+  ['Use case', 'Non-commercial use only, in line with our public model license.'],
+  ['Impact', 'Hosting fees help fund AfriSpeech&rsquo;s non-profit research for African languages, keeping our models, datasets and tools open.'],
   ['Billing', 'Pay as you go. Buy bundles in advance by bank transfer, mobile money or card.'],
   ['Legal form', 'Registered in Malawi as a company limited by guarantee.'],
   ['Contract', 'No subscription. Buy a bundle when you need one and use it at your own pace.'],
@@ -39,7 +41,7 @@ const terms = [
 ];
 ---
 
-<Base title="Dedicated Text-to-Speech API" description="Dedicated API and support for deploying Africa-TTS. Pay-as-you-go bundles from 2.5 million requests, valid for 20 months.">
+<Base title="Dedicated Text-to-Speech API" description="Dedicated non-commercial API and support for deploying Africa-TTS. Pay-as-you-go bundles from 2.5 million requests, valid for 20 months.">
   <Navigation slot="nav" />
 
   <section class="bg-white border-b border-neutral-200 pt-20 pb-14 sm:pt-24 sm:pb-16">
@@ -51,6 +53,9 @@ const terms = [
       <p class="max-w-2xl text-lg text-ink-500 leading-relaxed">
         Dedicated API and support for deploying Africa-TTS — Africa's top open-source
         text-to-speech model.
+      </p>
+      <p class="mt-4 max-w-2xl rounded-md border border-forest-700/20 bg-forest-50 px-4 py-3 text-sm font-medium text-forest-900">
+        Non-commercial use only. API hosting fees support our non-profit research for African languages.
       </p>
     </div>
   </section>
@@ -72,7 +77,11 @@ const terms = [
           </li>
         ))}
       </ul>
-      <p class="max-w-3xl text-sm text-ink-500 mt-8 leading-relaxed">
+      <p class="max-w-3xl text-sm font-semibold text-forest-800 mt-8 leading-relaxed">
+        Non-commercial use only, in line with our public model. Hosting fees help sustain our
+        non-profit research for African languages.
+      </p>
+      <p class="max-w-3xl text-sm text-ink-500 mt-3 leading-relaxed">
         The model is open source. Teams with their own GPUs can run it themselves for free. This
         service is for projects that want it hosted and ready to use.
       </p>
@@ -155,12 +164,17 @@ const terms = [
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 class="text-2xl font-bold mb-3">Get started</h2>
       <p class="max-w-2xl text-white/80 leading-relaxed mb-6">
-        Tell us your project, your languages and the number of requests you expect. We agree the
+        Tell us your non-commercial project, your languages and the number of requests you expect. We agree the
         deployment, set up your API keys and run a test batch before you go live.
       </p>
-      <a href="mailto:michseth@afrispeech.org" class="inline-flex items-center px-5 py-2.5 rounded-full bg-white text-forest-800 text-sm font-semibold hover:bg-forest-50 transition-colors">
-        michseth@afrispeech.org
-      </a>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="mailto:michseth@afrispeech.org" class="inline-flex items-center px-5 py-2.5 rounded-full bg-white text-forest-800 text-sm font-semibold hover:bg-forest-50 transition-colors">
+          michseth@afrispeech.org
+        </a>
+        <a href="/consulting" class="inline-flex items-center text-sm font-semibold text-white underline-offset-4 hover:underline">
+          Consulting & dedicated services &rarr;
+        </a>
+      </div>
     </div>
   </section>
 

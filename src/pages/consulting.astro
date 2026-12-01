@@ -1,0 +1,141 @@
+---
+import Base from '../layouts/Base.astro';
+import Navigation from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
+
+const services = [
+  {
+    title: 'Dedicated deployments',
+    body: 'Set up Africa-TTS, Africa-G2P or a custom speech pipeline around your languages, traffic and integration needs, with your own GPU resources and support.',
+  },
+  {
+    title: 'African-language NLP consulting',
+    body: 'Technical guidance for TTS, ASR, G2P, machine translation, tokenisation, evaluation and multilingual model design for African languages.',
+  },
+  {
+    title: 'Datasets and evaluation',
+    body: 'Curation, cleaning, metadata, language coverage, benchmark design and quality checks for speech and text datasets.',
+  },
+  {
+    title: 'Fine-tuning and benchmarking',
+    body: 'Adapt models to your domain and languages, then evaluate them with reproducible benchmarks instead of demo-only results.',
+  },
+  {
+    title: 'Custom phoneme pipelines',
+    body: 'Grapheme-to-phoneme rules, shared spellings, IPA conversion and phoneme-aware tokenisation for multilingual TTS and LLM front ends.',
+  },
+  {
+    title: 'Technical delivery support',
+    body: 'Architecture reviews, prototype builds, documentation and handover support for research and product teams.',
+  },
+];
+
+const steps = [
+  {
+    label: '01',
+    title: 'Scope',
+    body: 'Tell us your languages, data, timeline and what success looks like. We come back with the shortest path to a working system.',
+  },
+  {
+    label: '02',
+    title: 'Proposal',
+    body: 'We agree deliverables, milestones, technical approach and fees before any build work starts.',
+  },
+  {
+    label: '03',
+    title: 'Build',
+    body: 'We build, evaluate and document with your team, leaving behind something you can run, audit and extend.',
+  },
+  {
+    label: '04',
+    title: 'Handover',
+    body: 'You get reproducible benchmarks, deployment notes and support for the transition into production or research use.',
+  },
+];
+---
+
+<Base
+  title="Consulting"
+  description="Consulting and dedicated services for African-language speech and text technology. Reach out for custom deployments, dataset work, evaluation and technical support."
+>
+  <Navigation slot="nav" />
+
+  <section class="bg-white border-b border-neutral-200 pt-20 pb-14 sm:pt-24 sm:pb-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-4">Consulting</p>
+      <h1 class="max-w-3xl text-3xl sm:text-4xl font-bold text-forest-800 tracking-tight leading-tight mb-4">
+        Dedicated services for African-language speech and text
+      </h1>
+      <p class="max-w-2xl text-lg text-ink-500 leading-relaxed">
+        AfriSpeech works with teams that need more than a public model or a standard hosted API.
+        We scope, build and evaluate custom systems around your languages, data and delivery goals.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-neutral-50 border-b border-neutral-200 py-14 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-2">What we do</p>
+      <h2 class="text-2xl font-bold text-forest-800 mb-8">Services we can deliver</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {services.map(service => (
+          <article class="bg-white border border-neutral-200 rounded-md p-6">
+            <h3 class="text-lg font-bold text-forest-800 mb-3">{service.title}</h3>
+            <p class="text-sm text-ink-600 leading-relaxed">{service.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-14 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-2">How it works</p>
+      <h2 class="text-2xl font-bold text-forest-800 mb-8">From first message to handover</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {steps.map(step => (
+          <article class="border border-neutral-200 rounded-md p-6">
+            <p class="font-mono text-xs text-forest-600 mb-3">{step.label}</p>
+            <h3 class="text-lg font-bold text-forest-800 mb-2">{step.title}</h3>
+            <p class="text-sm text-ink-600 leading-relaxed">{step.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-neutral-50 border-y border-neutral-200 py-14 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-2">Mission</p>
+      <h2 class="text-2xl font-bold text-forest-800 mb-6">Consulting funds our non-profit research</h2>
+      <p class="max-w-3xl text-ink-600 leading-relaxed">
+        Dedicated service work keeps AfriSpeech sustainable. It funds our non-profit research on
+        African languages, including open models, datasets and benchmarks that others can build on.
+        If your team needs a custom deployment or a longer-term technical partnership, we would like
+        to hear from you.
+      </p>
+      <div class="mt-8">
+        <a href="/api" class="inline-flex items-center px-5 py-2.5 rounded-full border border-neutral-300 text-ink-700 text-sm font-semibold hover:bg-white transition-colors">
+          See the hosted API
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-forest-900 text-white py-14 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl font-bold mb-3">Reach out to us</h2>
+      <p class="max-w-2xl text-white/80 leading-relaxed mb-6">
+        Send a short note with your project goal, languages, data status and timeline. We will reply
+        with next steps, availability and a proposed scope.
+      </p>
+      <a href="mailto:michseth@afrispeech.org" class="inline-flex items-center px-5 py-2.5 rounded-full bg-white text-forest-800 text-sm font-semibold hover:bg-forest-50 transition-colors">
+        michseth@afrispeech.org
+      </a>
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+</Base>
