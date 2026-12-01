@@ -3,10 +3,11 @@ const currentPath = Astro.url.pathname;
 
 const links = [
   { href: '/', label: 'Home' },
+  { href: '/about', label: 'About' },
   { href: '/africa-tts', label: 'Africa-TTS' },
   { href: '/api', label: 'API' },
   { href: '/consulting', label: 'Work With Us' },
-  { href: '/about', label: 'About' },
+  { href: '/community', label: 'Community' },
 ];
 
 const isActive = (href) => href === '/' ? currentPath === '/' : currentPath.startsWith(href);
