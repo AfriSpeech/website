@@ -4,16 +4,17 @@ import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
 ---
 
-<Base title="Africa-G2P" description="Multilingual grapheme-to-phoneme conversion and phoneme-aware tokenisation for African languages and English.">
+<Base title="Africa-G2P phoneme rules" description="Rule-based grapheme-to-phoneme rules that power AfriSpeech's speech and NLP work for African languages and English.">
   <Navigation slot="nav" />
 
   <section class="bg-white border-b border-neutral-200 pt-20 pb-14 sm:pt-24 sm:pb-16">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-4">Flagship / Phonetics</p>
-      <h1 class="text-3xl sm:text-4xl font-bold text-forest-800 tracking-tight mb-4">Africa-G2P</h1>
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-4">Phoneme rules</p>
+      <h1 class="text-3xl sm:text-4xl font-bold text-forest-800 tracking-tight mb-4">Africa-G2P: the phoneme layer</h1>
       <p class="max-w-2xl text-lg text-ink-500 leading-relaxed">
-        Grapheme-to-phoneme conversion and phoneme-aware tokenisation for African languages and English,
-        with an IPA word-level lexicon for audible, readable transcriptions.
+        Africa-G2P is the phoneme layer that powers AfriSpeech's speech and NLP work. It maps written
+        text to phonemes for African languages and English, with phoneme-aware tokenisation and an IPA
+        word-level lexicon for audible, readable transcriptions.
       </p>
     </div>
   </section>
@@ -21,15 +22,16 @@ import Footer from '../components/Footer.astro';
   <section class="bg-neutral-50 border-b border-neutral-200 py-14 sm:py-16">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-3 gap-10">
       <div class="lg:col-span-2">
-        <h2 class="text-2xl font-bold text-forest-800 mb-4">Text to sound, language by language</h2>
+        <h2 class="text-2xl font-bold text-forest-800 mb-4">Text to sound, inside the wider stack</h2>
         <p class="text-ink-600 leading-relaxed mb-4">
           Africa-G2P maps written text to phonemes while preserving orthography and handling the mixed Latin,
           Arabic and other scripts used across African languages. It produces readable IPA transcriptions,
           phoneme IDs for text-to-speech front ends, and phoneme-aware tokens for language models.
         </p>
         <p class="text-ink-600 leading-relaxed mb-6">
-          Built as open source tooling with a Google Colab notebook and a Hugging Face space, so it can be
-          tested without setting up an environment.
+          We use it as the phoneme layer behind Africa-TTS and related work, not as a separate product.
+          It is also available as open source tooling with a Google Colab notebook and a Hugging Face space,
+          so it can be tested without setting up an environment.
         </p>
         <div class="flex flex-wrap gap-5 text-sm font-semibold">
           <a href="https://github.com/AfriSpeech/africa-g2p" target="_blank" rel="noopener" class="text-forest-700 hover:underline underline-offset-4">GitHub &rarr;</a>

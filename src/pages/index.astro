@@ -7,7 +7,7 @@ import { getTraffic } from '../lib/github-traffic.mjs';
 const traffic = await getTraffic();
 ---
 
-<Base title="AfriSpeech | Open-source speech for African languages" appendSiteName={false} description="Africa-TTS and Africa-G2P: open-source text-to-speech and grapheme-to-phoneme tools for African languages, with a dedicated hosted API.">
+<Base title="AfriSpeech | Open-source speech for African languages" appendSiteName={false} description="Africa-TTS: open-source multilingual text-to-speech for African languages, powered by phoneme-aware G2P tooling, with a dedicated hosted API.">
   <Navigation slot="nav" />
 
   <section class="bg-white border-b border-neutral-200">
@@ -18,9 +18,9 @@ const traffic = await getTraffic();
       <p class="max-w-2xl text-lg text-ink-500 leading-relaxed mb-8">
         We build the language infrastructure that others can build on. Our flagship work is
         <a href="/africa-tts" class="text-forest-700 font-medium underline-offset-4 hover:underline">Africa-TTS</a>
-        and
+        — open, practical, and made for real African text and speech, with
         <a href="/africa-g2p" class="text-forest-700 font-medium underline-offset-4 hover:underline">Africa-G2P</a>
-        — open, practical, and made for real African text and speech.
+        phoneme rules powering its multilingual front ends.
       </p>
       <div class="flex flex-wrap gap-3">
         <a href="/africa-tts" class="inline-flex items-center px-5 py-2.5 rounded-full bg-forest-700 text-white text-sm font-semibold hover:bg-forest-800 transition-colors">
@@ -61,46 +61,33 @@ const traffic = await getTraffic();
       <div class="flex items-end justify-between gap-6 mb-10">
         <div>
           <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-2">Flagship work</p>
-          <h2 class="text-2xl sm:text-3xl font-bold text-forest-800 tracking-tight">Two tools, built to be used</h2>
+          <h2 class="text-2xl sm:text-3xl font-bold text-forest-800 tracking-tight">One flagship stack, built to be used</h2>
         </div>
         <a href="https://github.com/AfriSpeech" target="_blank" rel="noopener" class="hidden sm:inline text-sm font-semibold text-forest-700 hover:underline underline-offset-4">All code on GitHub &rarr;</a>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="grid grid-cols-1 gap-6 max-w-3xl">
         <article class="bg-white border border-neutral-200 rounded-md p-8 hover:shadow-card transition-shadow">
-          <p class="font-mono text-xs text-forest-600 mb-3">01 / Text to speech</p>
+          <p class="font-mono text-xs text-forest-600 mb-3">Text to speech</p>
           <h3 class="text-2xl font-bold text-forest-800 mb-3">Africa-TTS</h3>
           <p class="text-ink-500 leading-relaxed mb-5">
             Text-to-speech for 92 African languages and English, with voice cloning. Fast enough
             on an ordinary CPU, with an OpenAI-compatible server for production use.
           </p>
+          <p class="text-sm text-ink-600 leading-relaxed mb-5">
+            Africa-G2P phoneme rules power the multilingual text front end across 750 African
+            language rule sets, so one stack can handle mixed Latin, Arabic and other scripts.
+          </p>
           <ul class="space-y-2 text-sm text-ink-600 mb-6">
             <li>92 African languages plus English</li>
             <li>Runs on CPU; GPU optional</li>
             <li>Voice cloning and streaming</li>
+            <li>Phoneme rules for 750 African languages</li>
           </ul>
           <div class="flex flex-wrap gap-5 text-sm font-semibold">
             <a href="/africa-tts" class="text-forest-700 hover:underline underline-offset-4">Project page &rarr;</a>
             <a href="https://github.com/AfriSpeech/africa-tts" target="_blank" rel="noopener" class="text-ink-600 hover:text-forest-700">GitHub &rarr;</a>
             <a href="/africa-tts/#try-africa-tts" class="text-ink-600 hover:text-forest-700">Live demo &darr;</a>
-          </div>
-        </article>
-
-        <article class="bg-white border border-neutral-200 rounded-md p-8 hover:shadow-card transition-shadow">
-          <p class="font-mono text-xs text-forest-600 mb-3">02 / Phonemes</p>
-          <h3 class="text-2xl font-bold text-forest-800 mb-3">Africa-G2P</h3>
-          <p class="text-ink-500 leading-relaxed mb-5">
-            Grapheme-to-phoneme conversion for 750 African languages with rule tables —
-            native phonemes, IPA, shared spelling and a reversible ASCII form, from one rule set.
-          </p>
-          <ul class="space-y-2 text-sm text-ink-600 mb-6">
-            <li>750 African languages with rules</li>
-            <li>Pure Python, no runtime dependencies</li>
-            <li>Native C library for on-device use</li>
-          </ul>
-          <div class="flex flex-wrap gap-5 text-sm font-semibold">
-            <a href="/africa-g2p" class="text-forest-700 hover:underline underline-offset-4">Project page &rarr;</a>
-            <a href="https://github.com/AfriSpeech/africa-g2p" target="_blank" rel="noopener" class="text-ink-600 hover:text-forest-700">GitHub &rarr;</a>
           </div>
         </article>
       </div>
