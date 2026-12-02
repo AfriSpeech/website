@@ -139,6 +139,7 @@ import Footer from '../components/Footer.astro';
     const langNote = document.querySelector('#tts-demo-lang-note');
     let languages = [];
     let objectUrl = null;
+    const DEFAULT_LANGUAGE = 'twi';
 
     const escapeHtml = (value) => String(value)
       .replace(/&/g, '&')
@@ -153,7 +154,7 @@ import Footer from '../components/Footer.astro';
 
     function renderLanguages(query = '') {
       const q = String(query || '').toLowerCase().trim();
-      const wanted = select.value;
+      const wanted = q ? select.value : (byCode.has(DEFAULT_LANGUAGE) ? DEFAULT_LANGUAGE : select.value);
       const matches = languages
         .filter((lang) => !q || lang.name.toLowerCase().includes(q) || lang.code.toLowerCase().includes(q))
         .sort((a, b) => a.name.localeCompare(b.name, 'en'));
@@ -224,8 +225,6 @@ import Footer from '../components/Footer.astro';
         languages = data;
         languages.forEach((lang) => byCode.set(lang.code, lang));
         updateLanguageNote();
-        const initial = byCode.has('twi') ? 'twi' : (languages[0] ? languages[0].code : '');
-        select.value = initial;
         renderLanguages('');
       })
       .catch((error) => {
