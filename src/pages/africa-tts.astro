@@ -80,30 +80,6 @@ import Footer from '../components/Footer.astro';
     </div>
   </section>
 
-  <section id="tts-demo-leaderboard" class="bg-white border-b border-neutral-200 py-14 sm:py-16">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl">
-        <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-4">Leaderboard</p>
-        <h2 class="text-2xl font-bold text-forest-800 mb-3">Top languages by demo feedback</h2>
-        <p class="text-ink-600 leading-relaxed">
-          Live ratings from the Africa-TTS demo. A language is ranked only when its good-minus-poor
-          score is positive; negative feedback is still stored on the demo server.
-        </p>
-      </div>
-
-      <div class="mt-8 bg-white border border-neutral-200 rounded-md p-4 sm:p-6">
-        <div id="tts-demo-leaderboard-chart" class="space-y-4" role="list" aria-label="Top languages by positive feedback score"></div>
-        <div class="mt-6 flex flex-wrap gap-5 text-xs text-ink-500">
-          <span class="inline-flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-forest-600"></span>Trained language</span>
-          <span class="inline-flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-forest-300"></span>Experimental language</span>
-          <span class="inline-flex items-center gap-2"><span class="inline-block h-0 w-5 border-t border-forest-700"></span>Score is good ratings minus poor ratings</span>
-        </div>
-      </div>
-
-      <p id="tts-demo-leaderboard-status" class="text-xs text-ink-500 mt-4" aria-live="polite"></p>
-    </div>
-  </section>
-
   <section class="bg-neutral-50 border-b border-neutral-200 py-14 sm:py-16">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-3 gap-10">
       <div class="lg:col-span-2">
@@ -188,8 +164,6 @@ import Footer from '../components/Footer.astro';
     const feedbackDown = document.querySelector('#tts-demo-feedback-down');
     const feedbackStatus = document.querySelector('#tts-demo-feedback-status');
     const feedbackContext = document.querySelector('#tts-demo-feedback-context');
-    const leaderboardChart = document.querySelector('#tts-demo-leaderboard-chart');
-    const leaderboardStatus = document.querySelector('#tts-demo-leaderboard-status');
 
     function feedbackLanguageLabel(lang) {
       return `${lang.name}${lang.experimental ? ' (experimental)' : ''}`;
@@ -232,94 +206,10 @@ import Footer from '../components/Footer.astro';
         if (!response.ok) throw new Error(data.error || `Request failed (${response.status})`);
 
         feedbackStatus.textContent = 'Thanks for the feedback.';
-        renderLeaderboard(data);
       } catch (error) {
         feedbackStatus.textContent = error.message || 'Could not record feedback.';
         feedbackUp.disabled = false;
         feedbackDown.disabled = false;
-      }
-    }
-
-    function renderLeaderboard(data) {
-      const entries = Array.isArray(data.languages) ? data.languages : [];
-      leaderboardChart.replaceChildren();
-
-      if (!entries.length) {
-        leaderboardStatus.textContent = 'No ranked languages yet. Rate a generated language to build the chart.';
-        return;
-      }
-
-      const maxScore = Math.max(...entries.map((entry) => Number(entry.score) || 0), 1);
-
-      entries.forEach((entry, index) => {
-        const known = byCode.get(entry.code);
-        const label = known ? feedbackLanguageLabel(known) : entry.name;
-        const score = Number(entry.score) || 0;
-        const up = Number(entry.up) || 0;
-        const down = Number(entry.down) || 0;
-        const width = `${Math.max((score / maxScore) * 100, 6)}%`;
-
-        const row = document.createElement('div');
-        row.className = 'grid grid-cols-1 gap-3 sm:grid-cols-[11rem_1fr_7rem] sm:items-center';
-        row.setAttribute('role', 'listitem');
-        row.setAttribute('aria-label', `${label}. Score ${score}. Good ${up}. Poor ${down}.`);
-
-        const identity = document.createElement('div');
-        identity.className = 'flex min-w-0 items-center gap-3';
-
-        const rank = document.createElement('span');
-        rank.className = 'w-6 text-xs font-semibold text-ink-300 tabular-nums';
-        rank.textContent = String(index + 1);
-
-        const name = document.createElement('span');
-        name.className = 'truncate text-sm font-medium text-ink-700';
-        name.textContent = label;
-        name.title = label;
-
-        identity.append(rank, name);
-
-        const track = document.createElement('div');
-        track.className = 'h-2.5 w-full overflow-hidden rounded-full bg-ink-100';
-        track.title = `${label}\nScore: ${score}\nGood: ${up}\nPoor: ${down}`;
-
-        const bar = document.createElement('div');
-        bar.className = `h-full rounded-full transition-[width] duration-500 ease-out ${
-          known?.experimental
-            ? 'bg-forest-300 hover:bg-forest-400'
-            : 'bg-forest-600 hover:bg-forest-700'
-        }`;
-        bar.style.width = width;
-
-        track.append(bar);
-
-        const values = document.createElement('div');
-        values.className = 'flex items-center justify-between gap-3 sm:justify-end';
-
-        const scoreValue = document.createElement('span');
-        scoreValue.className = 'text-sm font-bold text-forest-800 tabular-nums';
-        scoreValue.textContent = `+${score}`;
-
-        const counts = document.createElement('span');
-        counts.className = 'text-xs text-ink-500 tabular-nums';
-        counts.textContent = `${up} good · ${down} poor`;
-
-        values.append(scoreValue, counts);
-        row.append(identity, track, values);
-        leaderboardChart.append(row);
-      });
-
-      const totals = data.totals || {};
-      leaderboardStatus.textContent = `Ranked ${totals.languages || 0} languages with a positive net score, from ${totals.votes || 0} live ratings.`;
-    }
-
-    async function loadLeaderboard() {
-      try {
-        const response = await fetch('/api/tts-demo-feedback');
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.error || 'Could not load the leaderboard.');
-        renderLeaderboard(data);
-      } catch (error) {
-        leaderboardStatus.textContent = error.message || 'Could not load the leaderboard.';
       }
     }
 
@@ -412,7 +302,6 @@ import Footer from '../components/Footer.astro';
         languages.forEach((lang) => byCode.set(lang.code, lang));
         updateLanguageNote();
         renderLanguages('');
-        loadLeaderboard();
       })
       .catch((error) => {
         status.textContent = error.message || 'Could not load the language list.';
