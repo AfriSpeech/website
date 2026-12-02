@@ -58,7 +58,54 @@ import Footer from '../components/Footer.astro';
       <div id="tts-demo-result" class="hidden mt-6 bg-white border border-neutral-200 rounded-md p-6">
         <audio id="tts-demo-audio" controls class="w-full"></audio>
         <p id="tts-demo-meta" class="text-xs text-ink-500 mt-3"></p>
+
+        <div class="mt-5 border-t border-neutral-200 pt-4">
+          <div class="flex flex-wrap items-center gap-3">
+            <p class="text-sm text-ink-600">How did that audio sound?</p>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="tts-demo-feedback-up" type="button" disabled aria-label="Thumbs up" class="inline-flex items-center gap-2 rounded-full border border-neutral-300 px-3 py-1.5 text-sm font-semibold text-ink-700 transition-colors hover:bg-neutral-50 disabled:cursor-not-allowed disabled:opacity-50">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 21h3V10H2v11zm19-11a2 2 0 0 0-2-2h-6.31l.95-4.57.03-.32a1.5 1.5 0 0 0-.44-1.06L12.17 1 6.59 6.59A2 2 0 0 0 6 8v11a2 2 0 0 0 2 2h9a2 2 0 0 0 1.83-1.2l3.02-7.05A2 2 0 0 0 22 12v-1.83z"/></svg>
+                Good
+              </button>
+              <button id="tts-demo-feedback-down" type="button" disabled aria-label="Thumbs down" class="inline-flex items-center gap-2 rounded-full border border-neutral-300 px-3 py-1.5 text-sm font-semibold text-ink-700 transition-colors hover:bg-neutral-50 disabled:cursor-not-allowed disabled:opacity-50">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="translate(0,24) scale(1,-1)"><path d="M2 21h3V10H2v11zm19-11a2 2 0 0 0-2-2h-6.31l.95-4.57.03-.32a1.5 1.5 0 0 0-.44-1.06L12.17 1 6.59 6.59A2 2 0 0 0 6 8v11a2 2 0 0 0 2 2h9a2 2 0 0 0 1.83-1.2l3.02-7.05A2 2 0 0 0 22 12v-1.83z"/></g></svg>
+                Poor
+              </button>
+            </div>
+            <span id="tts-demo-feedback-status" class="text-sm text-ink-500" aria-live="polite"></span>
+          </div>
+          <p id="tts-demo-feedback-context" class="mt-2 text-xs text-ink-500">Generate audio first to rate the last generated language.</p>
+        </div>
       </div>
+    </div>
+  </section>
+
+  <section id="tts-demo-leaderboard" class="bg-white border-b border-neutral-200 py-14 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-4">Leaderboard</p>
+        <h2 class="text-2xl font-bold text-forest-800 mb-3">Top languages by demo feedback</h2>
+        <p class="text-ink-600 leading-relaxed">
+          Live ratings from the Africa-TTS demo. The score is good ratings minus poor ratings.
+        </p>
+      </div>
+
+      <div class="mt-8 overflow-x-auto bg-white border border-neutral-200 rounded-md">
+        <table class="w-full text-sm border-collapse">
+          <thead>
+            <tr class="bg-forest-800 text-white">
+              <th class="px-4 py-3 text-left font-semibold">#</th>
+              <th class="px-4 py-3 text-left font-semibold">Language</th>
+              <th class="px-4 py-3 text-right font-semibold">Good</th>
+              <th class="px-4 py-3 text-right font-semibold">Poor</th>
+              <th class="px-4 py-3 text-right font-semibold">Score</th>
+            </tr>
+          </thead>
+          <tbody id="tts-demo-leaderboard-rows" class="divide-y divide-neutral-200"></tbody>
+        </table>
+      </div>
+
+      <p id="tts-demo-leaderboard-status" class="text-xs text-ink-500 mt-4" aria-live="polite"></p>
     </div>
   </section>
 
@@ -139,7 +186,126 @@ import Footer from '../components/Footer.astro';
     const langNote = document.querySelector('#tts-demo-lang-note');
     let languages = [];
     let objectUrl = null;
+    let lastGeneratedLanguage = null;
     const DEFAULT_LANGUAGE = 'twi';
+
+    const feedbackUp = document.querySelector('#tts-demo-feedback-up');
+    const feedbackDown = document.querySelector('#tts-demo-feedback-down');
+    const feedbackStatus = document.querySelector('#tts-demo-feedback-status');
+    const feedbackContext = document.querySelector('#tts-demo-feedback-context');
+    const leaderboardRows = document.querySelector('#tts-demo-leaderboard-rows');
+    const leaderboardStatus = document.querySelector('#tts-demo-leaderboard-status');
+
+    function feedbackLanguageLabel(lang) {
+      return `${lang.name}${lang.experimental ? ' (experimental)' : ''}`;
+    }
+
+    function setFeedbackIdle() {
+      feedbackUp.disabled = true;
+      feedbackDown.disabled = true;
+      feedbackStatus.textContent = '';
+      feedbackContext.textContent = 'Generate audio first to rate the last generated language.';
+    }
+
+    function enableFeedback() {
+      feedbackUp.disabled = false;
+      feedbackDown.disabled = false;
+      feedbackContext.textContent = `Rate the generated audio for ${feedbackLanguageLabel(lastGeneratedLanguage)}.`;
+    }
+
+    async function sendFeedback(rating) {
+      if (!lastGeneratedLanguage) return;
+
+      feedbackUp.disabled = true;
+      feedbackDown.disabled = true;
+      feedbackStatus.textContent = 'Sending feedback…';
+
+      try {
+        const response = await fetch('/api/tts-demo-feedback', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            lang: lastGeneratedLanguage.code,
+            name: lastGeneratedLanguage.name,
+            voice: lastGeneratedLanguage.code,
+            rating,
+          }),
+        });
+
+        const raw = await response.text();
+        const data = raw ? JSON.parse(raw) : {};
+        if (!response.ok) throw new Error(data.error || `Request failed (${response.status})`);
+
+        feedbackStatus.textContent = 'Thanks for the feedback.';
+        renderLeaderboard(data);
+      } catch (error) {
+        feedbackStatus.textContent = error.message || 'Could not record feedback.';
+        feedbackUp.disabled = false;
+        feedbackDown.disabled = false;
+      }
+    }
+
+    function renderLeaderboard(data) {
+      const entries = Array.isArray(data.languages) ? data.languages : [];
+      leaderboardRows.replaceChildren();
+
+      if (!entries.length) {
+        leaderboardStatus.textContent = 'No ratings yet. Be the first to rate a generated demo.';
+        return;
+      }
+
+      entries.forEach((entry, index) => {
+        const known = byCode.get(entry.code);
+        const label = known ? feedbackLanguageLabel(known) : entry.name;
+        const row = document.createElement('tr');
+        row.className = 'hover:bg-neutral-50';
+
+        const rank = document.createElement('td');
+        rank.className = 'px-4 py-3 text-ink-500';
+        rank.textContent = String(index + 1);
+        row.append(rank);
+
+        const name = document.createElement('td');
+        name.className = 'px-4 py-3 font-medium text-ink-700';
+        name.textContent = label;
+        row.append(name);
+
+        const up = document.createElement('td');
+        up.className = 'px-4 py-3 text-right text-ink-600';
+        up.textContent = String(entry.up);
+        row.append(up);
+
+        const down = document.createElement('td');
+        down.className = 'px-4 py-3 text-right text-ink-600';
+        down.textContent = String(entry.down);
+        row.append(down);
+
+        const score = document.createElement('td');
+        score.className = 'px-4 py-3 text-right font-semibold text-forest-800';
+        score.textContent = String(entry.score);
+        row.append(score);
+
+        leaderboardRows.append(row);
+      });
+
+      const totals = data.totals || {};
+      leaderboardStatus.textContent = `Based on ${totals.votes || 0} ratings across ${totals.languages || 0} languages.`;
+    }
+
+    async function loadLeaderboard() {
+      try {
+        const response = await fetch('/api/tts-demo-feedback');
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Could not load the leaderboard.');
+        renderLeaderboard(data);
+      } catch (error) {
+        leaderboardStatus.textContent = error.message || 'Could not load the leaderboard.';
+      }
+    }
+
+    feedbackUp.addEventListener('click', () => sendFeedback('up'));
+    feedbackDown.addEventListener('click', () => sendFeedback('down'));
+    setFeedbackIdle();
 
     const escapeHtml = (value) => String(value)
       .replace(/&/g, '&')
@@ -226,6 +392,7 @@ import Footer from '../components/Footer.astro';
         languages.forEach((lang) => byCode.set(lang.code, lang));
         updateLanguageNote();
         renderLanguages('');
+        loadLeaderboard();
       })
       .catch((error) => {
         status.textContent = error.message || 'Could not load the language list.';
@@ -280,10 +447,21 @@ import Footer from '../components/Footer.astro';
           ? `${Number(audioSeconds).toFixed(2)}s of audio`
           : '';
         status.textContent = 'Ready.';
+
+        const selectedLanguage = byCode.get(language);
+        lastGeneratedLanguage = {
+          code: language,
+          name: selectedLanguage ? selectedLanguage.name : language,
+          experimental: selectedLanguage ? selectedLanguage.status === 'experimental' : false,
+        };
+        enableFeedback();
+
         await audio.play().catch(() => {});
       } catch (error) {
         status.textContent = error.message || 'Could not generate speech.';
         result.classList.add('hidden');
+        lastGeneratedLanguage = null;
+        setFeedbackIdle();
       } finally {
         button.disabled = false;
         button.textContent = 'Generate speech';
