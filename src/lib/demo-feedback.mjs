@@ -79,7 +79,7 @@ export async function recordFeedback({ lang, rating, name = '', voice = '' }) {
   return entry;
 }
 
-export async function getFeedbackLeaderboard({ limit = MAX_LEADERBOARD } = {}) {
+export async function getFeedbackLeaderboard({ limit = MAX_LEADERBOARD, rankedOnly = true } = {}) {
   await loadFeedback();
 
   const languages = Object.values(state.languages)
@@ -93,6 +93,7 @@ export async function getFeedbackLeaderboard({ limit = MAX_LEADERBOARD } = {}) {
       votes: Number(entry.up || 0) + Number(entry.down || 0),
     }))
     .filter((entry) => entry.votes > 0)
+    .filter((entry) => (rankedOnly ? entry.score > 0 : true))
     .sort((a, b) => b.score - a.score
       || b.votes - a.votes
       || String(a.name).localeCompare(String(b.name), 'en'));
@@ -107,9 +108,10 @@ export async function getFeedbackLeaderboard({ limit = MAX_LEADERBOARD } = {}) {
       positive: languages.reduce((sum, entry) => sum + entry.up, 0),
       negative: languages.reduce((sum, entry) => sum + entry.down, 0),
       languages: languages.length,
+      rankedOnly,
       summary: languages.length === 1
-        ? `1 rated language`
-        : `${languages.length} rated languages`,
+        ? `1 ${rankedOnly ? 'ranked' : 'rated'} language`
+        : `${languages.length} ${rankedOnly ? 'ranked' : 'rated'} languages`,
     },
   };
 }

@@ -86,23 +86,32 @@ import Footer from '../components/Footer.astro';
         <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-4">Leaderboard</p>
         <h2 class="text-2xl font-bold text-forest-800 mb-3">Top languages by demo feedback</h2>
         <p class="text-ink-600 leading-relaxed">
-          Live ratings from the Africa-TTS demo. The score is good ratings minus poor ratings.
+          Live ratings from the Africa-TTS demo. A language is ranked only when its good-minus-poor
+          score is positive; negative feedback is still stored on the demo server.
         </p>
       </div>
 
-      <div class="mt-8 overflow-x-auto bg-white border border-neutral-200 rounded-md">
-        <table class="w-full text-sm border-collapse">
-          <thead>
-            <tr class="bg-forest-800 text-white">
-              <th class="px-4 py-3 text-left font-semibold">#</th>
-              <th class="px-4 py-3 text-left font-semibold">Language</th>
-              <th class="px-4 py-3 text-right font-semibold">Good</th>
-              <th class="px-4 py-3 text-right font-semibold">Poor</th>
-              <th class="px-4 py-3 text-right font-semibold">Score</th>
-            </tr>
-          </thead>
-          <tbody id="tts-demo-leaderboard-rows" class="divide-y divide-neutral-200"></tbody>
-        </table>
+      <div class="mt-8 bg-white border border-neutral-200 rounded-md p-4 sm:p-6">
+        <div class="overflow-x-auto">
+          <div class="min-w-max">
+            <div class="relative h-64 pt-6">
+              <div class="pointer-events-none absolute inset-x-0 bottom-0 top-6 flex flex-col justify-between" aria-hidden="true">
+                <span class="border-t border-neutral-200"></span>
+                <span class="border-t border-neutral-200"></span>
+                <span class="border-t border-neutral-200"></span>
+                <span class="border-t border-neutral-200"></span>
+                <span class="border-t border-neutral-300"></span>
+              </div>
+              <div id="tts-demo-leaderboard-chart" class="relative flex h-full items-end gap-2" role="list" aria-label="Top languages by positive feedback score"></div>
+            </div>
+            <div id="tts-demo-leaderboard-labels" class="mt-3 flex gap-2" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-5 text-xs text-ink-500">
+          <span class="inline-flex items-center gap-2"><span class="h-3 w-3 rounded-sm bg-forest-600"></span>Trained language</span>
+          <span class="inline-flex items-center gap-2"><span class="h-3 w-3 rounded-sm bg-forest-300"></span>Experimental language</span>
+          <span class="inline-flex items-center gap-2"><span class="inline-block h-0 w-5 border-t border-forest-700"></span>Score is good ratings minus poor ratings</span>
+        </div>
       </div>
 
       <p id="tts-demo-leaderboard-status" class="text-xs text-ink-500 mt-4" aria-live="polite"></p>
@@ -193,7 +202,8 @@ import Footer from '../components/Footer.astro';
     const feedbackDown = document.querySelector('#tts-demo-feedback-down');
     const feedbackStatus = document.querySelector('#tts-demo-feedback-status');
     const feedbackContext = document.querySelector('#tts-demo-feedback-context');
-    const leaderboardRows = document.querySelector('#tts-demo-leaderboard-rows');
+    const leaderboardChart = document.querySelector('#tts-demo-leaderboard-chart');
+    const leaderboardLabels = document.querySelector('#tts-demo-leaderboard-labels');
     const leaderboardStatus = document.querySelector('#tts-demo-leaderboard-status');
 
     function feedbackLanguageLabel(lang) {
@@ -247,49 +257,63 @@ import Footer from '../components/Footer.astro';
 
     function renderLeaderboard(data) {
       const entries = Array.isArray(data.languages) ? data.languages : [];
-      leaderboardRows.replaceChildren();
+      leaderboardChart.replaceChildren();
+      leaderboardLabels.replaceChildren();
 
       if (!entries.length) {
-        leaderboardStatus.textContent = 'No ratings yet. Be the first to rate a generated demo.';
+        leaderboardStatus.textContent = 'No ranked languages yet. Rate a generated language to build the chart.';
         return;
       }
+
+      const maxScore = Math.max(...entries.map((entry) => Number(entry.score) || 0), 1);
 
       entries.forEach((entry, index) => {
         const known = byCode.get(entry.code);
         const label = known ? feedbackLanguageLabel(known) : entry.name;
-        const row = document.createElement('tr');
-        row.className = 'hover:bg-neutral-50';
+        const score = Number(entry.score) || 0;
+        const up = Number(entry.up) || 0;
+        const down = Number(entry.down) || 0;
+        const barHeight = `${Math.max((score / maxScore) * 92, 4)}%`;
 
-        const rank = document.createElement('td');
-        rank.className = 'px-4 py-3 text-ink-500';
+        const column = document.createElement('div');
+        column.className = 'relative flex h-full w-16 shrink-0 items-end';
+        column.setAttribute('role', 'listitem');
+        column.title = `${label}\nScore: ${score}\nGood: ${up}\nPoor: ${down}`;
+
+        const bar = document.createElement('div');
+        bar.className = `w-full rounded-t border transition-[height] duration-500 ease-out ${
+          known?.experimental
+            ? 'bg-forest-300 border-forest-400 hover:bg-forest-400'
+            : 'bg-forest-600 border-forest-700 hover:bg-forest-700'
+        }`;
+        bar.style.height = barHeight;
+
+        const value = document.createElement('span');
+        value.className = 'absolute left-0 right-0 text-center text-[11px] font-semibold text-forest-800';
+        value.style.bottom = `calc(${barHeight} + 6px)`;
+        value.textContent = String(score);
+
+        column.append(bar, value);
+        leaderboardChart.append(column);
+
+        const labelColumn = document.createElement('div');
+        labelColumn.className = 'w-16 shrink-0 text-center';
+
+        const rank = document.createElement('div');
+        rank.className = 'text-[10px] text-ink-400';
         rank.textContent = String(index + 1);
-        row.append(rank);
 
-        const name = document.createElement('td');
-        name.className = 'px-4 py-3 font-medium text-ink-700';
+        const name = document.createElement('div');
+        name.className = 'truncate text-[11px] text-ink-600';
         name.textContent = label;
-        row.append(name);
+        name.title = label;
 
-        const up = document.createElement('td');
-        up.className = 'px-4 py-3 text-right text-ink-600';
-        up.textContent = String(entry.up);
-        row.append(up);
-
-        const down = document.createElement('td');
-        down.className = 'px-4 py-3 text-right text-ink-600';
-        down.textContent = String(entry.down);
-        row.append(down);
-
-        const score = document.createElement('td');
-        score.className = 'px-4 py-3 text-right font-semibold text-forest-800';
-        score.textContent = String(entry.score);
-        row.append(score);
-
-        leaderboardRows.append(row);
+        labelColumn.append(rank, name);
+        leaderboardLabels.append(labelColumn);
       });
 
       const totals = data.totals || {};
-      leaderboardStatus.textContent = `Based on ${totals.votes || 0} ratings across ${totals.languages || 0} languages.`;
+      leaderboardStatus.textContent = `Ranked ${totals.languages || 0} languages with a positive net score, from ${totals.votes || 0} live ratings.`;
     }
 
     async function loadLeaderboard() {

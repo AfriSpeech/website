@@ -104,7 +104,9 @@ app.post('/api/tts-demo-feedback', handleTtsDemoFeedback);
 app.post('/.netlify/functions/tts-demo-feedback', handleTtsDemoFeedback);
 app.get('/api/tts-demo-feedback', async (req, res) => {
   try {
-    const leaderboard = await getFeedbackLeaderboard();
+    const scope = String(req.query.scope || '').toLowerCase();
+    const rankedOnly = scope !== 'all';
+    const leaderboard = await getFeedbackLeaderboard({ rankedOnly });
     return res.status(200).json(leaderboard);
   } catch (err) {
     return res.status(500).json({ error: 'Could not load feedback.' });
@@ -112,7 +114,9 @@ app.get('/api/tts-demo-feedback', async (req, res) => {
 });
 app.get('/.netlify/functions/tts-demo-feedback', async (req, res) => {
   try {
-    const leaderboard = await getFeedbackLeaderboard();
+    const scope = String(req.query.scope || '').toLowerCase();
+    const rankedOnly = scope !== 'all';
+    const leaderboard = await getFeedbackLeaderboard({ rankedOnly });
     return res.status(200).json(leaderboard);
   } catch (err) {
     return res.status(500).json({ error: 'Could not load feedback.' });
