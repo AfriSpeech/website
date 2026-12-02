@@ -2,12 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
-
-const speakEndpoint = (import.meta.env.PUBLIC_LISTEN_ENDPOINT || 'https://listen.afrispeech.org').trim();
-const speakKey = (import.meta.env.PUBLIC_LISTEN_API_KEY || '098c7a395adcc7ed92698eece81d3fdd6ad2e5148650675e').trim();
 ---
 
-<Base title="Africa-TTS" description="Text-to-speech for 92 African languages and English, with voice cloning. Open source, CPU-first, with dedicated deployments available on request.">
+<Base title="Africa-TTS" description="Text-to-speech for 92 African languages and English, with experimental coverage for hundreds more. Open source, CPU-first, with dedicated deployments available on request.">
   <Navigation slot="nav" />
 
   <section class="bg-white border-b border-neutral-200 pt-20 pb-14 sm:pt-24 sm:pb-16">
@@ -15,8 +12,8 @@ const speakKey = (import.meta.env.PUBLIC_LISTEN_API_KEY || '098c7a395adcc7ed9269
       <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-4">Flagship / Speech</p>
       <h1 class="text-3xl sm:text-4xl font-bold text-forest-800 tracking-tight mb-4">Africa-TTS</h1>
       <p class="max-w-2xl text-lg text-ink-500 leading-relaxed">
-        Text-to-speech for 92 African languages and English, with voice cloning. Built on
-        Pocket TTS, open source, and fast enough to run on an ordinary CPU.
+        Text-to-speech for 92 African languages and English, with experimental coverage for hundreds more.
+        Built on Pocket TTS, open source, and fast enough to run on an ordinary CPU.
       </p>
     </div>
   </section>
@@ -26,30 +23,30 @@ const speakKey = (import.meta.env.PUBLIC_LISTEN_API_KEY || '098c7a395adcc7ed9269
       <div class="max-w-3xl">
 <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-4">Try it</p>
           <h2 class="text-2xl font-bold text-forest-800 mb-3">Hear Africa-TTS in your browser</h2>
-          <p class="text-ink-600 leading-relaxed">
-            Type text, choose a language, and generate audio with the full-precision model. No Hugging Face sign-in needed.
-          </p>
+<p class="text-ink-600 leading-relaxed">
+          Type text, choose a language from the full Africa TTS demo catalogue, and generate audio with the
+          official model server. Trained languages include examples from the official demo; experimental
+          languages start blank because you can enter your own text.
+        </p>
       </div>
 
       <form id="tts-demo-form" class="mt-8 bg-white border border-neutral-200 rounded-md p-6 shadow-card">
-        <div class="grid grid-cols-1 md:grid-cols-[1fr_220px] gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-[1fr_260px] gap-6">
           <div>
             <label for="tts-demo-text" class="block text-sm font-semibold text-forest-800 mb-2">Text</label>
-            <textarea id="tts-demo-text" rows="4" maxlength="500" required class="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm text-ink-700 focus:border-forest-600 focus:ring-2 focus:ring-forest-100">Akwaaba! Yɛreka Akan asa. Medaase.</textarea>
+            <textarea id="tts-demo-text" rows="4" maxlength="500" required class="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm text-ink-700 focus:border-forest-600 focus:ring-2 focus:ring-forest-100"></textarea>
+            <div class="mt-3">
+              <p class="text-xs font-semibold text-ink-500">Examples</p>
+              <div id="tts-demo-examples" class="flex flex-wrap gap-2 mt-2"></div>
+              <p id="tts-demo-examples-note" class="text-xs text-ink-500 mt-2"></p>
+            </div>
           </div>
           <div>
-            <label for="tts-demo-lang" class="block text-sm font-semibold text-forest-800 mb-2">Language</label>
-            <select id="tts-demo-lang" class="w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-ink-700 focus:border-forest-600 focus:ring-2 focus:ring-forest-100">
-              <option value="twi" selected>Twi</option>
-              <option value="aka">Akan</option>
-              <option value="ewe">Ewe</option>
-              <option value="hau">Hausa</option>
-              <option value="yor">Yoruba</option>
-              <option value="eng">English</option>
-              <option value="swh">Swahili</option>
-              <option value="zul">Zulu</option>
-            </select>
-            <p class="text-xs text-ink-500 mt-2">Longer text is synthesized in sentence-sized chunks.</p>
+            <label for="tts-demo-search" class="block text-sm font-semibold text-forest-800 mb-2">Search languages</label>
+            <input id="tts-demo-search" type="search" placeholder="Try Twi, Akan, Yoruba..." class="mb-3 w-full rounded-md border border-neutral-300 px-3 py-2 text-sm text-ink-700 focus:border-forest-600 focus:ring-2 focus:ring-forest-100" />
+            <label for="tts-demo-lang" class="sr-only">Language</label>
+            <select id="tts-demo-lang" class="w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-ink-700 focus:border-forest-600 focus:ring-2 focus:ring-forest-100"></select>
+            <p id="tts-demo-lang-note" class="text-xs text-ink-500 mt-2"></p>
           </div>
         </div>
         <div class="mt-6 flex flex-wrap items-center gap-4">
@@ -88,7 +85,7 @@ const speakKey = (import.meta.env.PUBLIC_LISTEN_API_KEY || '098c7a395adcc7ed9269
       <aside class="bg-white border border-neutral-200 rounded-md p-6 h-fit">
         <p class="font-mono text-xs text-forest-600 mb-4">At a glance</p>
         <dl class="space-y-4 text-sm">
-          <div><dt class="text-ink-500">Languages</dt><dd class="font-semibold text-forest-800">92 African + English</dd></div>
+          <div><dt class="text-ink-500">Languages</dt><dd class="font-semibold text-forest-800">92 African + English; hundreds more experimental</dd></div>
           <div><dt class="text-ink-500">Hardware</dt><dd class="font-semibold text-forest-800">CPU first, GPU optional</dd></div>
           <div><dt class="text-ink-500">Install</dt><dd class="font-semibold text-forest-800 font-mono">pip install africa-tts</dd></div>
           <div><dt class="text-ink-500">Code</dt><dd class="font-semibold text-forest-800">MIT</dd></div>
@@ -127,22 +124,127 @@ const speakKey = (import.meta.env.PUBLIC_LISTEN_API_KEY || '098c7a395adcc7ed9269
 
   <Footer slot="footer" />
 
-  <script define:vars={{ speakEndpoint, speakKey }}>
+  <script>
     const form = document.querySelector('#tts-demo-form');
     const button = document.querySelector('#tts-demo-button');
     const status = document.querySelector('#tts-demo-status');
     const result = document.querySelector('#tts-demo-result');
     const audio = document.querySelector('#tts-demo-audio');
     const meta = document.querySelector('#tts-demo-meta');
-    const endpoint = speakEndpoint.replace(/\/$/, '');
+    const text = document.querySelector('#tts-demo-text');
+    const select = document.querySelector('#tts-demo-lang');
+    const search = document.querySelector('#tts-demo-search');
+    const examples = document.querySelector('#tts-demo-examples');
+    const examplesNote = document.querySelector('#tts-demo-examples-note');
+    const langNote = document.querySelector('#tts-demo-lang-note');
+    let languages = [];
     let objectUrl = null;
+
+    const escapeHtml = (value) => String(value)
+      .replace(/&/g, '&')
+      .replace(/</g, '<')
+      .replace(/>/g, '>')
+      .replace(/"/g, '"')
+      .replace(/'/g, '&#039;');
+
+    const languageLabel = (lang) => `${lang.name}${lang.status === 'experimental' ? ' (experimental)' : ''}`;
+
+    const byCode = new Map();
+
+    function renderLanguages(query = '') {
+      const q = String(query || '').toLowerCase().trim();
+      const wanted = select.value;
+      const matches = languages
+        .filter((lang) => !q || lang.name.toLowerCase().includes(q) || lang.code.toLowerCase().includes(q))
+        .sort((a, b) => a.name.localeCompare(b.name, 'en'));
+
+      const trained = matches.filter((lang) => lang.status !== 'experimental');
+      const experimental = matches.filter((lang) => lang.status === 'experimental');
+
+      const option = (lang) => `<option value="${lang.code}">${escapeHtml(languageLabel(lang))}</option>`;
+      let html = '';
+      if (trained.length) html += `<optgroup label="Trained">${trained.map(option).join('')}</optgroup>`;
+      if (experimental.length) html += `<optgroup label="Experimental (not trained)">${experimental.map(option).join('')}</optgroup>`;
+
+      select.innerHTML = html;
+
+      if (matches.some((lang) => lang.code === wanted)) {
+        select.value = wanted;
+      } else if (matches.length) {
+        select.value = matches[0].code;
+      }
+
+      renderExamples(select.value);
+    }
+
+    function renderExamples(code) {
+      const lang = byCode.get(code);
+      examples.replaceChildren();
+
+      if (!lang) {
+        examplesNote.textContent = '';
+        return;
+      }
+
+      if (lang.examples.length) {
+        lang.examples.forEach((example, index) => {
+          const item = document.createElement('button');
+          item.type = 'button';
+          item.className = 'text-left text-xs text-ink-600 border border-neutral-200 rounded-md px-2 py-1 hover:border-forest-600 hover:text-forest-800 transition-colors max-w-full line-clamp-2';
+          item.textContent = example.text;
+          item.title = example.source ? `${example.text}\n(${example.source})` : example.text;
+          item.addEventListener('click', () => {
+            text.value = example.text.slice(0, 500);
+            text.focus();
+          });
+          examples.append(item);
+
+          if (index === 0) text.value = example.text.slice(0, 500);
+        });
+
+        examplesNote.textContent = `Examples from the official Africa TTS demo${lang.status === 'experimental' ? '; this language is experimental.' : '.'}`;
+      } else {
+        text.value = '';
+        examplesNote.textContent = 'No example text on the official demo for this language yet. Type or paste your own sentence.';
+      }
+    }
+
+    function updateLanguageNote() {
+      const trainedCount = languages.filter((lang) => lang.status !== 'experimental').length;
+      const experimentalCount = languages.length - trainedCount;
+      langNote.textContent = `${trainedCount} trained languages, ${experimentalCount} experimental.`;
+    }
+
+    fetch('/data/africa-tts-demo-languages.json')
+      .then((response) => {
+        if (!response.ok) throw new Error('Could not load languages');
+        return response.json();
+      })
+      .then((data) => {
+        languages = data;
+        languages.forEach((lang) => byCode.set(lang.code, lang));
+        updateLanguageNote();
+        const initial = byCode.has('twi') ? 'twi' : (languages[0] ? languages[0].code : '');
+        select.value = initial;
+        renderLanguages('');
+      })
+      .catch((error) => {
+        status.textContent = error.message || 'Could not load the language list.';
+        button.disabled = true;
+      });
+
+    select.addEventListener('change', () => renderExamples(select.value));
+    search.addEventListener('input', () => renderLanguages(search.value));
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
-      const text = document.querySelector('#tts-demo-text').value.trim();
-      const lang = document.querySelector('#tts-demo-lang').value;
-      if (!text) {
+      const language = select.value;
+      if (!text.value.trim()) {
         status.textContent = 'Enter some text first.';
+        return;
+      }
+      if (!language) {
+        status.textContent = 'Choose a language first.';
         return;
       }
 
@@ -151,17 +253,20 @@ const speakKey = (import.meta.env.PUBLIC_LISTEN_API_KEY || '098c7a395adcc7ed9269
       status.textContent = 'Synthesising…';
 
       try {
-        const response = await fetch(`${endpoint}/speak`, {
+        const response = await fetch('/api/tts-demo', {
           method: 'POST',
-          headers: {
-            'content-type': 'application/json',
-            'x-listen-key': speakKey,
-          },
-          body: JSON.stringify({ text, lang }),
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ text: text.value, lang: language, format: 'wav' }),
         });
+
         if (!response.ok) {
-          const data = await response.json().catch(() => ({}));
-          throw new Error(data.error || `Request failed (${response.status})`);
+          const raw = await response.text();
+          let message = raw;
+          try {
+            const data = JSON.parse(raw);
+            message = data.error || data.detail || raw;
+          } catch {}
+          throw new Error(message || `Request failed (${response.status})`);
         }
 
         const blob = await response.blob();
@@ -171,9 +276,10 @@ const speakKey = (import.meta.env.PUBLIC_LISTEN_API_KEY || '098c7a395adcc7ed9269
         audio.load();
         result.classList.remove('hidden');
 
-        const voice = response.headers.get('x-africa-tts-voice') || lang;
-        const chunks = response.headers.get('x-africa-tts-chunks') || '1';
-        meta.textContent = `Voice: ${voice} · ${chunks} chunk${chunks === '1' ? '' : 's'}`;
+        const audioSeconds = response.headers.get('x-audio-seconds');
+        meta.textContent = audioSeconds
+          ? `${Number(audioSeconds).toFixed(2)}s of audio`
+          : '';
         status.textContent = 'Ready.';
         await audio.play().catch(() => {});
       } catch (error) {

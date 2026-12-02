@@ -1,0 +1,6748 @@
+[
+  {
+    "code": "ada",
+    "name": "Dangme",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Adesahi tsuo ɔ, a bɔ mɛ nɛ nɔ fɛɛ nɔ e ye e he, nɛ nɔ tsuaa nɔsɔ ngɛ odehe si himi kɛ he blɔhi a blɔ fa mi. A bɔ mɛ kɛ nɔ́ se kɔmi kɛ he nule juɛmi, nɛ e hia kaa nɔ fɛɛ nɔ nɛ e na nyɛmi suɔmi kɛ ha nɔ tsuaa nɔ.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Nɔ fɛɛ nɔ ngɛ wami kɛ he nɔ yemi kɛ e yiwa nami he fami he blɔ.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "A be nɔ ko piɛe, nɛ a be nɔ ko yi kpɛti wae. A be nɔ ko basabasa pee, a be nɔ ko hɛ mi si puee, aloo a maa gbla nɔ ko tue bɔ nɛ sɛ.",
+        "source": "UDHR Article 5"
+      }
+    ]
+  },
+  {
+    "code": "aha",
+    "name": "Ahanta",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Asʋ̃ wʋ anyɩ deli ye mmeliyema mmenyia nɩɩ mmaalɛ bɛ ɛbɩlawɔlɛ nu ndwokɔ yɩ ɛɣɩngalɛ nwʋ a?",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "Nnwʋanlɩ Dɩ Nyamɩnlɩ Yɩ Akyɛdɩ, Ma Ɩdʋ Bʋlɔ Ɩma Wʋ.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "Mɩnla nninyeni yɛ yɛyɛ a, ikehile kɛɛ yebu nnwʋanlɩ a?",
+        "source": "held-out JW sentence"
+      }
+    ]
+  },
+  {
+    "code": "ajg",
+    "name": "Aja",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Agbetɔwo pleŋu vanɔ gbɛmɛ ko vovoɖeka gbeswɛgbeswɛ, sɔto amɛnyinyi ko acɛwo gomɛ; wo xɔnɔ susunywin ko jimɛnywi so esexwe. Wo ɖo a wɛ nɔvi ɖaɖa wowo nɔnɔwo gbɔ.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Amɛɖekpokpwi ɖo nɔ agbenɔnɔ le vovokpɔkpɔ ko kandoji amɛnutɔtɔ mɛ.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Wo ɖe ɖo a ɖe efun nɔ agbetɔ, kpɔ wo ɖa do aya nɔ agbetɔ, a wa xomɛvevenu, elannu alo enuɖèagbetɔkpɔtɔ nuwo kodo mɛɖekpokpwi.",
+        "source": "UDHR Article 5"
+      }
+    ]
+  },
+  {
+    "code": "amh",
+    "name": "Amharic",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "የሰው፡ልጅ፡ሁሉ፡ሲወለድ፡ነጻና፡በክብርና፡በመብትም፡እኩልነት፡ያለው፡ነው።፡የተፈጥሮ፡ማስተዋልና፡ሕሊና፡ስላለው፡አንዱ፡ሌላውን፡በወንድማማችነት፡መንፈስ፡መመልከት፡ይገባዋል።",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "እያንዳንዱ፡ሰው፡የመኖር፣፡በነጻነትና፡በሰላም፡የመኖሩ፡መጠበቅ፡መብት፡አለው።",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "ማንም፡ሰው፡ቢሆን፡የጭካኔ፡ስቃይ፡እንዳይደርስበት፡ወይም፡ከሰብዓዊ፡አፈጻጸም፡ውጭ፡የሆነ፡የተዋረድ፡ተግባር፡ወይም፡ቅጣት፡አይፈጸምበትም።",
+        "source": "UDHR Article 5"
+      },
+      {
+        "text": "አሉባታዎቹን «የፖለቲካ ሁካታ እና ጅልነት» ሲል ጠቅሷቸዋል።",
+        "source": "FLORES+"
+      },
+      {
+        "text": "አብዛኞቹ ወረዳዎች ምቹ እና ጠንካራ በሆኑ ትናንሽ የጃፓን ኮስተር አውቶቡሶች ይገለገላሉ።",
+        "source": "FLORES+"
+      },
+      {
+        "text": "ብሎግ መጻፍ ትብብርን የሚያነቃቃ እና ተማሪዎች ከተለመደው የትምህርት ቀን ባሻገር ትምህርታቸውን በደንብ እንዲያሳድጉ የሚያበረታታ መሳሪያ ነው።",
+        "source": "FLORES+"
+      }
+    ]
+  },
+  {
+    "code": "bas",
+    "name": "Bassa (Cameroon)",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "I NGÉDA DI NGWÉS LÔK KÉÉ, DI MBÔDÔL BO ÑEM.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "NDÉMBÉL I BÔT BA BA BI WAA BÉ BÔDÔL BÔT BAPE ÑEM.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "Ndémbél i bambe bagwélél ba Yéhôva ba kôba i nla hôla bés i bôdôl lôk kéé ñem?",
+        "source": "held-out JW sentence"
+      }
+    ]
+  },
+  {
+    "code": "bci",
+    "name": "Baoule",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Sran mun be ngba, kɛ be wu be ɔ, be ngba be sɛ, fɔndi nun, sran-mmala nun. Be si akundanbu, be si su ɔ fata kɛ sran mun be tran'n, be tran aniaan nun tranlɛ.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Sran kwalakwla, ɔ fata kɛ be sɛsɛ i nguan, be wukɛ i ɔ di i fɔundi, be sɛsɛ ibɔbɔ ba unmuan.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Be kwla'a be ye'a sran fi like tɛtɛ mun, be wlɛ-mɛn i bisva, be kwla'a be yo-mɛn i ninge nga mɔ ɔ ye sran finfin, mɔ ɔ kaci sran kɛ blo nnɛn mun be sa.",
+        "source": "UDHR Article 5"
+      }
+    ]
+  },
+  {
+    "code": "bem",
+    "name": "Cibemba",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Abantu bonse bafyalwa abalubuka nokulingana mu mucinshi nensambu. Balikwata amano nokutontonkanya, eico bafwile ukulacita ifintu ku banabo mu mutima wa bwananyina.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Cila muntu alikwata insabu ya mweo, ukucita ico alefwaya elyo noku icingilila umwine.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Tapali nangu umo atwile kucitwa kunkalwe, ukucushiwa nokucitwa nge nama paku kandwa.",
+        "source": "UDHR Article 5"
+      },
+      {
+        "text": "Alandile mu kulosha ku amang’wing’wi aya ukutila “kusabaila no butempe bwa mashiwi ya mitekele”.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Imisumba iingi yakwata amabasi ayanono aya ku Japan ama Coaster, ayaba ayasuma kabili ayashipa.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Ukulemba kwa fya kulanshanya cibombelo cimo icikoselesha ukubombela pamo, elyo kabili cilakoselesha abasambi ukutantalisha ukusambilila ukucila pe sukulu lya cibelesho ilya kasuba.",
+        "source": "FLORES+"
+      }
+    ]
+  },
+  {
+    "code": "bin",
+    "name": "Edo",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Emwan ne agbon hia ne a biere, a bie iran noyan-egbe iran kevbe wee, umwon-mwen o ree etin hia ne o kheke iran khin. A ye ewaen kevbe ekhoe ne o maa wu iran, ne iran gha yin da egbe vbe orhion oghe eten-okpa.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Emwen Nogiene",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Emwen Nogie-ehan.",
+        "source": "UDHR Article 5"
+      }
+    ]
+  },
+  {
+    "code": "bsq",
+    "name": "Bassa (Liberia)",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Ḿ Mɔ̀ Ma Dɛ̃-Nyɔ̀ Dyɛo, Kɛɛ Ḿ Jù Ma Mísĩ̀ɔ̀nɛ́ɖè.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "ƁÓÐÓ KƆ̃ KƆ̃̀ WA NÌ MA TO VƆ̃ÙN WƐ̃Ɛ KƆ̃ KŨ̀À-NYU-NYU.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "Ḿ cɛ̃́ ma ɖɛ pàɖà Dɔ́wéɖétè xwaún (ɖé kunuaún).",
+        "source": "held-out JW sentence"
+      }
+    ]
+  },
+  {
+    "code": "bum",
+    "name": "Boulou",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Abiali bod bese, tege ai sesala, bene etie dzia a mis memvende y'enyiñ, dzom dzia etu fili nkóbó, fili ntsogan, fili mboan. Ve abiali te, mod ose ayem dze ene abe, dze ene mbeñ asu e mod mbog antoa ai mfi na enyiñ ewulu mezen mene sosoo.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Mod ose ayian ai enyiñ ai e dzom y'akala enyiñ dzie. Mod ose akiebe ai etoa fili.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Mod ayian ki ai tun nged.",
+        "source": "UDHR Article 5"
+      }
+    ]
+  },
+  {
+    "code": "cce",
+    "name": "Chopi",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Ngu yahi marindi aya Sathani a ma thumisako kasi ku hi xenga hi leka ditshuri?",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "Hi nga gonda txani ka m’gondiswa ‘awuwa Jesu a nga ti mu randa’.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "Ngu tihi ti u nga ti gonda ka txikombiso txa Johani?",
+        "source": "held-out JW sentence"
+      }
+    ]
+  },
+  {
+    "code": "cjk",
+    "name": "Chokwe",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Mwese yoze masemuka katela ukulungunga ulengunga ulemu nyi vumbi eswe ci mwikha. Eswe kalingile kupwa nyi usambe nyi mangana nyi kuhasa kulimika nyumwe nyi mukwo nyi kulita nyi mbunge ya ulemu wa utu.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Nyumwe mapwa kupita cipwe ungamba; upinji nyi kusumba kenya ca tupinji hi capwa kukanjisa cipwe myanda yeswe ize akulinga.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Mweswawo kanatela muze maya kumwe kucihela ceswaco kumutambula nyi uthu nyi kulita nyi ximby ja cyulo.",
+        "source": "UDHR Article 5"
+      }
+    ]
+  },
+  {
+    "code": "daf",
+    "name": "Yacouba",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Kwa kwa ˗zokë ˗ni ˈgü kwa dhɔɔbhaamɛn ˈˈpiʋ̈, ˗kwa kë zuʋ̈gblüdhi ˈgü ˗kplawo.",
+        "source": "JW sentence"
+      }
+    ]
+  },
+  {
+    "code": "dga",
+    "name": "Dagaare",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Nengsaala zaa ba nang dɔge so la o menga, ka o ne o taaba zaa sengtaa noba emmo ane yɛlɛsoobo sobic poɔ. Ba dɔgɛɛ ba zaa ne yɛng ane yɛlɛ-iruu k'a da seng ka ba erɛ yɛlɛ korɔ taa a nga yɔɔmine.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Neɛzaa taa la sori ka o taa nyɔvore, ka bone zaa ta ngmaara o sobiri o yelerre poɔ, ka tuo ta be o zie.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Neɛzaa ba seng ne engɛ dɔgrong nang gang, bee potuyɛlɛ, bee dɔgrong zaa nang ba seng ne nengsaala.",
+        "source": "UDHR Article 5"
+      }
+    ]
+  },
+  {
+    "code": "din",
+    "name": "Dinka",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Awereŋ kënë, abï ɣo kuɔny buk kä cïï Yakoba ke gäm ɣok bïk ɣo kuɔny buk gum jäämiic.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "B WËL JIËËM THURA YIC: Wänmääth cï dhiɔp, aguum käriliic ë pïïrde yic ëbën.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "Ye kä cï Röt Looi ë Baibolic Thɔ̈ɔ̈ŋiic Yïnɔm.",
+        "source": "held-out JW sentence"
+      }
+    ]
+  },
+  {
+    "code": "dua",
+    "name": "Douala",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "NA BENGI WASA LONGE̱ DI BE̱N JANDA O MINDI MI PO̱TI.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "MUWASO MAM MU BENGI WALA OBOSO NA BO̱LO̱.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "Mimbu jita, na wasi ná longe̱ lam di be̱ne̱ janda.",
+        "source": "held-out JW sentence"
+      }
+    ]
+  },
+  {
+    "code": "dyu",
+    "name": "Jula",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Wólo’ lá, hádamaden’ bɛɛ ye hɔrɔn ye, bɛɛ ká kán lànbe ní hákɛyaw lá. Mɔgɔ bɛɛ ye hákilitigi ye, bɛɛ ye hákilima ye ; ò là, ù ká kán kà ɲgɔn mína ní bádenya ye.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Mɔgɔ’ kɛra cogo ó cogo, à ká kán ní ɲánamaya’ ye, à ká kán ní hɔrɔnya’ ye, à ká kán ní lákandali’ ye.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "A mán kán mɔgɔ sí ye jàngáta, wálima kà làjába, wálima kà à ní tɔrɔ, níjuguya’ dànmátɛmɛ’ fɛ, fó kà à lèebu.",
+        "source": "UDHR Article 5"
+      },
+      {
+        "text": "A kan yé magankanw man ko “Politiqui daro kiri ni nalomanya”.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Japonaisw ya mabili mi togo yé coaster lé bè taga djamana dougou tchaman na, alé mabili togo conon non la wassa ni bè ni fagan bè a la.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Bulogi ye minan fen ye mikanga kake bolodiyongonman ye, ani ka kalandehu sinsin ka lonni fense ka temin bi domaya kalan la.",
+        "source": "FLORES+"
+      }
+    ]
+  },
+  {
+    "code": "eng",
+    "name": "English",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "All human beings are born free and equal in dignity and rights. They are endowed with reason and conscience and should act towards one another in a spirit of brotherhood.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Everyone has the right to life, liberty and the security of person.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "No one shall be subjected to torture or to cruel, inhuman or degrading treatment or punishment.",
+        "source": "UDHR Article 5"
+      },
+      {
+        "text": "He referred to the rumors as \"political chatter and silliness\".",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Most districts are served by small Japanese Coaster Buses, which are comfortable and sturdy.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Blogging is a tool that inspires collaboration, and encourages students to extend learning well beyond the traditional school day.",
+        "source": "FLORES+"
+      }
+    ]
+  },
+  {
+    "code": "ewe",
+    "name": "Ewe",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Wodzi amegbetɔwo katã ablɔɖeviwoe eye wodzena bubu kple gomekpɔkpɔ sɔsɔe. Susu kple dzitsinya le wo dometɔ ɖesiaɖe si eyata wodze be woanɔ anyi le ɖekawɔwɔ blibo me.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Ele be amesiame nanɔ agbe leablɔɖe kple dedienɔnɔ me.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Womawɔ funyafunya ame, asẽ tame le eŋu, awɔ hlɔ̃nu aɖeke ɖe eŋu, ahe to nɛ ahaɖi gbɔ̃e o.",
+        "source": "UDHR Article 5"
+      },
+      {
+        "text": "Egblɔ be wobewobe siawo nye \"dunyahehe nukpoloe ƒoƒo kple bometsinya\"",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Japanesewo ƒe aƒu טuwo le nuto ɖe sia ɖe me si le dziɖeɖi kple modzeanyi me.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Nuŋͻŋlͻ ɖe yaטala dzi la, nye nane si awͻe be sukuviwo nado woƒe nussrͻ ɖe ŋgͻ wu gbe sia gbe suku nusͻsrͻwo.",
+        "source": "FLORES+"
+      }
+    ]
+  },
+  {
+    "code": "ewo",
+    "name": "Ewondo",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Baala élat dzoé ai Yéhova tò éyòng wò tòb na wò ke osu ai bezukulu befe.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "Ayègè di, bia yi yen metin memvéndé ya Bibel menyii ma yi wò vòli nge wò tsig na wò ke osu ai bezukulu befe.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "KELE OSU O BÒ É MAM MA YEMEDE ÉLAT DZOÉ AI YÉHOVA.",
+        "source": "held-out JW sentence"
+      }
+    ]
+  },
+  {
+    "code": "fat",
+    "name": "Fante",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Wɔwo adasa nyina to fahodzi mu, na hɔn nyina yɛ pɛr wɔ enyimnyam na ndzinoa mu. Wɔmaa hɔn nyina adwen na tsibowa, na ɔwɔ dɛ hɔn nkitahodzi mu ndzeyɛɛ da no edzi dɛ wɔyɛ enuanom.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Nyimpadua no nkwa, ne fahodzi, na no tɔtrɔtɔ yɛ obiara ne ndzinoa.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Onnyi dɛ wɔyɛ obiara ayakayakadze, etsiɔdzendze anaa enyinyandze anaa wɔtsea no anaa wɔma no asotwe biara a ɔsɛɛ dasanyi n'enyimnyam.",
+        "source": "UDHR Article 5"
+      },
+      {
+        "text": "Fa Dɛm Ndzɛmba Yi Boa Afofor",
+        "source": "JW (held out)"
+      },
+      {
+        "text": "Ebɛnadze ntsi na yebotum aka dɛ sɛ yɛdze mfom a hɛn nuanom yɛ tsia hɛn no kyɛ hɔn a, ɔkyerɛ dɛ yɛdɔ hɔn?",
+        "source": "JW (held out)"
+      },
+      {
+        "text": "Otsia ebiasa, sɛ nna Osimesi nye Ruth wo mba afofor ka ho a, nna dɛm mbofra no nye mba biara a nna Osimesi wɔ dada no bɛkyɛ Osimesi n’egyapadze no.",
+        "source": "JW (held out)"
+      }
+    ]
+  },
+  {
+    "code": "fon",
+    "name": "Fon",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Acɛ, susu kpo sisi ɖokpo ɔ kpo wɛ gbɛtɔ bi ɖo ɖò gbɛwiwa tɔn hwenu; ye ɖo linkpɔn bɔ ayi yetɔn mɛ kpe lo bɔ ye ɖo na do alɔ yeɖee ɖi nɔvinɔvi ɖɔhun.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Gbɛtɔ ɖokpoɖokpo ɖo na mɔ gbɛ bo nɔ eɖesu si lo bo na lɛ nyi eɖee.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Gbɛtɔwikukɔn alo ya do nu mɛ kpodo adakacomɛwu kpo sɔ ɖo na ɖe ǎ.",
+        "source": "UDHR Article 5"
+      },
+      {
+        "text": "E sùn nyikɔ tagba enɛ lɛ tɔn ɖɔ́ \"nùwliɖɔ́ tóxóɖiɖɔ tɔn kpó xó ma ɖi xó lɛ\"",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Mɔto kpɛvi kpɛvi e ɖó hlɔnhlɔn bo ka nɔ na vivo mɛ é wɛ nɔ gbɔn toxo lɛ mɛ susu",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Nuwlanwlan ɖó tɛn ɛntɛnɛti meɖésunɔ tɔn nyi kpɔninɔ sin nu e nɔ d'alɔ azɔmɛvi ɖé bɔ é dó ba do nu nǔ ɖò azɔmɛ gan gudo lɛ.",
+        "source": "FLORES+"
+      }
+    ]
+  },
+  {
+    "code": "gaa",
+    "name": "Ga",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Afɔ gbɔmɔ fɛɛ gbɔmɔ yɛ agbojee mli, kɛ hegbɛ ko ni damɔ ŋɛlɛ koome nɔ. Gbɔmɛi fɛɛ yɛ jwɛŋmɔ kɛ henilee, ni no hewɔ lɛ esa akɛ amɛhe ahi shi yɛ nyɛmi suɔmɔ mli.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Mɔ fɛɛ mɔ yɛ hegbɛ akɛ ehiɔ wala nɛɛ mli, akɛ ena heyeli, koni akwɛ ni efee shweshweeshwe hu.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Esaaa akɛ akɛ yiwalɛ nyɔtɔ̃ɔ mɔ ko, aloo akɛ ehiɛ tsumɔɔ shikpɔŋ, aloo afeɔ lɛ anisenii kɛgbalaa etoi.",
+        "source": "UDHR Article 5"
+      },
+      {
+        "text": "HÃ ONYƐMIMƐI ASAFOŊ ONUKPAI LƐ ANA AKƐ OBUƆ AMƐ",
+        "source": "JW (held out)"
+      },
+      {
+        "text": "Nyɔŋmɔ susuuu wɔhe loo enɔ kwɔ tsɔ, eyɛ krɔŋkrɔŋ, ni anyɛŋ abɛŋkɛ lɛ.",
+        "source": "JW (held out)"
+      },
+      {
+        "text": "Ani Oomɛ “Maŋ Ni Yɔɔ Faneshii Diɛŋtsɛ” Lɛ?",
+        "source": "JW (held out)"
+      }
+    ]
+  },
+  {
+    "code": "gur",
+    "name": "Frafra",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Ŋmaresi sise’esi pooren ti mam yuun nyɛ lebesego la. Pooren, mam yuun ta seke la buraasi la pɔɣesi zo’e zo’e n tari yelemɛŋɛrɛ bɔ’ɔra yelemɛŋɛrɛ Naayinɛ la bɔŋa woo poan.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "SIERRA LEONE​—MABIISI LA YUUN TARI LA SAKERƐ NƆŊƆ POAN.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "NIGERIA​—MAM YUUN ZAMESƐ LA TIŊA LA YƐLA.",
+        "source": "held-out JW sentence"
+      }
+    ]
+  },
+  {
+    "code": "guw",
+    "name": "Gun",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Jehovah Nọ Miọnhomẹna Mí to Whlepọn Mítọn Lẹpo Mẹ.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "Nawẹ odẹ̀ miọnhomẹna mẹdelẹ he go Biblu donù gbọn?",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "Naegbọn mí sọgan donukun whlepọn delẹ to alọwle mẹ podọ to gbẹzan whẹndo tọn mẹ?",
+        "source": "held-out JW sentence"
+      }
+    ]
+  },
+  {
+    "code": "gxx",
+    "name": "Guéré",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "ˈDhe Zezi ɔˈ ˈmɛan anˈ ˈsaa ˈmʋn ɛn, Zoova a ˈghwlʋɛ ˗aaˈ dhɩsaɩn ˈˈkpe, ˗a ˈbhɛɛˈ ˗a ˈye ˈˈɩ gbaˈ ˈˈdhe ˗a ˗nɩn ɔ ˈye jhbhɛɛ˗.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "ZEIEGHWLIƐ˗ ˈBHƐƐ Ɛ ˈYEƐ NƲN ˗A ˈYE ˈˈƖ GBAˈ.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "ZEIEGHWLIƐ ƐƐ NƲƐNˈ ˗A NƖN ƝƆNSOA A YEA JHBHƐƐ.",
+        "source": "held-out JW sentence"
+      }
+    ]
+  },
+  {
+    "code": "hau",
+    "name": "Hausa",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Ana haihuwar duk mutane da ƴancinsu da kuma daidaici tsakaninsu dangane da mutunci da hakki. Suna da hankali da kima da natsuwa kuma ya kamata su haɗa kansu.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Kowane mutum ya na da ƴancin rayuwa, da ƴancin walawa da kuma kwanciyar kankalin kanshi",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Ba wanda za a azabatar, ko muzguna ko dukan rishin imani, ko mai taɓarɓare jiki.",
+        "source": "UDHR Article 5"
+      },
+      {
+        "text": "Ya kira jita-jitar da cewa “hirar siyasa da wauta”.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Ana iya zuwa yawancin gundumomi a cikin kananan bas wadanda ke da kwari ga dadin tafiya.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Rubutun ra'ayin kanka a yanar gizo kayan aiki ne wanda ke karfafa hadin gwiwa, da ƙarfafa dalibai don faɗaɗa koyin karatu sosai fiye da ranar makaranta ta al'ada.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Mun tafi primary school da safe.",
+        "source": "Code-switching"
+      }
+    ]
+  },
+  {
+    "code": "her",
+    "name": "Herero",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Hapo tjike ohunga nomapuriro yarwe omanahepero? Momunu kutja omazirio komapuriro omananḓengu ngu maye kongorere kehi mba, maye ku ṱunu vi?",
+        "source": "JW sentence"
+      }
+    ]
+  },
+  {
+    "code": "ibo",
+    "name": "Igbo",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "A mụrụ mmadụ nile n'ohere nakwa nha anya ugwu na ikike. E nyere ha uche na mmụọ ime ihe ziri ezi nke na ha kwesiri ịkpaso ibe ha agwa n'obi nwanne na nwanne.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Onye ọ bụla nwere ikike inwe ndụ, ohere na nchedo nke onwe ya.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Ọ dịghị onye a ga‐akwagide n'oke ntaramahụhụ, ma ọ bụ na mmeso omume na ntaramahụhụ obi ọjọọ, obi tara mmiri ma ọ bụ nke naz‐ewetu ugwu mmadụ.",
+        "source": "UDHR Article 5"
+      },
+      {
+        "text": "Ọ kpọrọ asịrị ndị ahụ \"mkparịta ụka ndọrọndọrọ ọchịchị na nzuzu\".",
+        "source": "FLORES+"
+      },
+      {
+        "text": "A na-ejere imirikiti mpaghara ozi site n'ụmụ Nnukwu Bọọsụ nke ndị Japan, nke dị mma ma sie ike.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Ide blogu bu ngwa oru na akpalite mmekorita, o na akwadokwa umuakwukwo ka ha gbatiaa mmuta ha karia mmuta n’ulo akwukwo.",
+        "source": "FLORES+"
+      }
+    ]
+  },
+  {
+    "code": "iso",
+    "name": "Isoko",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "INIEVO NỌ E JỌ SIERRA LEONE A JẸ GỌ JIHOVA DEDE NỌ A JỌ IYOGBE.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "INIEVO OBỌ AMERICA A KRUGA ZIEZI DEDE NỌ A FE GAGA.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "Joma Hae Tuduhọ Ohwohwo Awọ nọ Ma te Kpohọ Ewuhrẹ.",
+        "source": "held-out JW sentence"
+      }
+    ]
+  },
+  {
+    "code": "kab",
+    "name": "Kabyle",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Imdanen akken ma llan ttlalen-d d ilelliyen gdan deg lḥeṛma d yizerfan , ɣur-sen leɛqel d tefrit, yessefk ad tili tegmat gar-asen.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Yal amdan ɣur-s azref n tudert, tilelli d teɣlist ɣef yiman-is.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Ur ilaq ara ad yettuselleṭ ɣef umdan uɛaqeb neɣ tifgurin d teɣriwin yesmuɣbunen yettekksen fell-as sser.",
+        "source": "UDHR Article 5"
+      },
+      {
+        "text": "Iglem awal yuzlen \"d asluǧeḍ asertan wa d tiɛuget\".",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Amur amuqqran n tuddar ttawint ɣur-sent isakalen imecṭaḥ Tijabuniyin n Kuster, i yesɛan astaɛfu yarna ǧehdent.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Ablug d allal ideggiren ɣer lemɛawna, yarna isebɣas inelmaden iwakken ad swesɛen tamusni-nsen nnig n wass n uɣerbaz amensay.",
+        "source": "FLORES+"
+      }
+    ]
+  },
+  {
+    "code": "kam",
+    "name": "Kamba",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Ndeto isu itaĩ mbĩkĩĩthye asyĩtie “kĩneene na ũtumanu wa kĩ siasa”.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "ĩsĩo mbĩngĩ syĩtũmĩaa mĩtokaa ĩsoũvĩtwe kũma Japan, ĩla nĩ syĩthaa syĩ nzeo na ndũmũ.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Kumbolngu ni undu uthuthasya ngwatanio, na ikanenga amanyiw'a wendi wa kuendeea kusoma kuvita mithe ya ya kawaita ya sukulu.",
+        "source": "FLORES+"
+      }
+    ]
+  },
+  {
+    "code": "kbp",
+    "name": "Kabiye",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Palʊlʊʊ ɛyaaa nɛ pa-tɩ yɔɔ wɛʊ kpaagbaa nɛ pɛwɛɛ kɩmaŋ wala ɛsɩndaa. Palʊlʊʊ-wɛ nɛ pɔ-lɔŋ nɛ pa-maɣzɩm; mbʊ yekina nɛ pɔsɔɔlɩ ɖama se pɛkɛ ɛyaa pa-tɩŋgɛ.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Paa anɩ, ɛwɛna waɖɛ se ɛwɛɛna wezuu, ɛwɛɛ ɛ-tɩ yɔɔ nɛ ɛkandayɩ ɛ-tɩ yɔɔ.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Pɩfɛyɩ se paɖʊ nɔɔyʊ kʊñɔŋ, pɛkpɛŋgɛsɩ-ɩ, yaa palabɩ-ɩ mbʊ pɩdamʊna se pala ɛyʊ yɔ.",
+        "source": "UDHR Article 5"
+      },
+      {
+        "text": "Ɛtɔm se tɔm ndʋ tɩwɛɛ tɩyɛlɩɣ yɔ tɩkɛ ʺpolitiki yɔɔdʋtʋ nɛ kɩmɛlɛndʋ.ʺ",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Tɛtʋ sakɩyɛ taa lɛ Japon lɔɔrɛ lakɩna tʋmɩyɛ; a-wɛ camɩyɛ nɛ ɖoŋ ɖɔɖɔ.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Internetɩ hɔŋ tʋlʋʋ ke mbʋ pɩsɩna sukuli piya sɩ-kpeli sɩ la tʋmɩyɛ nɔɔ kʋɖʋmaɣ nɛ sɩ-kpɛlɩkʋ paɣlɩ nɛ pɩcɛzɩ sukuli taa tʋmiyɛ soo.",
+        "source": "FLORES+"
+      }
+    ]
+  },
+  {
+    "code": "kea",
+    "name": "Kabuverdianu",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Tudo ser humano na ês mundo nacê libri e igual na sê dignidade e na sês drêto. Na sês razon e na sês concénça, tudo arguem debê porcêdê pa co tudo guenti na sprito di fraternidadi.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Tudo arguém tem drêto di sê bida, di tem liberdadi e, tem di tem sigurança di el própri.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Ninguêm ca podê bem ser torturado nin podê tem castigo, ô bem tem tratamento di brutalidadi, tratamento horrive ou di disonra.",
+        "source": "UDHR Article 5"
+      },
+      {
+        "text": "El rifiri a kes rumoris komu “tagarelisi y tolisa pulitiku”.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Maioria di distritus é sirvidu pa otokarus Japunês pikinoti di marka Coaster, ki é konfotável y robustu.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Blogging é un faraménta ki ta inspira kolaborason, y ta insentiva alunus a alarga aprendizajen pa mutu alen di dia skolar tradisional.",
+        "source": "FLORES+"
+      }
+    ]
+  },
+  {
+    "code": "kik",
+    "name": "Kikuyu",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Akiuga atĩ ndeto icio cia mũhuhu nĩ \"mĩario ya kĩ ũteti ĩtarĩ na mbata na ya ũrimũ\"",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Icigo nyingĩ iheagwo ũtungata nĩ Mbaathi cia Japanese Coaster, iria ikoragwo na kũiganĩria na nĩ nyũmĩrĩru.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Kũheana moohoro na ndeereti rũrenda-inĩ nĩ kĩndũ gĩĩkagĩra hinya ũnyitanĩri, na nĩgĩĩkagĩra arutwo hinya wa kuongerera gũthoma makĩria ma mũthenya wa cukurũ ya ndũire.",
+        "source": "FLORES+"
+      }
+    ]
+  },
+  {
+    "code": "kin",
+    "name": "Kinyarwanda",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Abantu bose bavuka aliko bakwiye agaciro no kwubahwa kimwe. Bose bavukana ubwenge n'umutima, bagomba kugilirana kivandimwe.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Umuntu wese agomba kubaho, gushyira akizana no kutarengana.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Nta muntu ugomba kugilirwa urugomo, kuzira agashinyaguro, kwicwa urupfu rubi.",
+        "source": "UDHR Article 5"
+      },
+      {
+        "text": "Yagereranyije ibyo bihuha n’ \"ikinamico rya politiki n’ubucucu\".",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Uturere twinshi dukorerwamo n’Amabisi ya Coastery’Abayapani matoya, ameze neza kandi akomeye.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Kwandika ku mbuga ni igikoresho gishyira mu bantu ubufatanye, kandi kigatera abanyeshuri umurava wo kwagura imyigire ikarenga umunsi w’ishuri usanzwe.",
+        "source": "FLORES+"
+      }
+    ]
+  },
+  {
+    "code": "kmb",
+    "name": "Kimbundu",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Mutu uoso uoso a mu vuala ni ufolo ni kutena kumoxi mu kijingu ni mu ubinganu. Mu kilembu kia kubanga ni mu ubanzelu, Atena uê kubanga ioso kua akua mu muxima ua tululuka mba upange.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Mutu uoso uoso kia mutokala o ubinganu ua muêniu, ufolo ni dikuatekesu die.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Kana ku mutu a mu tuike o zungule ia ku mubeta kala kiama mba ku mu talesa hadi, ku mu fundisa mu ibatu ia kambe o kuzediua.",
+        "source": "UDHR Article 5"
+      },
+      {
+        "text": "Wazwela mukaxi ka jimbwembwe kala “kizwelu kya wanji ni wowa”.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Jimbonge javulu aatula maximba mofele Coaster ya Japão awaba anga jakolo.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Blogging kyene kiselekete kibana kikwatekesu, kibana nguzu ku maxibulu mukusanzumuna okwijiya katuku okizuwa kyaxinde phala kudilonga.",
+        "source": "FLORES+"
+      }
+    ]
+  },
+  {
+    "code": "kri",
+    "name": "Krio",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "ɛvribɔdi bɔn fri ɛn gɛt in yon rayt, nɔn wan nɔ pas in kɔmpin. Wi ɔl ebul fɔ tink ɛn fɛnɔt wetin rayt ɛn rɔŋ pantap dat wi fɔ sabi aw fɔ liv lɛk wan big famili.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Evribɔdi fɔ ebul fɔ liv in layf, fɔ fil fri ɛn fɔ fil sɛf se nɔbɔdi ɔ natin nɔ go denja in layf.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Nɔbɔdi nɔ fɔ mek in kɔmpin sɔfa bita wikɛd pen na bɔdi ɔ shem sote i lɔs da in yon yon rɛspɛkt.",
+        "source": "UDHR Article 5"
+      }
+    ]
+  },
+  {
+    "code": "kss",
+    "name": "Kisi",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "KƐƐSIAŊ O KƆL LE TƆLƆƆLA NUMNDA YƐ YƐLAŊ TƆLƆƆ TELEŊ O TELEŊ.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "Kɔllo handɔɔ o wali Chɛhowa ke naa wo choo.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "VƐƐ SƆƆŊ ŊGAA WOŊ MUŊ MALA YƐ NAA MIŊ HIOU LACHI A TƆLƆƆLA NAALA YƐ YƐLAŊ TƆLƆƆ TELEŊ O TELEŊ?",
+        "source": "held-out JW sentence"
+      }
+    ]
+  },
+  {
+    "code": "leh",
+    "name": "Lenje",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "‘ABO BOONSE BALETE MUBULONGO . . . BALAAKUBUKA’.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "INO MAVESI AYA INGA MWAASANSULULA BUYANI?",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "Inga Mwaba Aluumuno Paciindi Ndyekuli Mapensho.",
+        "source": "held-out JW sentence"
+      }
+    ]
+  },
+  {
+    "code": "lin",
+    "name": "Lingala",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Bato nyonso na mbotama bazali nzomi pe bakokani na limemya pe makoki. Bazali na mayele pe basengeli kofanda na bondeko okati na bango.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Moto nyonso azali na likoki ya kozala na bomoi, a kozala somi pe kozala motema sei na bomoto na ye.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Moto ata moke te asengeli konyokama pe kosalelama makambo ya bonyama pe oyo ezanga bomoto na lokumu.",
+        "source": "UDHR Article 5"
+      },
+      {
+        "text": "Abengaki makambo oyo bazalaki koloba \"bilobaloba mpe bozoba ya politiki\".",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Bituka mingi bato bakendaka kuna na babisi ya mike ya Japon, oyo ezalaka kitoko mpe minene.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Bablog eza bisaleli epusaka na kosala elongo, pe elendisaka bana-kelasi na kokolisa mayele na bango ya koyekola po esuka kaka te na mokolo ya kelasi.",
+        "source": "FLORES+"
+      }
+    ]
+  },
+  {
+    "code": "lom",
+    "name": "Loma",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Velei ya yɛpɛ la, e ɣisu towa e ɣaa yɔwɔ̃itiɛ yii-lɔɔ? Ya ɓalaa ya yee-zei nii wu e ɣaa yɔwɔ̃itiɛ ta bo ga te e yii-lɔɔ?",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "Da Leve Ɣɛ Le Siɛ-Pulu Ɣɛ De Yɔɔzu Da De Ɣaa Yɔwɔ̃itiɛ?",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "Da leve ɣɛ le de faa ɓaagi niitiɛ yee maazu ɣale ya kɛ na ɓaa ga siɛ-pulu vagɔ ɣɛ de yɔɔzu da de ɣaa yɔwɔ̃itiɛ?",
+        "source": "held-out JW sentence"
+      }
+    ]
+  },
+  {
+    "code": "lub",
+    "name": "Kiluba",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "MWANDA WAKA BANTU BAMO BALEKANGA’BYO KWINGIDILA YEHOVA?",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "LE TUFWANINWE KUMONA MIKOKO MIJINE YA LEZA NAMANI?",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "Mwanda waka batutu ne bakaka bamo kebakingilangapo?",
+        "source": "held-out JW sentence"
+      }
+    ]
+  },
+  {
+    "code": "lue",
+    "name": "Luvale",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Vatu vosena vasemuka yapwa hohamwe nakweseka mukuyoya chavo. Vatwama nachiyoyelo chalusesa chajingolo chakuzanga kulivwashana muchiyoyelo chavo.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Mutu wosena analusesa lwachiyoyelo chenyi, kupwa wakusokoka kaha mutu vanahase kukinga.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Kakwechi kukapwa mutu navakayanjisa mujijila josena jajipiko chipwe kumuhombwanyisa numba kumuzangamisako.",
+        "source": "UDHR Article 5"
+      }
+    ]
+  },
+  {
+    "code": "lug",
+    "name": "Luganda",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Abantu bazaalibwa nga balina eddembe n'obuyinza ebyenkanankana, batondebwa nga balina amagezi era nga basobola okwawula ekirungi n'ekibi bwebatyo, buli omu agwana okuyisa munne nga muganda we.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Buli muntu ateekwa okubeerawo nga mulamu nga yegazaanya awatali kutaataganyizibwa mu ngeri yonna.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Tewali muntu asanidde, kutulugunnyizibwa okubonerezebwa oba okuyisibwa mu ngeri eteri ya buntu emutyoboola.",
+        "source": "UDHR Article 5"
+      },
+      {
+        "text": "Engambo yaziyise “lugambo lwa byabufuzi nakwesiruwaza”.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Disitulikiti ezisinga ziwerezebwa bu bbaasi bwabaJapan obutono, ngazino ziwaa emirembe ate nnyuvu.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Okuwandika kyekintu ekileta enkolagana okweyongelayo wakati w’abayizi mungeri esinga ekyanditusibwako mu masomero.",
+        "source": "FLORES+"
+      }
+    ]
+  },
+  {
+    "code": "lun",
+    "name": "Lunda",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Muntu wejima wasemuka walukbuka wesekana hamu ni akwawu mukumulemesha. Wenkewa kutong'ojoka nikuzatila hamu nimukwawu muntu muwunta'a.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Muntu wejima watela kuhanda chiwahi mukushakama kwindi, walubuka nikumona nawu waking'ewa mumakabi adi ejima.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Kosi muntu akayandishawu munjila yakubula kutela hela kubabeshewa munjila yidi yejoma yatama.",
+        "source": "UDHR Article 5"
+      }
+    ]
+  },
+  {
+    "code": "mer",
+    "name": "Meru",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Amwe nou, kũrĩ na itũmi bibiega bia gwĩtĩkia atĩ mĩstaarĩ ĩu yaragĩĩria ũntũ bũbwega. Birĩa mwandĩki ũu aataarĩĩragia nĩ mantũ jarĩa jaamũrigaragia.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "Tũkaarĩĩria njĩra inya irĩa tũũmba kwigerekania na winyiia bwa Jehova.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "A GŨTAARĨĨRIA MBICA: Aarĩ ba baaba bakigerekanagia na winyiia bwa Jehova rĩrĩa bagũtũmĩĩria nceera.",
+        "source": "held-out JW sentence"
+      }
+    ]
+  },
+  {
+    "code": "mfe",
+    "name": "Mauritian Creole",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Li finn refer bann rimer la kouma \"komeraz ek kozri politik\".",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Laplipar bann distrik servi par bann ti bis Zapone Coaster, ki konfortab ek solid.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Blogging li enn zouti ki inspir kolaborasion, e ankouraz zelev pou grandi zot laprantisaz bien pli lwin ki enn zourne tradisionel lekol.",
+        "source": "FLORES+"
+      }
+    ]
+  },
+  {
+    "code": "mgh",
+    "name": "Makhuwa-Meetto",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Yehova ri moohoolela mphwinkwaawe woothotokanihiya.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "YEHOVA KHANLE NLUKU OWIITHOTOKANIHA NI NANNEMA.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "YEHOVA NAANIITTHCIHA NI NAANIVAHA IMPHEELEEHU.",
+        "source": "held-out JW sentence"
+      }
+    ]
+  },
+  {
+    "code": "mlg",
+    "name": "Malagasy",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Teraka afaka sy mitovy zo sy fahamendrehana ny olombelona rehetra. Samy manan-tsaina sy fieritreretana ka tokony hifampitondra am- pirahalahiana.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Manana zo hiaina, ho afaka, hahazo fiarovana ny olona tsirairay.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Tsy misy olombelona azo hampijaliana na saziana na hanaovana fitondrana feno hasiahana, tsy mifanaraka na mampihetry ny maha- olona.",
+        "source": "UDHR Article 5"
+      }
+    ]
+  },
+  {
+    "code": "mos",
+    "name": "Mooré",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Ninsaalbã fãa sã n doge, ned fãa so a menga, ned pa rogd n yaa yamb ye, nebã fãa zema taab b yel-segdɩ la b burkĩndlem wɛɛngẽ. Nebã fãa tara yam la tagsgo, ned fãa togame n vɩɩnd ne a to saam-biir pʊgẽ.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Ned buud fãa tara sor n tõe n vɩɩnde, n soog a menga la a gũnug a menga.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Pa tog n sɩbg ninsaal buudã fãa ye, pa tog n sɩbg ninsaal tɩ sɩbgrã yɩ toog wʊsgo, tɩ pa sẽn na maan ninsaal ye.",
+        "source": "UDHR Article 5"
+      },
+      {
+        "text": "A yeelame tɩ neba goama yaa \"politik bʋʋr la a yel yaalse”.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Sakss wousgo yaa biss-bonégan in kindbé, in tar massem la panga.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Sit web seb ya sigl sen toen ti sul tuum lebg naana. B le kiengdab karambiisa raodo tib nan kietin zambsden baa ya buud raar lekollen wan.",
+        "source": "FLORES+"
+      }
+    ]
+  },
+  {
+    "code": "naq",
+    "name": "Damara",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Tae-e da Jehovab ge Eliaba ǁîb tsûaǂgaob ǃnâ a hui ǀgauba xu ra ǁkhāǁkhāsen?",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "ǃNona Elobmîs aiǁgaude tae-e tsûaǂgaoba sîsenǂams xa ra ǁkhāǁkhā da?",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "Tae-e da nî dī tsûaǂgaoba sîsenǂams ǃaroma?",
+        "source": "held-out JW sentence"
+      }
+    ]
+  },
+  {
+    "code": "nba",
+    "name": "Ngangela",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Vanu voxe vakasemuka mu cizango co mumo lika mu vulemu co kulimanena. Vakevo vakala na mangana co na mbunge co vana pande kulinga vamo na vakwavo na mbunge ya vuna yina.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Naumo wa yayi apwa mu vundungo nambe cyuti; vundungo indi kulandesa ca vandungo vyapwa mukati kavyo vyoxe mumolika mu cifwa ca vyo.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Umo na umo ali na vulemu vwa cizivukiso cendi ku mwela yoxe ya kalenyeso kendi ya kuje kwapangela.",
+        "source": "UDHR Article 5"
+      }
+    ]
+  },
+  {
+    "code": "ndo",
+    "name": "Ndonga",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Aantu ayehe oya valwa ye na emanguluko noye na ondilo yi thike pamwe osho wo uuthemba. Oye na omaipulo goondunge neiuvo onkene naa kalathane mombepo yuumwainathana.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Omuntu kehe oku na uuthemba womwenyo, emanguluko negameno Iyuuntu.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Hamuntu ta hepekwa nenge omahepeko gontumba geshundulo omawinayi.",
+        "source": "UDHR Article 5"
+      }
+    ]
+  },
+  {
+    "code": "ngb",
+    "name": "Ngbandi (Northern)",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Fa songo ná bɛ ti vundu na azi mɛ li siɔ kpale.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "Na ya tɛnɛ mɛ, e na mandangɔ se mɛ abiazi lengbi ti zangɔ ayata mɛ li siɔ kpale mɛ kotani.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "SE MƐ ABIAZI ZA AZI MƐ LI SIƆ KPALE TI KOTANI.",
+        "source": "held-out JW sentence"
+      }
+    ]
+  },
+  {
+    "code": "ngl",
+    "name": "Lomwe",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Hooye, Piipiliya naari miyaha saachu hinnooniherya wi Akristu yaakhalano yookhovelela yeela.",
+        "source": "held-out JW sentence"
+      }
+    ]
+  },
+  {
+    "code": "nnb",
+    "name": "Kinande",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "UBYE MWIRA W’EKWENENE OKO ABATELUA EKA WABO.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "UBYE MWIRA W’EKWENENE OKO ABAKENDERERIBAWA.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "Nomo abya inyanabohire omo nyumba, omukwenda Paulo mwaberererya omubiiri wiwe omo buwatikya bw’abira biwe bataleghula.",
+        "source": "held-out JW sentence"
+      }
+    ]
+  },
+  {
+    "code": "nse",
+    "name": "Nsenga (Mozambique)",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Kansi mungamukonkheje tyani Yehova pankhani yokhululuka?",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "Munkhani ino, tikambilane vatingachite kuti tikokhululuka ayakine akatiphoniyela.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "OSATI MUKOFISA MWAMUMVWILA MUKAPHONIYELEWA.",
+        "source": "held-out JW sentence"
+      }
+    ]
+  },
+  {
+    "code": "nso",
+    "name": "Sepedi",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Batho ka moka ba belegwe ba lokologile le gona ba na le seriti sa go lekana le ditokelo. Ba filwe monagano le letswalo mme ba swanetše go swarana ka moya wa bana ba mpa.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Mang le mang o na le tokelo ya bophelo, tokologo le tšhireletšo ya gagwe.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Ga go motho yo a swanetšego go gobošwa goba a swarwa ka mokgwa wo mobe wa go nyefola seriti sa gagwe goba a otlwa gabohloko.",
+        "source": "UDHR Article 5"
+      },
+      {
+        "text": "O boletša ka mabarebare ao bjalo ka \"dipolelo tša dipolotiki le metlae\".",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Bontši bja dilete bo direlwa ke Dipese tše dinnyane tša Coaster tša Japan, tšeo di nago le boiketlo gape di tiilego.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Mekero ya inthanete ke sedirišwa seo se hlohleletšago go šoma mmogo, gomme se kgothaletša baithuti go tšwetša go ithuta kudu go ya ka morago ga letšatši la tlwaelo la sekolo.",
+        "source": "FLORES+"
+      }
+    ]
+  },
+  {
+    "code": "nya",
+    "name": "Cinyanja",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Anthu onse amabadwa aufulu ndiponso ofanana mu ulemu ndi ufulu wao. Iwowa ndi wodalitsidwa ndi mphamvu zoganiza ndi chikumbumtima ndipo achitirane wina ndi mnzake mwaubale.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Aliyense ali ndi ufulu kukhala ndi moyo, mtendere ndi chitetezo chathupi.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Palibe amene adzachitiridwe nkhaza kapena kuzunzidwa kapena kupatsidwa chilango monyozedwa.",
+        "source": "UDHR Article 5"
+      },
+      {
+        "text": "Adakambapo za mphekeserazi kuti “zokomba zandale komanso zopanda pake”.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Mabasi ambiri ku Japan amayenda mumaboma, mabasiwa ndi abwino komanso olimba.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Kulemba ma Blog ndichida chomwe chimalimbikitsa kugwilira ntchito limodzi, komaso kulimbikitsa wophunzira kuwonjezera zophunzira kupitilira zomwe amaphunzira m'makalasi awo masiku onse.",
+        "source": "FLORES+"
+      }
+    ]
+  },
+  {
+    "code": "nzi",
+    "name": "Nzema",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Menli muala di bɛ ti anwo na eza noko bɛsɛ wɔ dibilɛ nee adenlenyianlɛ nu. Bɛlɛ ndwenlenwo nee adwenle, yemɔti ɔwɔ kɛ bɛkile adiemayɛlɛ bɛmaa bɛ nwo ngoko.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Ɔwɔ kɛ awie biala nyia ngoane, fanwodi nee sonla nwo banebɔlɛ.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Ɔnle kɛ bɛkile awie biala nyane anzɛɛ bɛyɛ ye atisesebɛ, amumuyɛ anzɛɛ bɛgua ɔ nyunlu aze anzɛɛ bɛtwi ɔ nyunlu.",
+        "source": "UDHR Article 5"
+      }
+    ]
+  },
+  {
+    "code": "pov",
+    "name": "Bissau Guinean Creole",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Tudu pecadur padidu livre, ninguin ca más ninguin, tudu djusta, tudu tem mesmu diritu. Tudu quin qui padidu, tem si roçon, cu si manera di pensa. Na metadi di utrus I díbidi fassi cussas cu ermondadi.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Tudu pacadur tem diritu di vivi, di sedu livre I di djubudu, pa ca nada otchal di mal.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Ninguin ca na sutadu, nin maltratadu ó matadu ó fassidu cussas qui el própi I nega.",
+        "source": "UDHR Article 5"
+      }
+    ]
+  },
+  {
+    "code": "rng",
+    "name": "Ronga",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "‘Ndzra Ku Ndzri Va Ni Gome, Ka Ku Va Kone Ndzri Nga Ni Ntamu’.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "DONDZRA KA SWIKOMBISO LESWI NGA BIBELENI.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "Ha yini hi nga titsrhavelaka nambi loko hi zrukiwa?",
+        "source": "held-out JW sentence"
+      }
+    ]
+  },
+  {
+    "code": "run",
+    "name": "Kirundi",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Abantu bose bavuka bishira bakizana kandi bangana mu gateka no mu ngingo zibubahiriza. Bafise ubwenge n'umutima kandi bategerezwa kwubahana nk'abavandimwe.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Umuntu wese ategerezwa kwubahirizwa n'ugukingirwa mu buzima bwiwe, akishira akizana.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Nta muntu n'umwe azokubagurwa canke ngo acurwe bufuni na buhoro.",
+        "source": "UDHR Article 5"
+      },
+      {
+        "text": "Yishimikije insaku \"zabagorana hamwe nubujuju muri poltike\".",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Imitumba myinshi ifise amabisi mato mato y' Abayapani y'Amakwasteri, usanga ameze neza kandi umuntu yisanzura.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Kwandika blog biratuma abanyeshure bakorera hamwe, bikanabaremesha kurondera ubumenyi n'ahandi turetse kw'ishure.",
+        "source": "FLORES+"
+      }
+    ]
+  },
+  {
+    "code": "sag",
+    "name": "Sango",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Adü âzo kûê yamba, ngâ âla lîngbi terê na lêgë tî nëngö-terê na tî ângangü. Ala kûê awara ndarä na börö-li sï âla lîngbi tî dutï na âmbâ tî âla gï na lêngö söngö.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Zo kûê ayeke na ngangü tî dutï na finî tî lo, tî dutï yamba na tî dutï na mbeto tî wara sïönî pëpëe.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Zo ôko alîngbi tî sâra mbâ tî lo na pâsi tî ponön wala na pâsi tî finön pëpëe.",
+        "source": "UDHR Article 5"
+      },
+      {
+        "text": "Lo tene so akete tënë so azoatene so ayeke “ a buba tënë ti poroso la”.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Mingi avaka akete kara ti azo ti Japon Coaster , nzoni dutingo nga na akono a gue ka.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Blogging ayeke kusara so afa bongbi nga na ngangu ti awamandango mbeti ti gue na mandango mbeti ti ala yongoro ahon lango ti ngbere dikongo mbeti ni.",
+        "source": "FLORES+"
+      }
+    ]
+  },
+  {
+    "code": "seh",
+    "name": "Sena",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Iye alonga piya mabva abva ninga pinthu \"piyandale piyakusekesa\"",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Maboma azinji asayendwa ma maxibhombo ang'o ang'ono wa mphepete mwa Japão, omwe ndiwo adidi na kuwanga.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Kulemba kwa bholog ndi pinthu piyomwe anthu anango asapifuna na kucitisa apfundzi afune, towera kuti iwo ayendese kutsogolo upfundzi kubusa piya mitemo ya  n'cimidzi ya ntsiku ya kupfundza.",
+        "source": "FLORES+"
+      }
+    ]
+  },
+  {
+    "code": "sfw",
+    "name": "Sehwi",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Atẽe bɔ né bɛfa so bɛyɛ briks, ɔne briks bɔ bɛyɛle ye wɔ tete Babilɔn ne, sɛɛ yeɛ ɔmaa yenwu kyɛ Bible nanu dwirɛ te nahorɛ ɔ?",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "Nningyein Bɔ Ɛkɔhora Kɔfa Kɔyɛ Nhwehwɛmuɛ Ɔ.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "Aboa Wɔnwo Kyɛ Ɛkɔhyɛ Yehowa Bɔ Kyɛ Ɛkɔsõ Ye Anaa?",
+        "source": "held-out JW sentence"
+      }
+    ]
+  },
+  {
+    "code": "shr",
+    "name": "Mashi",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Oku Abagula Bakarhabalamwo Abantu Barhenzibwe omu Cigamba.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "Bulya gurhi bantu baguma na baguma baba bashinganine barhenzibwe omu cigamba, na gurhi abagula bakarhabalamwo abantu ba ntyo baciyunjuze n’okucib’iyemerwa na Yehova.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "OKU ABAGULA BARHABALAMWO ABARHENZIBWE OMU CIGAMBA.",
+        "source": "held-out JW sentence"
+      }
+    ]
+  },
+  {
+    "code": "sna",
+    "name": "Shona",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Vanhu vese vanoberekwa vakasununguka uyewo vakaenzana pahunhu nekodzero dzavo. Vanhu vese vanechipo chokufunga nekuziva chakaipa nechakanaka saka vanofanira kubatana nomweya wohusahwira.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Munhu wese anekodzero yokurarama, kuvanerusununguko nokuzvichengetedza iye omene.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Hapana munhu anofanirwa kurwadziswa kana kuitirwa hutsinye, kubatwa semhuka kana kuitwa zvinoderedza, kana upi zvawo murangiro wakadaro.",
+        "source": "UDHR Article 5"
+      },
+      {
+        "text": "Akataura nezvemakuhwa se \"kutaura taura kwezvematongerwo enyika uye hupenzi\".",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Matunhu akawanda ane mabhazi madiki ekuJapan ayo akasimba uye ane mutepfetepfe.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Kunyora nyora maitiro anokurudzira kushandira pamwe, uye kunobatsiridza vadzidzi kuti vadzidze zvakadarika zvezuva rakajairika rechikoro.",
+        "source": "FLORES+"
+      }
+    ]
+  },
+  {
+    "code": "sop",
+    "name": "Kisonge",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "KILESHESHO KIA KUIYISHA, KUNYINGIILA, NA LUKUMIINO.",
+        "source": "JW sentence"
+      }
+    ]
+  },
+  {
+    "code": "ssw",
+    "name": "Swati",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Bonkhe bantfu batalwa bakhululekile balingana ngalokufananako ngesitfunti nangemalungelo. Baphiwe ingcondvo nekucondza kanye nanembeza ngakoke bafanele batiphatse nekutsi baphatse nalabanye ngemoya webuzalwane.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Wonkhe umuntfu unelilungelo lokuphila, lokukhululeka nekutibusela kanye nekuphepha kwakhe.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Kute namunye umuntfu longaphatfwa ngekuvisa buhlungu noma aphatfwe ngelunya, noma ngendlela lengenabo buntfu noma ngekumehlisa sitfunti noma ngekumjezisa.",
+        "source": "UDHR Article 5"
+      },
+      {
+        "text": "Ubhekisele kulamahemuhemu \"njengekucocisana ngepolitiki futsi lokubuwula\".",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Tigodzi letiningi tisitwa ngemabhasi eJapanese Coaster Buses, lekantofontofo futsi lahamba kahle.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Ku-Blog litfuluzi leligcugcutela kusebentisana, futsi kugcugcutela bafundzi kutsi badlulise kufundza lokudlulela ngale kwesikhatsi sekufundza ngesikhatsi sesikole lesivamile.",
+        "source": "FLORES+"
+      }
+    ]
+  },
+  {
+    "code": "swh",
+    "name": "Swahili",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Isma binadamu huzalowaye ni xori tarafa sharafu na Xuquuqu ni sawa kila muntru na mujiitru wabeele cilmu Na wacyi, na nikuwonoowa muntru ku dhaqmata na Na miingine kana wantru wazaleeno.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Kila muuntru nawoo xaqi ku ciinsha kaa xori ama Ma iinsha ya amaani",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Ntraku ku dirshoowa muntru mbigo ama dhibu Zaydi ya binadamunima",
+        "source": "UDHR Article 5"
+      },
+      {
+        "text": "Alitaja uvumi huo kama \"mapayuko na upumbavu wa kisiasa\".",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Wilaya nyingi huhudumiwa na Mabasi madogo ya Pwani ya Kijapani, ambayo ni ya starehe na imara.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Uandishi blogi ni kifaa kinachochochea ushirikiano, na kuhimiza wanafunzi kupanua usomaji zaidi ya siku ya kawaida ya masomo shuleni.",
+        "source": "FLORES+"
+      }
+    ]
+  },
+  {
+    "code": "tir",
+    "name": "Tigrinya",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "ብመንፅር ክብርን መሰልን ኩሎም ሰባት እንትውለዱ ነፃን ማዕሪን እዮም፡፡ ምስትውዓልን ሕልናን ዝተዓደሎም ብምዃኖም ንሕድሕዶም ብሕውነታዊ መንፈስ ክተሓላለዩ ኦለዎም፡፡",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "ሕድሕድ ሰብ ብህይወት ናይ ምንባር፣ ናይ ነፃነትን ድሕንነትን መሰል ኦለዎ፡፡",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "ሕድሕድ ሰብ ከቢድ ስቓይ ዘውርድ፣ ጭካነ ዝመልኦ፣ ኢሰብኦዊ ወይ ሰብኦዊ ክብሩ ዘዋርድ ኦተሓሕዛ ወይ መቕፃዕቲ ኦይፍፀሞን፣",
+        "source": "UDHR Article 5"
+      },
+      {
+        "text": "እቲ ኣሉባልታ ክዕናይ ፖለቲካ ጸወታን ዕሽነትን ክብል ገሊጽዎ።",
+        "source": "FLORES+"
+      },
+      {
+        "text": "መብዛሕትአን ወረዳታት ምቹውን ጠንካራን ብዝኾኑ ኣናእሽተይ ናይ ጃፓን ኮስትር ኣውቶቡሳት ይግልገላ።",
+        "source": "FLORES+"
+      },
+      {
+        "text": "ብሎጊንግ ምትሕብባር ዘተባብዕን ንተምሃሮ እውን ካብ ናይ ዝተለመደ ናይ ትምርሕቲ መዓልትታት ብተወሳኺ ንኽመሃሩ ዘተባብዕን እዩ።",
+        "source": "FLORES+"
+      }
+    ]
+  },
+  {
+    "code": "tiv",
+    "name": "Tiv",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "I mar maor ken kpan ga, nan ngu a icivir man mbamkpeiyol cii. I na nan mhen man ishima i kaven kwagh; nahan gba keng u nana tema a orgen ken mtem u angbian a angbian.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Hanmaor nan ngu a ian u lun uma, eren kwagh a mkighir shio man mkor u sha iyol i nan kpaa.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "I venda u eren or ican tsung, shin kôron nan ihom. Hanmakwagh u a er a orumace er, nan hingir ishôso cii i yange, aluer nan er kwaghbo u tsahan nan je kpaa, i tsaha nan er, nana hee ga yô.",
+        "source": "UDHR Article 5"
+      }
+    ]
+  },
+  {
+    "code": "tll",
+    "name": "Otetela",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Tetemala monga la kanyi y’ɔlɔlɔ lo dikambo di’olimu w’esambishelo.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "TETEMALA MONGA LA KANYI Y’ƆLƆLƆ OYADI EKƆ WOLO NTANA ANTO.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "TETEMALA MONGA LA KANYI Y’ƆLƆLƆ ETENA KELE ANTO LA WENDJUDI.",
+        "source": "held-out JW sentence"
+      }
+    ]
+  },
+  {
+    "code": "tog",
+    "name": "Chitonga (Malawi)",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Yehova wavwisa ukongwa mo vititipweteke mumtima asani takumana ndi masuzgu ndipu watitipembuzga.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "ASANI MUNTHU YO TAMUGOMEZGANGA WATIGUŴISA.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "Mu Bayibolu mwe mazu nganandi ngakupembuzga ngo ngangatisimikiziya kuti Yehova wawona asani tiliya kweniso watiwovyengi. Tiyeni tikambiskani vakuwoniyapu vimanavi ŵaka:.",
+        "source": "held-out JW sentence"
+      }
+    ]
+  },
+  {
+    "code": "toh",
+    "name": "Gitonga",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Ina u ngu vireya lidhoropa nya gutiye li si kodzigo gu khungumudwa?",
+        "source": "JW sentence"
+      }
+    ]
+  },
+  {
+    "code": "toi",
+    "name": "Chitonga",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Bantu boonse balazyalwa kabaangulukide alimwi kabeelene alimwi akwaanguluka kucita zyobayanda. Balazyalwa amaanu akuyeeya, aakusala alimwi beelede kulanga bambi mbuli banabokwabo.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Muntu oonse ulaangulukide kubukkale bwabuumi, lwaanguluko alimwi akukwabililwa.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Kunyina weelede kupezyegwa, kutalanganyizyigwa mbuli muntu antela kubelesyegwa mbuli cibbalo antela kupegwa cisubulo.",
+        "source": "UDHR Article 5"
+      }
+    ]
+  },
+  {
+    "code": "tsc",
+    "name": "Tshwa",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Ahihi. Lezvi Dhavhidha a nga tsala a hi mawunwa, lisine.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "KUYINI A LIRANDZO LI NGA LONA LI HI VHUNAKO KU TIVA MAKRISTU YA LISINE?",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "LEZVI JESU A NGA KOMBISISA ZVONA LIRANDZO KA VAPOSTOLI VAKWE.",
+        "source": "held-out JW sentence"
+      }
+    ]
+  },
+  {
+    "code": "tso",
+    "name": "Changana (Mozambique)",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Vanhu hin'kwavu va psaliwili na va khululekìle, funthsi va fana hi lisima ni tinfaneno. Và psaliwili ni nyiko ya ku pimisa ni ku yehleketa; hi kolahu, va fanela ku hanya hi moya wa umbìlu ni unghani.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Munhu ni munhu à ni nfanelo ya wutòmi, nkhululeko ni usirhelèli.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "À hàva lweyi a fanelaka ku xanisiwa miri, ku tsemeliwa khotso kumbe svikhatiso sva tixànisa tà ku hambana ni makhatisele ya ximunhu kumbe ya ku muhohlòta.",
+        "source": "UDHR Article 5"
+      },
+      {
+        "text": "U hlamusele mahungu ndlela tanihi “timfanelo ta politiki na ku leva.”",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Swifundza swo tala swi tirhisa mabazi lamatsongo yale Japani, lama u tshamaka kahle u tlhela u tiphina.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Ku buloga swi kucetela moya wo tirhisana, no khuthaza machudeni dyondza ni loko va nga ri exikolweni.",
+        "source": "FLORES+"
+      }
+    ]
+  },
+  {
+    "code": "tui",
+    "name": "Toupouri",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Jeofa ko de el jar maaga jiili ɓaara go de carge mono. Artikle sen ngaɓ ɗeŋ maaga Jeofa woo jiili naa, lan kay naa maa coɓ jar lan wo lay.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "JEOFA HÃ BAWGE GO NE NAA JIILI GA NAA DE EL NEN SE DEBAŊ.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "JEOFA DA GA NAA MO YÃÃ FUGGI ƁIL MAA NI SE NO.",
+        "source": "held-out JW sentence"
+      }
+    ]
+  },
+  {
+    "code": "tum",
+    "name": "Chitumbuka",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Iyo wakati mahumuhumu agha ni \"dyali waka kweniso mbuzereza\".",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Ma boma ghanandi muli ma basi ghcokochacoko gha ku Japan agho munthu ungendamo mwakufwasa.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Kulemba pa makina gha Intaneti kukovwira ŵasambiri kuti ŵakoleranengeko kweniso na kupangiska kuti ŵasambirenge vinthu kwambula kuŵa mu mukilasi.",
+        "source": "FLORES+"
+      }
+    ]
+  },
+  {
+    "code": "twi",
+    "name": "Twi",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Nnipa nyinaa yɛ pɛ. Na wɔde adwene ne nyansa na abɔ obiara. Ɛno nti, ɛsɛ sɛ obiara dɔ ne yɔnko, bu ne yɔnko, di ne yɔnko ni.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Obiara wɔ ho kwan sɛ ɔtena ase asomdwoeɛ ne ahofadie mu a bɔne biara nka ne nipadua no.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Ɛnsɛ sɛ obi fa ɛkwan bi so hyɛ onipa dasani biara aniɛyaadeɛ. Anaa ɔfa atirimuɔden kwan so twa obi asuo, gu n'anim aseɛ.",
+        "source": "UDHR Article 5"
+      },
+      {
+        "text": "Ɔkaa sɛ saa atesɛm no yɛ \"amanyɔ nsɛnkeka ne nsɛmhunu\".",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Wɔde Japanese Coaster buses, bɔɔso a ɛkɔ mansini no mu dodoɔ no ara, na emu tena yɛ ahotɔ na esi pi.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Blogging yɛ adwinnadeɛ a ɛkanyan nkabomu, na ɛhyɛ adesuafoɔ no nkuran ma wɔterɛ wɔn adesua mu ma no tera wɔn daadaa adesuafoɔdan mu da.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Mepɛ sɛ mekɔ high school wɔ regional hospital no nkyɛn.",
+        "source": "Code-switching"
+      }
+    ]
+  },
+  {
+    "code": "umb",
+    "name": "Umbundu",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Omanu vosi kilu lieve va citiwa lonjila yimosi leyovo limosi, lomoko yimosi kuenda unu umosi, kuenje momo vosi va kuete olondunge, va sesamela okulisumbila pokati ndavamanji.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Omunu wosi okuete omoko yoku kuata omuenyo wahe, yoku lisanja vofeka kuenda yoku hindingila.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Lomue okangisua pamue oku yikiwa vokayike kohali olivova.",
+        "source": "UDHR Article 5"
+      },
+      {
+        "text": "Wapopya vina ayeva “esapelo lyolopolitiku kwenda evi viyolisa”.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Onepa imwe inene yolombonge vitambula lakãlu vanene Coaster Japonese, vikwete utate kwenda ongusu.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Blogging oferramenta imwe ilinga ciwa, noke ivilikiya olondonge oco valilongise po ciwa ko sikola.",
+        "source": "FLORES+"
+      }
+    ]
+  },
+  {
+    "code": "urh",
+    "name": "Urhobo",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Oborẹ Ẹguọnọ sa Vwọ Chọn Avwanre Uko Vwo Phi Oshọ Kparobọ.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "OSHỌ NẸ A CHA SA VWẸROTE ORUA RẸ AVWANRE-E.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "IDJERHE VỌ YEN EGUỌNỌ SA VWỌ CHỌN AVWANRE UKO VWO PHI . . .",
+        "source": "held-out JW sentence"
+      }
+    ]
+  },
+  {
+    "code": "ven",
+    "name": "Venda",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Vhathu vhoṱhe vha bebwa vhe na mbofholowo nahone vha tshi lingana siani ḽa tshirunzi na pfanelo. Vhathu vhoṱhe vho ṋewa mihumbulo na mvalo ngauralo vha tea u konou farana sa vhathu vhathihi.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Muthu muṅwe na muṅwe u na pfanelo ya vhutshilo, mbofholowo na tsireledzo ya muthu.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "A hu na muthu ane a ḓo tambudzwa kana u farwa nga nḓila ya tshiṱuhu, i songo teaho muthu kana u farwa kana u ṱarafiwa nga nḓila i tsitsaho tshirunzi.",
+        "source": "UDHR Article 5"
+      }
+    ]
+  },
+  {
+    "code": "vmw",
+    "name": "Macua",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Atthu othene aniyaria oolikana ni owilamula moota ontthunaya okhala, variyari v’edignidade ni edireito. Akhalanne esaria ni otthokelela, ahaana akhalasaka othene saya vamurettele.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Wakunla pinatamu ohaana edireito ya ekumi, eliberdade ni wakiha erutthu awe.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Khavo onrowa ohoosiwa, nnakhala okhalihiwa moota wonanara.",
+        "source": "UDHR Article 5"
+      },
+      {
+        "text": "Owo ohimya wi sa ipamphorya sinluluwana ni ikhalelo sa \"ipoliitika ni ikaruma\".",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Mwaattelo wa itixitiritu sinkumanihiwa ni mikukutta ikhaani ikhaanixa moono wa opahari wa Oxapawu, seyiyo iri sooreera, ni soolipa.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Olepa mirupa seyiya sa munterineetini, ephiro emosa enkhomaaliha mwiwanano, ni onaavaha nroromelo anaxikola, wa wiira awo anasuwela sinceene ovikana masuwelelo a ephatthu yakhuta nihiku.",
+        "source": "FLORES+"
+      }
+    ]
+  },
+  {
+    "code": "wol",
+    "name": "Wolof",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Doomi aadama yépp danuy juddu, yam ci tawfeex ci sag ak sañ-sañ. Nekk na it ku xam dëgg te ànd na ak xelam, te war naa jëflante ak nawleen, te teg ko ci wàllu mbokk.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Nit kune war naa dund ci tawfeex ak kaaraange.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Waruñoo mbugal, tutal, mbaa teg kenn lu metti lool lu yelloo wul ak doomu aadama.",
+        "source": "UDHR Article 5"
+      },
+      {
+        "text": "Mom defar tegg cow bii com “affer politic ak yeuf doff”.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Diwaan yu bare Buses Coaster yu ndaw yu Sapong yi ñoo fay dem, yu neex te dëggër.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Blogging ab jumtukaay la buy xalaatloo ab lëkkaloo te ñaax ndongo yi ñu yokk seeni njang ba romb bis yuñu daan faral di jàng.",
+        "source": "FLORES+"
+      }
+    ]
+  },
+  {
+    "code": "xho",
+    "name": "Xhosa",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Bonke abantu bazalwa bekhululekile belingana ngesidima nangokweemfanelo. Bonke abantu banesiphiwo sesazela nesizathu sokwenza isenzo ongathanda ukuba senziwe kumzalwane wakho.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Wonke umntu unelungelo lokuphila, inkululeko kunye nokhuseleko.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Akukho namnye oyakuphathwa gadalala, ngenkohlakalo, ngokungenabuntu okanye ngempatho eluhlazo okanye isohlwayo.",
+        "source": "UDHR Article 5"
+      },
+      {
+        "text": "Ubhekise kwintlebendwane njenge “zathuzo lwepolitiki nokugeza”.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Izithili ezininzi zithuthwa zibhasi ezincinci zeJapanese Coaster, ezisemgangathweni zihamba nakakuhle.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Ukubhloga sisixhobo esikhuthaza intsebenziswano, kwaye kukhuthaza abafundi ukuba bandise ukufunda nangaphaya kwesiko lesiqhelo leskolo.",
+        "source": "FLORES+"
+      }
+    ]
+  },
+  {
+    "code": "xpe",
+    "name": "Kpelle",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Berei kwa pɔri lɛɣɛi la a Ziova da mɛni lɛlɛɛ-ŋai kwa zɔlɔ ɓo zui.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "‘LƐƔƐƐ A ƔALA’ A KUKƐ-ƔENIƐI ŊUŊ KƐ MA, E KILI-KƐ-ZU TƐƐ KUPƆ.",
+        "source": "held-out JW sentence"
+      },
+      {
+        "text": "BEREI KWA PƆRI KANANI ‘LƐƔƐI LA A ƔALAI’.",
+        "source": "held-out JW sentence"
+      }
+    ]
+  },
+  {
+    "code": "yao",
+    "name": "Chiyao",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Wandu wosope akasapagwa ni ufulu ni uchimbichimbi wakulandana. Asapagwa ni lunda, niwakupakombola ganisya, m'yoyo kukusosekwa kuti mundu jwalijose am'woneje mundu jwimwe mpela mlongomjakwe.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Mundu jwalijose akwete ufulu wakola umi, kutama mwagopoka nambo soni kola chitetezo chakwanila.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Mundu akasasausikwa pakumtimba ni kumtenda kandu kane kalikonse ka ngalwe nambo soni akasapochela chilango changam'wajila pa umundu wakwe.",
+        "source": "UDHR Article 5"
+      }
+    ]
+  },
+  {
+    "code": "yor",
+    "name": "Yoruba",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Gbogbo ènìyàn ni a bí ní òmìnira; iyì àti ẹ̀tọ́ kọ̀ọ̀kan sì dọ́gba. Wọ́n ní ẹ̀bùn ti làákàyè àti ti ẹ̀rí‐ọkàn, ó sì yẹ kí wọn ó máa hùwà sí ara wọn gẹ́gẹ́ bí ọmọ ìyá.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Ẹnì kọ̀ọ̀kan ló ní ẹ̀tọ́ láti wà láàyè, ẹ̀tọ́ sí òmìnira àti ẹ̀tọ́ sí ààbò ara rẹ̀.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "A kò gbọdọ̀ dá ẹnì kẹ́ni lóró tàbí kí a lò ó ní ìlò ìkà tí kò yẹ ọmọ ènìyàn tàbí ìlò tó lè tàbùkù ẹ̀dá ènìyàn.",
+        "source": "UDHR Article 5"
+      },
+      {
+        "text": "O ṣàfiwé àwọn àhesọ gẹ́gẹ́ bí “ìsọkúsọ òṣèlù àti ọ̀rọ̀ ọ̀dẹ̀”.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Ọ̀pọ̀ agbè̀gbè ń jẹ àǹfàní ọkọ̀ akérò kékeré ilẹ̀ Japan, àwọn èyí tí o ní ìtura àti ìdúrósinsin.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Búlọ́gìn jẹ́ ohun èlò tó ń ṣe ìwúrí fún àjọṣepọ̀, tí ó sì ń ṣe ìrànwọ́ fún àwọn akẹ́kọ̀ọ́ láti mú ìmọ̀ ẹ̀kọ́ kọjá ilé ẹ̀kọ́.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Mo fẹ lọ si general hospital loni.",
+        "source": "Code-switching"
+      }
+    ]
+  },
+  {
+    "code": "zul",
+    "name": "Zulu",
+    "status": "trained",
+    "examples": [
+      {
+        "text": "Bonke abantu bazalwa bekhululekile belingana ngesithunzi nangamalungelo. Bahlanganiswe wumcabango nangunembeza futhi kufanele baphathane ngomoya wobunye.",
+        "source": "UDHR Article 1"
+      },
+      {
+        "text": "Wonke umuntu unelungelo lempilo, lenkululeko nelokuphepha.",
+        "source": "UDHR Article 3"
+      },
+      {
+        "text": "Akekho oyohlukunyezwa noma aphathwe ngobulwane ajeziswe ngokwehliswa isithunzi.",
+        "source": "UDHR Article 5"
+      },
+      {
+        "text": "Ubhekisele emahlebezini ngokuthi \"ingevu yepolotiki kanye nobuthutha\".",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Izifunda eziningi zihlinzekwa i-Japanese Coaster Buses amancane, akhululekile futhi aqinile.",
+        "source": "FLORES+"
+      },
+      {
+        "text": "Ukubhuloga ithuluzi elikhuthaza ukubambisana, futhi likhuthaza abafundi ukuba bangagcini ngokufunda osukwini lwesikole oluvamile.",
+        "source": "FLORES+"
+      }
+    ]
+  },
+  {
+    "code": "abr",
+    "name": "Abron",
+    "status": "experimental",
+    "nearest": "sfw",
+    "examples": []
+  },
+  {
+    "code": "bwc",
+    "name": "Bwile",
+    "status": "experimental",
+    "nearest": "nse",
+    "examples": []
+  },
+  {
+    "code": "tyx",
+    "name": "Teke-Tyee",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "izr",
+    "name": "Izere",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "tpm",
+    "name": "Tampulma",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "vag",
+    "name": "Vagala",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "eka",
+    "name": "Ekajuk",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "biv",
+    "name": "Southern Birifor",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "tcd",
+    "name": "Tafi",
+    "status": "experimental",
+    "nearest": "ewe",
+    "examples": []
+  },
+  {
+    "code": "sil",
+    "name": "Sisaala, Tumulung",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "snw",
+    "name": "Selee",
+    "status": "experimental",
+    "nearest": "sfw",
+    "examples": []
+  },
+  {
+    "code": "nwb",
+    "name": "Nyabwa",
+    "status": "experimental",
+    "nearest": "gxx",
+    "examples": []
+  },
+  {
+    "code": "ntr",
+    "name": "Delo (Ntrubo)",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "ilb",
+    "name": "Ila",
+    "status": "experimental",
+    "nearest": "toi",
+    "examples": []
+  },
+  {
+    "code": "atg",
+    "name": "Ivbie North-Okpela-Arhe",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "acd",
+    "name": "Kyode",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "kma",
+    "name": "Konni",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "nza",
+    "name": "Tigon Mbembe",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "nyb",
+    "name": "Nyangbo",
+    "status": "experimental",
+    "nearest": "ewe",
+    "examples": []
+  },
+  {
+    "code": "ksf",
+    "name": "Bafia",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "bom",
+    "name": "Berom",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "nxd",
+    "name": "Ngando (Democratic Republic of Congo)",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "weh",
+    "name": "Weh",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "sig",
+    "name": "Paasaal",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "ikk",
+    "name": "Ika",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "nfr",
+    "name": "Nafaanra",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "bwu",
+    "name": "Buli",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "tsw",
+    "name": "Tsishingini",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "anv",
+    "name": "Denya",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "goa",
+    "name": "Guro",
+    "status": "experimental",
+    "nearest": "dyu",
+    "examples": []
+  },
+  {
+    "code": "lgq",
+    "name": "Logba",
+    "status": "experimental",
+    "nearest": "ewe",
+    "examples": []
+  },
+  {
+    "code": "buy",
+    "name": "Bullom So",
+    "status": "experimental",
+    "nearest": "kss",
+    "examples": []
+  },
+  {
+    "code": "fod",
+    "name": "Foodo",
+    "status": "experimental",
+    "nearest": "kbp",
+    "examples": []
+  },
+  {
+    "code": "loz",
+    "name": "Lozi",
+    "status": "experimental",
+    "nearest": "toi",
+    "examples": []
+  },
+  {
+    "code": "fip",
+    "name": "Fipa",
+    "status": "experimental",
+    "nearest": "shr",
+    "examples": []
+  },
+  {
+    "code": "ngc",
+    "name": "Ngombe (Democratic Republic of Congo)",
+    "status": "experimental",
+    "nearest": "umb",
+    "examples": []
+  },
+  {
+    "code": "bfd",
+    "name": "Bafut",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "asg",
+    "name": "Cishingini",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "yko",
+    "name": "Yasa",
+    "status": "experimental",
+    "nearest": "dua",
+    "examples": []
+  },
+  {
+    "code": "idc",
+    "name": "Ajiya",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "btt",
+    "name": "Bete-Bendi",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "bui",
+    "name": "Bongili",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "myk",
+    "name": "Minyanka",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "dag",
+    "name": "Dagbani",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "ich",
+    "name": "Etkywan",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "gbv",
+    "name": "Gbanu",
+    "status": "experimental",
+    "nearest": "sag",
+    "examples": []
+  },
+  {
+    "code": "ayb",
+    "name": "Ayizo",
+    "status": "experimental",
+    "nearest": "fon",
+    "examples": []
+  },
+  {
+    "code": "abn",
+    "name": "Abua",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "adj",
+    "name": "Adioukrou",
+    "status": "experimental",
+    "nearest": "dyu",
+    "examples": []
+  },
+  {
+    "code": "ncu",
+    "name": "Chumburung",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "nhw",
+    "name": "Bèŋ (Ngain)",
+    "status": "experimental",
+    "nearest": "dyu",
+    "examples": []
+  },
+  {
+    "code": "sef",
+    "name": "Sénoufo, Cebaara",
+    "status": "experimental",
+    "nearest": "dyu",
+    "examples": []
+  },
+  {
+    "code": "aab",
+    "name": "Alumu-Tesu",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "tsv",
+    "name": "Tsogo",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "akp",
+    "name": "Siwu",
+    "status": "experimental",
+    "nearest": "bci",
+    "examples": []
+  },
+  {
+    "code": "iqw",
+    "name": "Ikwo",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "bim",
+    "name": "Bimoba",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "hag",
+    "name": "Hanga",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "eza",
+    "name": "Ezaa",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "xsm",
+    "name": "Kasem",
+    "status": "experimental",
+    "nearest": "mos",
+    "examples": []
+  },
+  {
+    "code": "bwt",
+    "name": "Bafaw-Balong",
+    "status": "experimental",
+    "nearest": "nse",
+    "examples": []
+  },
+  {
+    "code": "gya",
+    "name": "Gbaya, Northwest",
+    "status": "experimental",
+    "nearest": "sag",
+    "examples": []
+  },
+  {
+    "code": "khq",
+    "name": "Songhoy",
+    "status": "experimental",
+    "nearest": "shr",
+    "examples": []
+  },
+  {
+    "code": "xnz",
+    "name": "Kenzi Nubian",
+    "status": "experimental",
+    "nearest": "shr",
+    "examples": []
+  },
+  {
+    "code": "dyi",
+    "name": "Djimini Senoufo",
+    "status": "experimental",
+    "nearest": "nzi",
+    "examples": []
+  },
+  {
+    "code": "gej",
+    "name": "Gen",
+    "status": "experimental",
+    "nearest": "ajg",
+    "examples": []
+  },
+  {
+    "code": "jub",
+    "name": "Wannu",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "bov",
+    "name": "Tuwuli",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "sbd",
+    "name": "Samo, Southern",
+    "status": "experimental",
+    "nearest": "nzi",
+    "examples": []
+  },
+  {
+    "code": "igo",
+    "name": "Ahlõ",
+    "status": "experimental",
+    "nearest": "bsq",
+    "examples": []
+  },
+  {
+    "code": "ebr",
+    "name": "Tchaman",
+    "status": "experimental",
+    "nearest": "bci",
+    "examples": []
+  },
+  {
+    "code": "kdl",
+    "name": "Tsikimba",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "btg",
+    "name": "Bété, Gagnoa",
+    "status": "experimental",
+    "nearest": "dyu",
+    "examples": []
+  },
+  {
+    "code": "gol",
+    "name": "Gola",
+    "status": "experimental",
+    "nearest": "xpe",
+    "examples": []
+  },
+  {
+    "code": "lig",
+    "name": "Ligbi",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "lef",
+    "name": "Lelemi",
+    "status": "experimental",
+    "nearest": "sfw",
+    "examples": []
+  },
+  {
+    "code": "kcc",
+    "name": "Lubila",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "mmo",
+    "name": "Muan",
+    "status": "experimental",
+    "nearest": "daf",
+    "examples": []
+  },
+  {
+    "code": "wan",
+    "name": "Wan",
+    "status": "experimental",
+    "nearest": "daf",
+    "examples": []
+  },
+  {
+    "code": "mzw",
+    "name": "Deg",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "ego",
+    "name": "Eggon",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "mgq",
+    "name": "Malila",
+    "status": "experimental",
+    "nearest": "nse",
+    "examples": []
+  },
+  {
+    "code": "ngn",
+    "name": "Ngwo",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "mmu",
+    "name": "Mmaala",
+    "status": "experimental",
+    "nearest": "umb",
+    "examples": []
+  },
+  {
+    "code": "idu",
+    "name": "Idoma",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "old",
+    "name": "Mochi",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "zin",
+    "name": "Zinza",
+    "status": "experimental",
+    "nearest": "shr",
+    "examples": []
+  },
+  {
+    "code": "mkl",
+    "name": "Mokole",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "mua",
+    "name": "Mundang",
+    "status": "experimental",
+    "nearest": "bum",
+    "examples": []
+  },
+  {
+    "code": "asj",
+    "name": "Sari",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "bcn",
+    "name": "Bali (Nigeria)",
+    "status": "experimental",
+    "nearest": "xpe",
+    "examples": []
+  },
+  {
+    "code": "bkw",
+    "name": "Bekwel",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "cll",
+    "name": "Chala",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "sev",
+    "name": "Sénoufo, Nyarafolo",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "avn",
+    "name": "Avatime",
+    "status": "experimental",
+    "nearest": "ewe",
+    "examples": []
+  },
+  {
+    "code": "wob",
+    "name": "Wobé",
+    "status": "experimental",
+    "nearest": "gxx",
+    "examples": []
+  },
+  {
+    "code": "mfn",
+    "name": "Mbembe, Cross River",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "odu",
+    "name": "Odual",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "igl",
+    "name": "Igala",
+    "status": "experimental",
+    "nearest": "gaa",
+    "examples": []
+  },
+  {
+    "code": "ldb",
+    "name": "Duya",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "mda",
+    "name": "Mada (Nigeria)",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "cen",
+    "name": "Ibaas",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "dhm",
+    "name": "Zemba",
+    "status": "experimental",
+    "nearest": "her",
+    "examples": []
+  },
+  {
+    "code": "iby",
+    "name": "Ibani",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "lip",
+    "name": "Sekpele",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "naw",
+    "name": "Nawdem",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "nup",
+    "name": "Nupe",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "bam",
+    "name": "Bambara",
+    "status": "experimental",
+    "nearest": "dyu",
+    "examples": []
+  },
+  {
+    "code": "gwr",
+    "name": "Gwere",
+    "status": "experimental",
+    "nearest": "lug",
+    "examples": []
+  },
+  {
+    "code": "laj",
+    "name": "Lango (Uganda)",
+    "status": "experimental",
+    "nearest": "shr",
+    "examples": []
+  },
+  {
+    "code": "szv",
+    "name": "Isu",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "bzw",
+    "name": "Basa",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "dgi",
+    "name": "Dagara, Northern",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "tgw",
+    "name": "Sénoufo, Tagwana",
+    "status": "experimental",
+    "nearest": "dyu",
+    "examples": []
+  },
+  {
+    "code": "nge",
+    "name": "Ngemba",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "bqc",
+    "name": "Boko (Benin)",
+    "status": "experimental",
+    "nearest": "nzi",
+    "examples": []
+  },
+  {
+    "code": "pfe",
+    "name": "Peere",
+    "status": "experimental",
+    "nearest": "nzi",
+    "examples": []
+  },
+  {
+    "code": "xsn",
+    "name": "Sanga",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "lee",
+    "name": "Lyélé",
+    "status": "experimental",
+    "nearest": "nse",
+    "examples": []
+  },
+  {
+    "code": "ngj",
+    "name": "Ngie",
+    "status": "experimental",
+    "nearest": "nse",
+    "examples": []
+  },
+  {
+    "code": "gna",
+    "name": "Kaansa",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "gwa",
+    "name": "Mbato",
+    "status": "experimental",
+    "nearest": "bci",
+    "examples": []
+  },
+  {
+    "code": "ney",
+    "name": "Neyo",
+    "status": "experimental",
+    "nearest": "gxx",
+    "examples": []
+  },
+  {
+    "code": "nin",
+    "name": "Ninzo",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "bib",
+    "name": "Bisa",
+    "status": "experimental",
+    "nearest": "mos",
+    "examples": []
+  },
+  {
+    "code": "nnw",
+    "name": "Nuni",
+    "status": "experimental",
+    "nearest": "mos",
+    "examples": []
+  },
+  {
+    "code": "iri",
+    "name": "Irigwe",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "mxx",
+    "name": "Mahou",
+    "status": "experimental",
+    "nearest": "dyu",
+    "examples": []
+  },
+  {
+    "code": "ktj",
+    "name": "Plapo Krumen",
+    "status": "experimental",
+    "nearest": "kss",
+    "examples": []
+  },
+  {
+    "code": "yba",
+    "name": "Yala",
+    "status": "experimental",
+    "nearest": "kss",
+    "examples": []
+  },
+  {
+    "code": "sag-central_african_republic",
+    "name": "Sango",
+    "status": "experimental",
+    "nearest": "sag",
+    "examples": []
+  },
+  {
+    "code": "ekm",
+    "name": "Elip",
+    "status": "experimental",
+    "nearest": "umb",
+    "examples": []
+  },
+  {
+    "code": "lia",
+    "name": "West-Central Limba",
+    "status": "experimental",
+    "nearest": "kss",
+    "examples": []
+  },
+  {
+    "code": "bkh",
+    "name": "Bakoko",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "dnn",
+    "name": "Dzùùngoo",
+    "status": "experimental",
+    "nearest": "lom",
+    "examples": []
+  },
+  {
+    "code": "dow",
+    "name": "Doayo",
+    "status": "experimental",
+    "nearest": "xpe",
+    "examples": []
+  },
+  {
+    "code": "nga",
+    "name": "Ngbaka",
+    "status": "experimental",
+    "nearest": "xpe",
+    "examples": []
+  },
+  {
+    "code": "cla",
+    "name": "Ron",
+    "status": "experimental",
+    "nearest": "hau",
+    "examples": []
+  },
+  {
+    "code": "ema",
+    "name": "Emai",
+    "status": "experimental",
+    "nearest": "iso",
+    "examples": []
+  },
+  {
+    "code": "mzm",
+    "name": "Mumuye",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "ndi",
+    "name": "Samba Leko",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "gng",
+    "name": "Gangam",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "gog",
+    "name": "Gogo",
+    "status": "experimental",
+    "nearest": "lug",
+    "examples": []
+  },
+  {
+    "code": "krw",
+    "name": "Western Krahn",
+    "status": "experimental",
+    "nearest": "kss",
+    "examples": []
+  },
+  {
+    "code": "luj",
+    "name": "Luna",
+    "status": "experimental",
+    "nearest": "shr",
+    "examples": []
+  },
+  {
+    "code": "nat",
+    "name": "Hungworo",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "ngb-zaire",
+    "name": "Ngbandi",
+    "status": "experimental",
+    "nearest": "dyu",
+    "examples": []
+  },
+  {
+    "code": "ngb-zaire2",
+    "name": "Ngbandi",
+    "status": "experimental",
+    "nearest": "dyu",
+    "examples": []
+  },
+  {
+    "code": "lma",
+    "name": "Limba",
+    "status": "experimental",
+    "nearest": "nzi",
+    "examples": []
+  },
+  {
+    "code": "mfi",
+    "name": "Mo",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "cwt",
+    "name": "Kuwaataay",
+    "status": "experimental",
+    "nearest": "lug",
+    "examples": []
+  },
+  {
+    "code": "men",
+    "name": "Mende",
+    "status": "experimental",
+    "nearest": "kss",
+    "examples": []
+  },
+  {
+    "code": "mnh",
+    "name": "Mono",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "utr",
+    "name": "Etulo",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "ald",
+    "name": "Alladian",
+    "status": "experimental",
+    "nearest": "guw",
+    "examples": []
+  },
+  {
+    "code": "bjw",
+    "name": "Bakwé",
+    "status": "experimental",
+    "nearest": "nzi",
+    "examples": []
+  },
+  {
+    "code": "bmo",
+    "name": "Bambalang",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "bri",
+    "name": "Mokpwe",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "bba",
+    "name": "Bariba",
+    "status": "experimental",
+    "nearest": "nzi",
+    "examples": []
+  },
+  {
+    "code": "bus",
+    "name": "Bokobaru",
+    "status": "experimental",
+    "nearest": "bin",
+    "examples": []
+  },
+  {
+    "code": "ibb",
+    "name": "Ibibio",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "bss",
+    "name": "Akoose",
+    "status": "experimental",
+    "nearest": "bum",
+    "examples": []
+  },
+  {
+    "code": "box",
+    "name": "Buamu",
+    "status": "experimental",
+    "nearest": "nzi",
+    "examples": []
+  },
+  {
+    "code": "dae",
+    "name": "Duupa",
+    "status": "experimental",
+    "nearest": "bum",
+    "examples": []
+  },
+  {
+    "code": "gel",
+    "name": "ut-Ma’in",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "gso",
+    "name": "Gbaya, Southwest",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "knk",
+    "name": "Kuranko",
+    "status": "experimental",
+    "nearest": "dyu",
+    "examples": []
+  },
+  {
+    "code": "nim",
+    "name": "Nilamba",
+    "status": "experimental",
+    "nearest": "shr",
+    "examples": []
+  },
+  {
+    "code": "ruc",
+    "name": "Ruuli",
+    "status": "experimental",
+    "nearest": "lug",
+    "examples": []
+  },
+  {
+    "code": "tsp",
+    "name": "Toussian",
+    "status": "experimental",
+    "nearest": "mos",
+    "examples": []
+  },
+  {
+    "code": "wib",
+    "name": "Toussian",
+    "status": "experimental",
+    "nearest": "mos",
+    "examples": []
+  },
+  {
+    "code": "gbo",
+    "name": "Grebo, Northern",
+    "status": "experimental",
+    "nearest": "kss",
+    "examples": []
+  },
+  {
+    "code": "jid",
+    "name": "Bu (Kaduna State)",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "mev",
+    "name": "Mano",
+    "status": "experimental",
+    "nearest": "gxx",
+    "examples": []
+  },
+  {
+    "code": "bag",
+    "name": "Tuki",
+    "status": "experimental",
+    "nearest": "nse",
+    "examples": []
+  },
+  {
+    "code": "beq",
+    "name": "Beembe (Congo)",
+    "status": "experimental",
+    "nearest": "lub",
+    "examples": []
+  },
+  {
+    "code": "ogc",
+    "name": "Ogba",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "krx",
+    "name": "Karon",
+    "status": "experimental",
+    "nearest": "lug",
+    "examples": []
+  },
+  {
+    "code": "mfo",
+    "name": "Mbe",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "rub",
+    "name": "Gungu",
+    "status": "experimental",
+    "nearest": "lug",
+    "examples": []
+  },
+  {
+    "code": "cko",
+    "name": "Chakosi",
+    "status": "experimental",
+    "nearest": "bci",
+    "examples": []
+  },
+  {
+    "code": "gyz",
+    "name": "Geji",
+    "status": "experimental",
+    "nearest": "hau",
+    "examples": []
+  },
+  {
+    "code": "bza",
+    "name": "Bandi (Gbande)",
+    "status": "experimental",
+    "nearest": "xpe",
+    "examples": []
+  },
+  {
+    "code": "kno",
+    "name": "Kono (Sierra Leone)",
+    "status": "experimental",
+    "nearest": "kss",
+    "examples": []
+  },
+  {
+    "code": "spp",
+    "name": "Supyire Senoufo",
+    "status": "experimental",
+    "nearest": "sfw",
+    "examples": []
+  },
+  {
+    "code": "bfo",
+    "name": "Birifor, Malba",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "ife",
+    "name": "Ifè",
+    "status": "experimental",
+    "nearest": "ewe",
+    "examples": []
+  },
+  {
+    "code": "mbu",
+    "name": "Mbula-Bwazza",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "loq",
+    "name": "Lobala",
+    "status": "experimental",
+    "nearest": "lin",
+    "examples": []
+  },
+  {
+    "code": "rwk",
+    "name": "Rwa",
+    "status": "experimental",
+    "nearest": "shr",
+    "examples": []
+  },
+  {
+    "code": "gfe",
+    "name": "Kpɛlɛwoo",
+    "status": "experimental",
+    "nearest": "xpe",
+    "examples": []
+  },
+  {
+    "code": "lok",
+    "name": "Loko",
+    "status": "experimental",
+    "nearest": "kss",
+    "examples": []
+  },
+  {
+    "code": "bde",
+    "name": "Bade",
+    "status": "experimental",
+    "nearest": "hau",
+    "examples": []
+  },
+  {
+    "code": "nhu",
+    "name": "Noni",
+    "status": "experimental",
+    "nearest": "bum",
+    "examples": []
+  },
+  {
+    "code": "kub",
+    "name": "Kutep",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "jit",
+    "name": "Jita",
+    "status": "experimental",
+    "nearest": "shr",
+    "examples": []
+  },
+  {
+    "code": "mfg",
+    "name": "Mogofin",
+    "status": "experimental",
+    "nearest": "dyu",
+    "examples": []
+  },
+  {
+    "code": "nyy",
+    "name": "Nyakyusa-Ngonde",
+    "status": "experimental",
+    "nearest": "yao",
+    "examples": []
+  },
+  {
+    "code": "tsa",
+    "name": "Tsaangi",
+    "status": "experimental",
+    "nearest": "her",
+    "examples": []
+  },
+  {
+    "code": "kyf",
+    "name": "Kouya",
+    "status": "experimental",
+    "nearest": "dyu",
+    "examples": []
+  },
+  {
+    "code": "kmw",
+    "name": "Komo",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "zga",
+    "name": "Kinga",
+    "status": "experimental",
+    "nearest": "umb",
+    "examples": []
+  },
+  {
+    "code": "abi",
+    "name": "Abidji",
+    "status": "experimental",
+    "nearest": "bci",
+    "examples": []
+  },
+  {
+    "code": "bvm",
+    "name": "Bamunka",
+    "status": "experimental",
+    "nearest": "bum",
+    "examples": []
+  },
+  {
+    "code": "dgd",
+    "name": "Dagaare",
+    "status": "experimental",
+    "nearest": "mos",
+    "examples": []
+  },
+  {
+    "code": "gjn",
+    "name": "Gonja",
+    "status": "experimental",
+    "nearest": "gaa",
+    "examples": []
+  },
+  {
+    "code": "lol",
+    "name": "Mongo",
+    "status": "experimental",
+    "nearest": "lin",
+    "examples": []
+  },
+  {
+    "code": "szg",
+    "name": "Sengele",
+    "status": "experimental",
+    "nearest": "lin",
+    "examples": []
+  },
+  {
+    "code": "cme",
+    "name": "Cerma (Gouin)",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "gsl",
+    "name": "Gusilay",
+    "status": "experimental",
+    "nearest": "lug",
+    "examples": []
+  },
+  {
+    "code": "ssl",
+    "name": "Western Sisaala",
+    "status": "experimental",
+    "nearest": "kbp",
+    "examples": []
+  },
+  {
+    "code": "gkp",
+    "name": "Guinea Kpelle",
+    "status": "experimental",
+    "nearest": "lom",
+    "examples": []
+  },
+  {
+    "code": "jow",
+    "name": "Jowulu",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "nih",
+    "name": "Nyiha, Tanzania",
+    "status": "experimental",
+    "nearest": "toi",
+    "examples": []
+  },
+  {
+    "code": "wbi",
+    "name": "Vwanji",
+    "status": "experimental",
+    "nearest": "nse",
+    "examples": []
+  },
+  {
+    "code": "kus",
+    "name": "Kusaal",
+    "status": "experimental",
+    "nearest": "mos",
+    "examples": []
+  },
+  {
+    "code": "bma",
+    "name": "Lame",
+    "status": "experimental",
+    "nearest": "iso",
+    "examples": []
+  },
+  {
+    "code": "okr",
+    "name": "Kirike",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "adh",
+    "name": "Adhola",
+    "status": "experimental",
+    "nearest": "shr",
+    "examples": []
+  },
+  {
+    "code": "muh",
+    "name": "Mündü",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "tvu",
+    "name": "Tunen",
+    "status": "experimental",
+    "nearest": "umb",
+    "examples": []
+  },
+  {
+    "code": "kbn",
+    "name": "Kare",
+    "status": "experimental",
+    "nearest": "sag",
+    "examples": []
+  },
+  {
+    "code": "maw",
+    "name": "Mampruli",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "sbk",
+    "name": "Safwa",
+    "status": "experimental",
+    "nearest": "mer",
+    "examples": []
+  },
+  {
+    "code": "vun",
+    "name": "Vunjo",
+    "status": "experimental",
+    "nearest": "her",
+    "examples": []
+  },
+  {
+    "code": "bky",
+    "name": "Bekwarra",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "kkj",
+    "name": "Kako",
+    "status": "experimental",
+    "nearest": "dua",
+    "examples": []
+  },
+  {
+    "code": "ldk",
+    "name": "Leelau",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "bcy",
+    "name": "Bacama",
+    "status": "experimental",
+    "nearest": "hau",
+    "examples": []
+  },
+  {
+    "code": "anc",
+    "name": "Angas",
+    "status": "experimental",
+    "nearest": "lun",
+    "examples": []
+  },
+  {
+    "code": "glw",
+    "name": "Glavda",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "kcq",
+    "name": "Kamo",
+    "status": "experimental",
+    "nearest": "mer",
+    "examples": []
+  },
+  {
+    "code": "lag",
+    "name": "Langi",
+    "status": "experimental",
+    "nearest": "leh",
+    "examples": []
+  },
+  {
+    "code": "ted",
+    "name": "Kroumen Tépo",
+    "status": "experimental",
+    "nearest": "dyu",
+    "examples": []
+  },
+  {
+    "code": "dik",
+    "name": "Dinka Southwestern",
+    "status": "experimental",
+    "nearest": "din",
+    "examples": []
+  },
+  {
+    "code": "dip",
+    "name": "Northeastern Dinka",
+    "status": "experimental",
+    "nearest": "din",
+    "examples": []
+  },
+  {
+    "code": "mnk",
+    "name": "Mandinka",
+    "status": "experimental",
+    "nearest": "shr",
+    "examples": []
+  },
+  {
+    "code": "moa",
+    "name": "Mwan",
+    "status": "experimental",
+    "nearest": "dyu",
+    "examples": []
+  },
+  {
+    "code": "trc",
+    "name": "Tarok (Yergum)",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "bet",
+    "name": "Bété, Guiberoua",
+    "status": "experimental",
+    "nearest": "dyu",
+    "examples": []
+  },
+  {
+    "code": "cwa",
+    "name": "Kabwa",
+    "status": "experimental",
+    "nearest": "shr",
+    "examples": []
+  },
+  {
+    "code": "dyo",
+    "name": "Jola-Fonyi",
+    "status": "experimental",
+    "nearest": "cjk",
+    "examples": []
+  },
+  {
+    "code": "isn",
+    "name": "Isanzu",
+    "status": "experimental",
+    "nearest": "toi",
+    "examples": []
+  },
+  {
+    "code": "bez",
+    "name": "Bena (Tanzania)",
+    "status": "experimental",
+    "nearest": "shr",
+    "examples": []
+  },
+  {
+    "code": "enn",
+    "name": "Engenni",
+    "status": "experimental",
+    "nearest": "xpe",
+    "examples": []
+  },
+  {
+    "code": "bsp",
+    "name": "Baga Sitemu",
+    "status": "experimental",
+    "nearest": "nzi",
+    "examples": []
+  },
+  {
+    "code": "flr",
+    "name": "Fuliiru",
+    "status": "experimental",
+    "nearest": "toi",
+    "examples": []
+  },
+  {
+    "code": "rim",
+    "name": "Nyaturu",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "sef-cote_d_ivoire2",
+    "name": "Senoufo (Senari)",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "pae",
+    "name": "Pagibete",
+    "status": "experimental",
+    "nearest": "ngb",
+    "examples": []
+  },
+  {
+    "code": "bev",
+    "name": "Bété, Daloa",
+    "status": "experimental",
+    "nearest": "gxx",
+    "examples": []
+  },
+  {
+    "code": "boz",
+    "name": "Bozo",
+    "status": "experimental",
+    "nearest": "fon",
+    "examples": []
+  },
+  {
+    "code": "mcn",
+    "name": "Masana",
+    "status": "experimental",
+    "nearest": "shr",
+    "examples": []
+  },
+  {
+    "code": "yav",
+    "name": "Yangben",
+    "status": "experimental",
+    "nearest": "kss",
+    "examples": []
+  },
+  {
+    "code": "gvl",
+    "name": "Gulay",
+    "status": "experimental",
+    "nearest": "lom",
+    "examples": []
+  },
+  {
+    "code": "hwo",
+    "name": "Hwana",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "ige",
+    "name": "Igede",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "ijn",
+    "name": "Kalabari",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "sef-cote_d_ivoire",
+    "name": "Senoufo (Senari)",
+    "status": "experimental",
+    "nearest": "nzi",
+    "examples": []
+  },
+  {
+    "code": "kby",
+    "name": "Manga Kanuri",
+    "status": "experimental",
+    "nearest": "shr",
+    "examples": []
+  },
+  {
+    "code": "tex",
+    "name": "Tennet",
+    "status": "experimental",
+    "nearest": "cjk",
+    "examples": []
+  },
+  {
+    "code": "fuh",
+    "name": "Western Niger Fulfulde",
+    "status": "experimental",
+    "nearest": "tui",
+    "examples": []
+  },
+  {
+    "code": "bol",
+    "name": "Bole",
+    "status": "experimental",
+    "nearest": "her",
+    "examples": []
+  },
+  {
+    "code": "mse",
+    "name": "Musey",
+    "status": "experimental",
+    "nearest": "her",
+    "examples": []
+  },
+  {
+    "code": "yun",
+    "name": "Bena",
+    "status": "experimental",
+    "nearest": "lub",
+    "examples": []
+  },
+  {
+    "code": "tbz",
+    "name": "Ditammari",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "mho",
+    "name": "Mashi",
+    "status": "experimental",
+    "nearest": "her",
+    "examples": []
+  },
+  {
+    "code": "vif",
+    "name": "Vili",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "dig",
+    "name": "Chidigo",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "sur",
+    "name": "Mwaghavul",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "ttr",
+    "name": "Tera",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "xuo",
+    "name": "Kuo",
+    "status": "experimental",
+    "nearest": "sfw",
+    "examples": []
+  },
+  {
+    "code": "bbj",
+    "name": "Ghomálá'",
+    "status": "experimental",
+    "nearest": "nse",
+    "examples": []
+  },
+  {
+    "code": "fuf",
+    "name": "Pular",
+    "status": "experimental",
+    "nearest": "tui",
+    "examples": []
+  },
+  {
+    "code": "ikz",
+    "name": "Ikizu",
+    "status": "experimental",
+    "nearest": "mer",
+    "examples": []
+  },
+  {
+    "code": "kde",
+    "name": "Makonde",
+    "status": "experimental",
+    "nearest": "mgh",
+    "examples": []
+  },
+  {
+    "code": "ngz",
+    "name": "Ngungwel",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "fuv",
+    "name": "Fulani",
+    "status": "experimental",
+    "nearest": "tui",
+    "examples": []
+  },
+  {
+    "code": "hau-nigeria",
+    "name": "Hausa",
+    "status": "experimental",
+    "nearest": "hau",
+    "examples": []
+  },
+  {
+    "code": "bcv",
+    "name": "Shoo-Minda-Nye",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "beh",
+    "name": "Biali",
+    "status": "experimental",
+    "nearest": "nzi",
+    "examples": []
+  },
+  {
+    "code": "bva",
+    "name": "Barein",
+    "status": "experimental",
+    "nearest": "mgh",
+    "examples": []
+  },
+  {
+    "code": "izz",
+    "name": "Izii",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "cgg",
+    "name": "Kiga",
+    "status": "experimental",
+    "nearest": "tll",
+    "examples": []
+  },
+  {
+    "code": "mqb",
+    "name": "Mbuko",
+    "status": "experimental",
+    "nearest": "bum",
+    "examples": []
+  },
+  {
+    "code": "uth",
+    "name": "Hun-Saare",
+    "status": "experimental",
+    "nearest": "shr",
+    "examples": []
+  },
+  {
+    "code": "mwe",
+    "name": "Metta (Menemo)",
+    "status": "experimental",
+    "nearest": "bum",
+    "examples": []
+  },
+  {
+    "code": "ngi",
+    "name": "Ngizim",
+    "status": "experimental",
+    "nearest": "her",
+    "examples": []
+  },
+  {
+    "code": "kya",
+    "name": "Kwaya",
+    "status": "experimental",
+    "nearest": "toi",
+    "examples": []
+  },
+  {
+    "code": "yns",
+    "name": "Yansi",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "ann",
+    "name": "Obolo",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "bjv",
+    "name": "Bedjond",
+    "status": "experimental",
+    "nearest": "her",
+    "examples": []
+  },
+  {
+    "code": "cou",
+    "name": "Wamey",
+    "status": "experimental",
+    "nearest": "shr",
+    "examples": []
+  },
+  {
+    "code": "emk",
+    "name": "Maninka",
+    "status": "experimental",
+    "nearest": "tui",
+    "examples": []
+  },
+  {
+    "code": "mcu",
+    "name": "Mambila",
+    "status": "experimental",
+    "nearest": "bas",
+    "examples": []
+  },
+  {
+    "code": "mfh",
+    "name": "Matal",
+    "status": "experimental",
+    "nearest": "bum",
+    "examples": []
+  },
+  {
+    "code": "ses",
+    "name": "Koyraboro Senni Songhai",
+    "status": "experimental",
+    "nearest": "lug",
+    "examples": []
+  },
+  {
+    "code": "yas",
+    "name": "Nugunu",
+    "status": "experimental",
+    "nearest": "shr",
+    "examples": []
+  },
+  {
+    "code": "hbb",
+    "name": "Huba",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "mgo",
+    "name": "Meta'",
+    "status": "experimental",
+    "nearest": "bum",
+    "examples": []
+  },
+  {
+    "code": "bmv",
+    "name": "Bum",
+    "status": "experimental",
+    "nearest": "nse",
+    "examples": []
+  },
+  {
+    "code": "fuq",
+    "name": "Fulfulde (Central-Eastern Niger)",
+    "status": "experimental",
+    "nearest": "tui",
+    "examples": []
+  },
+  {
+    "code": "sld",
+    "name": "Sisaali",
+    "status": "experimental",
+    "nearest": "mos",
+    "examples": []
+  },
+  {
+    "code": "hay",
+    "name": "Haya",
+    "status": "experimental",
+    "nearest": "lug",
+    "examples": []
+  },
+  {
+    "code": "mfm",
+    "name": "Marghi South",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "hdy",
+    "name": "Hadiyya",
+    "status": "experimental",
+    "nearest": "shr",
+    "examples": []
+  },
+  {
+    "code": "tuq",
+    "name": "Teda",
+    "status": "experimental",
+    "nearest": "lun",
+    "examples": []
+  },
+  {
+    "code": "bhy",
+    "name": "Bhele",
+    "status": "experimental",
+    "nearest": "bsq",
+    "examples": []
+  },
+  {
+    "code": "fia",
+    "name": "Nobiin",
+    "status": "experimental",
+    "nearest": "shr",
+    "examples": []
+  },
+  {
+    "code": "igb",
+    "name": "Ebira",
+    "status": "experimental",
+    "nearest": "mos",
+    "examples": []
+  },
+  {
+    "code": "kzr",
+    "name": "Karang",
+    "status": "experimental",
+    "nearest": "nzi",
+    "examples": []
+  },
+  {
+    "code": "mfv",
+    "name": "Mandjak",
+    "status": "experimental",
+    "nearest": "shr",
+    "examples": []
+  },
+  {
+    "code": "mnf",
+    "name": "Mundani",
+    "status": "experimental",
+    "nearest": "bum",
+    "examples": []
+  },
+  {
+    "code": "snk-senegal",
+    "name": "Sooninke (Sarakole)",
+    "status": "experimental",
+    "nearest": "mgh",
+    "examples": []
+  },
+  {
+    "code": "mzj",
+    "name": "Manya",
+    "status": "experimental",
+    "nearest": "xpe",
+    "examples": []
+  },
+  {
+    "code": "thk",
+    "name": "Tharaka",
+    "status": "experimental",
+    "nearest": "mer",
+    "examples": []
+  },
+  {
+    "code": "kyq",
+    "name": "Kenga",
+    "status": "experimental",
+    "nearest": "tui",
+    "examples": []
+  },
+  {
+    "code": "ncr",
+    "name": "Ncane",
+    "status": "experimental",
+    "nearest": "tui",
+    "examples": []
+  },
+  {
+    "code": "suq",
+    "name": "Suri",
+    "status": "experimental",
+    "nearest": "lom",
+    "examples": []
+  },
+  {
+    "code": "wof",
+    "name": "Wolof (Gambia)",
+    "status": "experimental",
+    "nearest": "lug",
+    "examples": []
+  },
+  {
+    "code": "fak",
+    "name": "Fang",
+    "status": "experimental",
+    "nearest": "lin",
+    "examples": []
+  },
+  {
+    "code": "nko",
+    "name": "Nkonya",
+    "status": "experimental",
+    "nearest": "gaa",
+    "examples": []
+  },
+  {
+    "code": "ade",
+    "name": "Adele",
+    "status": "experimental",
+    "nearest": "mos",
+    "examples": []
+  },
+  {
+    "code": "sus",
+    "name": "Susu",
+    "status": "experimental",
+    "nearest": "tui",
+    "examples": []
+  },
+  {
+    "code": "myx",
+    "name": "Masaaba",
+    "status": "experimental",
+    "nearest": "lug",
+    "examples": []
+  },
+  {
+    "code": "afo",
+    "name": "Ajiri",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "tng",
+    "name": "Northern Gabri",
+    "status": "experimental",
+    "nearest": "her",
+    "examples": []
+  },
+  {
+    "code": "yre",
+    "name": "Yaouré",
+    "status": "experimental",
+    "nearest": "gxx",
+    "examples": []
+  },
+  {
+    "code": "cuv",
+    "name": "Cuvok",
+    "status": "experimental",
+    "nearest": "her",
+    "examples": []
+  },
+  {
+    "code": "tik",
+    "name": "Tikar",
+    "status": "experimental",
+    "nearest": "xpe",
+    "examples": []
+  },
+  {
+    "code": "wwa",
+    "name": "Waama",
+    "status": "experimental",
+    "nearest": "nzi",
+    "examples": []
+  },
+  {
+    "code": "mpe",
+    "name": "Majang",
+    "status": "experimental",
+    "nearest": "tui",
+    "examples": []
+  },
+  {
+    "code": "msc",
+    "name": "Sankaran Maninka",
+    "status": "experimental",
+    "nearest": "tui",
+    "examples": []
+  },
+  {
+    "code": "nqo",
+    "name": "N'Ko",
+    "status": "experimental",
+    "nearest": "dyu",
+    "examples": []
+  },
+  {
+    "code": "gux",
+    "name": "Gourmanchéma",
+    "status": "experimental",
+    "nearest": "kss",
+    "examples": []
+  },
+  {
+    "code": "myo",
+    "name": "Mao",
+    "status": "experimental",
+    "nearest": "nse",
+    "examples": []
+  },
+  {
+    "code": "bng",
+    "name": "Benga",
+    "status": "experimental",
+    "nearest": "toi",
+    "examples": []
+  },
+  {
+    "code": "keo",
+    "name": "Kakwa",
+    "status": "experimental",
+    "nearest": "lug",
+    "examples": []
+  },
+  {
+    "code": "yat",
+    "name": "Yambeta",
+    "status": "experimental",
+    "nearest": "bum",
+    "examples": []
+  },
+  {
+    "code": "ags",
+    "name": "Esimbi",
+    "status": "experimental",
+    "nearest": "bum",
+    "examples": []
+  },
+  {
+    "code": "kdn",
+    "name": "Kunda",
+    "status": "experimental",
+    "nearest": "ngl",
+    "examples": []
+  },
+  {
+    "code": "kia",
+    "name": "Kim",
+    "status": "experimental",
+    "nearest": "nzi",
+    "examples": []
+  },
+  {
+    "code": "gbr",
+    "name": "Gbagyi",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "soy",
+    "name": "Miyobe",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "tod",
+    "name": "Toma",
+    "status": "experimental",
+    "nearest": "xpe",
+    "examples": []
+  },
+  {
+    "code": "kqp",
+    "name": "Kimré",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "krb",
+    "name": "Karan",
+    "status": "experimental",
+    "nearest": "ewo",
+    "examples": []
+  },
+  {
+    "code": "lap",
+    "name": "Laka (Chad)",
+    "status": "experimental",
+    "nearest": "kss",
+    "examples": []
+  },
+  {
+    "code": "lme",
+    "name": "Pévé",
+    "status": "experimental",
+    "nearest": "shr",
+    "examples": []
+  },
+  {
+    "code": "log",
+    "name": "Logoti",
+    "status": "experimental",
+    "nearest": "ngb",
+    "examples": []
+  },
+  {
+    "code": "tem",
+    "name": "Themne",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "bni",
+    "name": "Bangi",
+    "status": "experimental",
+    "nearest": "lin",
+    "examples": []
+  },
+  {
+    "code": "kvj",
+    "name": "Psikye",
+    "status": "experimental",
+    "nearest": "dua",
+    "examples": []
+  },
+  {
+    "code": "bdu",
+    "name": "Oroko",
+    "status": "experimental",
+    "nearest": "dua",
+    "examples": []
+  },
+  {
+    "code": "ebu",
+    "name": "Embu",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "krs",
+    "name": "Gbaya (South Sudan)",
+    "status": "experimental",
+    "nearest": "shr",
+    "examples": []
+  },
+  {
+    "code": "lla",
+    "name": "Lala-Roba",
+    "status": "experimental",
+    "nearest": "lug",
+    "examples": []
+  },
+  {
+    "code": "bud",
+    "name": "Bassar (N'tcham)",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "dop-benin",
+    "name": "Lokpa (Dompago)",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "mzk",
+    "name": "Mambila",
+    "status": "experimental",
+    "nearest": "bas",
+    "examples": []
+  },
+  {
+    "code": "ato",
+    "name": "Atong",
+    "status": "experimental",
+    "nearest": "bum",
+    "examples": []
+  },
+  {
+    "code": "bbq",
+    "name": "Babatana",
+    "status": "experimental",
+    "nearest": "bum",
+    "examples": []
+  },
+  {
+    "code": "grb",
+    "name": "Grebo (Chlehpo Dialect)",
+    "status": "experimental",
+    "nearest": "bsq",
+    "examples": []
+  },
+  {
+    "code": "mur",
+    "name": "Murle",
+    "status": "experimental",
+    "nearest": "fon",
+    "examples": []
+  },
+  {
+    "code": "giz",
+    "name": "South Giziga",
+    "status": "experimental",
+    "nearest": "dua",
+    "examples": []
+  },
+  {
+    "code": "saa",
+    "name": "Saba",
+    "status": "experimental",
+    "nearest": "mgh",
+    "examples": []
+  },
+  {
+    "code": "gnd",
+    "name": "Zulgo-Gemzek",
+    "status": "experimental",
+    "nearest": "her",
+    "examples": []
+  },
+  {
+    "code": "sok",
+    "name": "Sokoro",
+    "status": "experimental",
+    "nearest": "tui",
+    "examples": []
+  },
+  {
+    "code": "lot",
+    "name": "Lotuko",
+    "status": "experimental",
+    "nearest": "nzi",
+    "examples": []
+  },
+  {
+    "code": "pko",
+    "name": "Pökoot",
+    "status": "experimental",
+    "nearest": "mer",
+    "examples": []
+  },
+  {
+    "code": "shk",
+    "name": "Shilluk",
+    "status": "experimental",
+    "nearest": "din",
+    "examples": []
+  },
+  {
+    "code": "teo",
+    "name": "Ateso",
+    "status": "experimental",
+    "nearest": "lun",
+    "examples": []
+  },
+  {
+    "code": "toq",
+    "name": "Toposa",
+    "status": "experimental",
+    "nearest": "lun",
+    "examples": []
+  },
+  {
+    "code": "myb",
+    "name": "Mbay",
+    "status": "experimental",
+    "nearest": "umb",
+    "examples": []
+  },
+  {
+    "code": "jab",
+    "name": "Hyam",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "kqs",
+    "name": "Kissi",
+    "status": "experimental",
+    "nearest": "tui",
+    "examples": []
+  },
+  {
+    "code": "gde",
+    "name": "Gude",
+    "status": "experimental",
+    "nearest": "hau",
+    "examples": []
+  },
+  {
+    "code": "bwo",
+    "name": "Borna",
+    "status": "experimental",
+    "nearest": "shr",
+    "examples": []
+  },
+  {
+    "code": "gab",
+    "name": "Gabri",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "sag-congo",
+    "name": "Sango",
+    "status": "experimental",
+    "nearest": "dyu",
+    "examples": []
+  },
+  {
+    "code": "ssy",
+    "name": "Saho",
+    "status": "experimental",
+    "nearest": "shr",
+    "examples": []
+  },
+  {
+    "code": "ksb",
+    "name": "Shambala",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "nie",
+    "name": "Niellim",
+    "status": "experimental",
+    "nearest": "dua",
+    "examples": []
+  },
+  {
+    "code": "dbd",
+    "name": "Dadiya",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "snk",
+    "name": "Soninke",
+    "status": "experimental",
+    "nearest": "tui",
+    "examples": []
+  },
+  {
+    "code": "gdf",
+    "name": "Guduf-Gava",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "xrb",
+    "name": "Kar",
+    "status": "experimental",
+    "nearest": "bci",
+    "examples": []
+  },
+  {
+    "code": "zag",
+    "name": "Zaghawa",
+    "status": "experimental",
+    "nearest": "mer",
+    "examples": []
+  },
+  {
+    "code": "lwo",
+    "name": "Luwo",
+    "status": "experimental",
+    "nearest": "lug",
+    "examples": []
+  },
+  {
+    "code": "pze",
+    "name": "Polci",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "bds",
+    "name": "Burunge",
+    "status": "experimental",
+    "nearest": "lug",
+    "examples": []
+  },
+  {
+    "code": "bqj",
+    "name": "Bandial",
+    "status": "experimental",
+    "nearest": "kss",
+    "examples": []
+  },
+  {
+    "code": "fub",
+    "name": "Adamawa Fulfulde",
+    "status": "experimental",
+    "nearest": "hau",
+    "examples": []
+  },
+  {
+    "code": "gid",
+    "name": "Gidar",
+    "status": "experimental",
+    "nearest": "bas",
+    "examples": []
+  },
+  {
+    "code": "ael",
+    "name": "Ambala",
+    "status": "experimental",
+    "nearest": "mos",
+    "examples": []
+  },
+  {
+    "code": "kbo",
+    "name": "Keliko",
+    "status": "experimental",
+    "nearest": "ngb",
+    "examples": []
+  },
+  {
+    "code": "tmc",
+    "name": "Tumak",
+    "status": "experimental",
+    "nearest": "tui",
+    "examples": []
+  },
+  {
+    "code": "buf",
+    "name": "Bushong",
+    "status": "experimental",
+    "nearest": "bem",
+    "examples": []
+  },
+  {
+    "code": "nzd",
+    "name": "Nzadi",
+    "status": "experimental",
+    "nearest": "lub",
+    "examples": []
+  },
+  {
+    "code": "lth",
+    "name": "Thur",
+    "status": "experimental",
+    "nearest": "mer",
+    "examples": []
+  },
+  {
+    "code": "moz",
+    "name": "Mukulu",
+    "status": "experimental",
+    "nearest": "lug",
+    "examples": []
+  },
+  {
+    "code": "dks",
+    "name": "Dinka, Southeastern",
+    "status": "experimental",
+    "nearest": "din",
+    "examples": []
+  },
+  {
+    "code": "tnr",
+    "name": "Ménik",
+    "status": "experimental",
+    "nearest": "bas",
+    "examples": []
+  },
+  {
+    "code": "snf",
+    "name": "Noon",
+    "status": "experimental",
+    "nearest": "tui",
+    "examples": []
+  },
+  {
+    "code": "bfm",
+    "name": "Mmen",
+    "status": "experimental",
+    "nearest": "bum",
+    "examples": []
+  },
+  {
+    "code": "kpz",
+    "name": "Kupsapiiny",
+    "status": "experimental",
+    "nearest": "lug",
+    "examples": []
+  },
+  {
+    "code": "tzm",
+    "name": "Shilha",
+    "status": "experimental",
+    "nearest": "kab",
+    "examples": []
+  },
+  {
+    "code": "sav",
+    "name": "Safen",
+    "status": "experimental",
+    "nearest": "dua",
+    "examples": []
+  },
+  {
+    "code": "daa",
+    "name": "Dangaléat",
+    "status": "experimental",
+    "nearest": "tui",
+    "examples": []
+  },
+  {
+    "code": "mwm",
+    "name": "Sar",
+    "status": "experimental",
+    "nearest": "nzi",
+    "examples": []
+  },
+  {
+    "code": "otr",
+    "name": "Otoro",
+    "status": "experimental",
+    "nearest": "shr",
+    "examples": []
+  },
+  {
+    "code": "anu",
+    "name": "Anuak",
+    "status": "experimental",
+    "nearest": "din",
+    "examples": []
+  },
+  {
+    "code": "mif",
+    "name": "Mofu-Gudur",
+    "status": "experimental",
+    "nearest": "bas",
+    "examples": []
+  },
+  {
+    "code": "mkw",
+    "name": "Kituba",
+    "status": "experimental",
+    "nearest": "lub",
+    "examples": []
+  },
+  {
+    "code": "swb",
+    "name": "Comorian",
+    "status": "experimental",
+    "nearest": "lun",
+    "examples": []
+  },
+  {
+    "code": "kuj",
+    "name": "Kuria",
+    "status": "experimental",
+    "nearest": "kik",
+    "examples": []
+  },
+  {
+    "code": "dop-benin2",
+    "name": "Lokpa (Dompago)",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "sor",
+    "name": "Somrai",
+    "status": "experimental",
+    "nearest": "hau",
+    "examples": []
+  },
+  {
+    "code": "jib",
+    "name": "Jibu",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "mge",
+    "name": "Mango",
+    "status": "experimental",
+    "nearest": "tll",
+    "examples": []
+  },
+  {
+    "code": "dsh",
+    "name": "Daasanach",
+    "status": "experimental",
+    "nearest": "shr",
+    "examples": []
+  },
+  {
+    "code": "meq",
+    "name": "Merey",
+    "status": "experimental",
+    "nearest": "bum",
+    "examples": []
+  },
+  {
+    "code": "vut",
+    "name": "Vute",
+    "status": "experimental",
+    "nearest": "tui",
+    "examples": []
+  },
+  {
+    "code": "ksp",
+    "name": "Kaba",
+    "status": "experimental",
+    "nearest": "mgh",
+    "examples": []
+  },
+  {
+    "code": "dno",
+    "name": "Ndrulo",
+    "status": "experimental",
+    "nearest": "shr",
+    "examples": []
+  },
+  {
+    "code": "avu",
+    "name": "Avokaya",
+    "status": "experimental",
+    "nearest": "ngb",
+    "examples": []
+  },
+  {
+    "code": "ckl",
+    "name": "Cibak",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "aku",
+    "name": "Akum",
+    "status": "experimental",
+    "nearest": "kss",
+    "examples": []
+  },
+  {
+    "code": "gqr",
+    "name": "Gor",
+    "status": "experimental",
+    "nearest": "dua",
+    "examples": []
+  },
+  {
+    "code": "ndb",
+    "name": "Kenswei Nsei",
+    "status": "experimental",
+    "nearest": "dua",
+    "examples": []
+  },
+  {
+    "code": "yid",
+    "name": "Yiddish",
+    "status": "experimental",
+    "nearest": "kea",
+    "examples": []
+  },
+  {
+    "code": "ker",
+    "name": "Kera",
+    "status": "experimental",
+    "nearest": "lug",
+    "examples": []
+  },
+  {
+    "code": "mqu",
+    "name": "Mandari",
+    "status": "experimental",
+    "nearest": "mos",
+    "examples": []
+  },
+  {
+    "code": "rel",
+    "name": "Rendille",
+    "status": "experimental",
+    "nearest": "fon",
+    "examples": []
+  },
+  {
+    "code": "ssc",
+    "name": "Suba-Simbiti",
+    "status": "experimental",
+    "nearest": "toi",
+    "examples": []
+  },
+  {
+    "code": "bdh",
+    "name": "Baka (Sudan)",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "bhs",
+    "name": "Buwal",
+    "status": "experimental",
+    "nearest": "bas",
+    "examples": []
+  },
+  {
+    "code": "nym",
+    "name": "Nyamwezi",
+    "status": "experimental",
+    "nearest": "lub",
+    "examples": []
+  },
+  {
+    "code": "pbi",
+    "name": "Podoko",
+    "status": "experimental",
+    "nearest": "bas",
+    "examples": []
+  },
+  {
+    "code": "xtc",
+    "name": "Katcha-Kadugli-Miri",
+    "status": "experimental",
+    "nearest": "tui",
+    "examples": []
+  },
+  {
+    "code": "boy",
+    "name": "Bodo",
+    "status": "experimental",
+    "nearest": "lug",
+    "examples": []
+  },
+  {
+    "code": "dug",
+    "name": "Duruma",
+    "status": "experimental",
+    "nearest": "mer",
+    "examples": []
+  },
+  {
+    "code": "lgg",
+    "name": "Lugbara",
+    "status": "experimental",
+    "nearest": "ngb",
+    "examples": []
+  },
+  {
+    "code": "ffm",
+    "name": "Fulfulde (Peul)",
+    "status": "experimental",
+    "nearest": "lun",
+    "examples": []
+  },
+  {
+    "code": "mkf",
+    "name": "Miya",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "sba",
+    "name": "Ngambay",
+    "status": "experimental",
+    "nearest": "nzi",
+    "examples": []
+  },
+  {
+    "code": "ndv",
+    "name": "Ndut",
+    "status": "experimental",
+    "nearest": "tui",
+    "examples": []
+  },
+  {
+    "code": "ktb",
+    "name": "Kambaata",
+    "status": "experimental",
+    "nearest": "lug",
+    "examples": []
+  },
+  {
+    "code": "hbn",
+    "name": "Heiban (Sudan)",
+    "status": "experimental",
+    "nearest": "shr",
+    "examples": []
+  },
+  {
+    "code": "myf",
+    "name": "Bambassi",
+    "status": "experimental",
+    "nearest": "lug",
+    "examples": []
+  },
+  {
+    "code": "aar",
+    "name": "Afar",
+    "status": "experimental",
+    "nearest": "lug",
+    "examples": []
+  },
+  {
+    "code": "arq",
+    "name": "Arabic, Algerian",
+    "status": "experimental",
+    "nearest": "kab",
+    "examples": []
+  },
+  {
+    "code": "did",
+    "name": "Lango",
+    "status": "experimental",
+    "nearest": "mos",
+    "examples": []
+  },
+  {
+    "code": "mmy",
+    "name": "Migaama",
+    "status": "experimental",
+    "nearest": "lug",
+    "examples": []
+  },
+  {
+    "code": "srr",
+    "name": "Serer (Senegal)",
+    "status": "experimental",
+    "nearest": "tui",
+    "examples": []
+  },
+  {
+    "code": "xed",
+    "name": "Hdi",
+    "status": "experimental",
+    "nearest": "bum",
+    "examples": []
+  },
+  {
+    "code": "ell",
+    "name": "Greek",
+    "status": "experimental",
+    "nearest": "nzi",
+    "examples": []
+  },
+  {
+    "code": "jum",
+    "name": "Jumjum",
+    "status": "experimental",
+    "nearest": "din",
+    "examples": []
+  },
+  {
+    "code": "ble",
+    "name": "Balanta-Kentohe",
+    "status": "experimental",
+    "nearest": "lin",
+    "examples": []
+  },
+  {
+    "code": "ssn",
+    "name": "Waata",
+    "status": "experimental",
+    "nearest": "hau",
+    "examples": []
+  },
+  {
+    "code": "mas",
+    "name": "Maasai",
+    "status": "experimental",
+    "nearest": "mer",
+    "examples": []
+  },
+  {
+    "code": "ukv",
+    "name": "Kuku",
+    "status": "experimental",
+    "nearest": "lug",
+    "examples": []
+  },
+  {
+    "code": "mye",
+    "name": "Myene",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "shy",
+    "name": "Shawiya",
+    "status": "experimental",
+    "nearest": "kab",
+    "examples": []
+  },
+  {
+    "code": "byn",
+    "name": "Blin",
+    "status": "experimental",
+    "nearest": "tir",
+    "examples": []
+  },
+  {
+    "code": "bjt",
+    "name": "Balanta-Ganja",
+    "status": "experimental",
+    "nearest": "dua",
+    "examples": []
+  },
+  {
+    "code": "kpe",
+    "name": "Kpelle",
+    "status": "experimental",
+    "nearest": "xpe",
+    "examples": []
+  },
+  {
+    "code": "oku",
+    "name": "Oku",
+    "status": "experimental",
+    "nearest": "tui",
+    "examples": []
+  },
+  {
+    "code": "apd",
+    "name": "Arabic, Sudanese (Latin)",
+    "status": "experimental",
+    "nearest": "lug",
+    "examples": []
+  },
+  {
+    "code": "dbq",
+    "name": "Daba",
+    "status": "experimental",
+    "nearest": "ewo",
+    "examples": []
+  },
+  {
+    "code": "dec",
+    "name": "Dengebu",
+    "status": "experimental",
+    "nearest": "mer",
+    "examples": []
+  },
+  {
+    "code": "kec",
+    "name": "Keiga",
+    "status": "experimental",
+    "nearest": "din",
+    "examples": []
+  },
+  {
+    "code": "maf",
+    "name": "Mafa",
+    "status": "experimental",
+    "nearest": "bum",
+    "examples": []
+  },
+  {
+    "code": "mfk",
+    "name": "North Mofu",
+    "status": "experimental",
+    "nearest": "bum",
+    "examples": []
+  },
+  {
+    "code": "sym",
+    "name": "Sa",
+    "status": "experimental",
+    "nearest": "lug",
+    "examples": []
+  },
+  {
+    "code": "etu",
+    "name": "Ejagham",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "etx",
+    "name": "Eten",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "ken",
+    "name": "Kenyang",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "lai",
+    "name": "Lambya",
+    "status": "experimental",
+    "nearest": "lug",
+    "examples": []
+  },
+  {
+    "code": "lam",
+    "name": "Lamba",
+    "status": "experimental",
+    "nearest": "toi",
+    "examples": []
+  },
+  {
+    "code": "agq",
+    "name": "Aghem",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "nyj",
+    "name": "Nyanga",
+    "status": "experimental",
+    "nearest": "shr",
+    "examples": []
+  },
+  {
+    "code": "bkv",
+    "name": "Bekwarra",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "klu",
+    "name": "Klao",
+    "status": "experimental",
+    "nearest": "kss",
+    "examples": []
+  },
+  {
+    "code": "xmg",
+    "name": "Mengaka",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "tuz",
+    "name": "Turka",
+    "status": "experimental",
+    "nearest": "bci",
+    "examples": []
+  },
+  {
+    "code": "dur",
+    "name": "Dii",
+    "status": "experimental",
+    "nearest": "bum",
+    "examples": []
+  },
+  {
+    "code": "nla",
+    "name": "Ngombale",
+    "status": "experimental",
+    "nearest": "nse",
+    "examples": []
+  },
+  {
+    "code": "wmw",
+    "name": "Mwani",
+    "status": "experimental",
+    "nearest": "lun",
+    "examples": []
+  },
+  {
+    "code": "dnj",
+    "name": "Dan",
+    "status": "experimental",
+    "nearest": "daf",
+    "examples": []
+  },
+  {
+    "code": "xon",
+    "name": "Konkomba",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "liy",
+    "name": "Banda-Bambari",
+    "status": "experimental",
+    "nearest": "sag",
+    "examples": []
+  },
+  {
+    "code": "pnz",
+    "name": "Pana",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "fmp",
+    "name": "Fe'efe'e",
+    "status": "experimental",
+    "nearest": "lun",
+    "examples": []
+  },
+  {
+    "code": "ikw",
+    "name": "Ikwerre",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "buu",
+    "name": "Budu",
+    "status": "experimental",
+    "nearest": "ngb",
+    "examples": []
+  },
+  {
+    "code": "kdh",
+    "name": "Tem",
+    "status": "experimental",
+    "nearest": "ajg",
+    "examples": []
+  },
+  {
+    "code": "kdj",
+    "name": "Karamojong",
+    "status": "experimental",
+    "nearest": "mer",
+    "examples": []
+  },
+  {
+    "code": "mdm",
+    "name": "Mayogo",
+    "status": "experimental",
+    "nearest": "ngb",
+    "examples": []
+  },
+  {
+    "code": "ozm",
+    "name": "Koonzime",
+    "status": "experimental",
+    "nearest": "dua",
+    "examples": []
+  },
+  {
+    "code": "ver",
+    "name": "Verre",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "mug",
+    "name": "Mousgoum",
+    "status": "experimental",
+    "nearest": "shr",
+    "examples": []
+  },
+  {
+    "code": "any",
+    "name": "Anyin",
+    "status": "experimental",
+    "nearest": "aha",
+    "examples": []
+  },
+  {
+    "code": "niy",
+    "name": "Ngiti",
+    "status": "experimental",
+    "nearest": "ngb",
+    "examples": []
+  },
+  {
+    "code": "ntk",
+    "name": "Ikoma-Nata-Isenye",
+    "status": "experimental",
+    "nearest": "nse",
+    "examples": []
+  },
+  {
+    "code": "buc",
+    "name": "Bushi",
+    "status": "experimental",
+    "nearest": "nzi",
+    "examples": []
+  },
+  {
+    "code": "ndz",
+    "name": "Ndogo",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "yam",
+    "name": "Yamba",
+    "status": "experimental",
+    "nearest": "bum",
+    "examples": []
+  },
+  {
+    "code": "dzd",
+    "name": "Daza",
+    "status": "experimental",
+    "nearest": "lun",
+    "examples": []
+  },
+  {
+    "code": "eto",
+    "name": "Eton",
+    "status": "experimental",
+    "nearest": "tui",
+    "examples": []
+  },
+  {
+    "code": "bbk",
+    "name": "Babanki",
+    "status": "experimental",
+    "nearest": "toi",
+    "examples": []
+  },
+  {
+    "code": "lob",
+    "name": "Lobi",
+    "status": "experimental",
+    "nearest": "kss",
+    "examples": []
+  },
+  {
+    "code": "lmp",
+    "name": "Limbum",
+    "status": "experimental",
+    "nearest": "lun",
+    "examples": []
+  },
+  {
+    "code": "jgo",
+    "name": "Ngomba",
+    "status": "experimental",
+    "nearest": "kss",
+    "examples": []
+  },
+  {
+    "code": "lnl",
+    "name": "Banda, South Central",
+    "status": "experimental",
+    "nearest": "dga",
+    "examples": []
+  },
+  {
+    "code": "muy",
+    "name": "Muyang",
+    "status": "experimental",
+    "nearest": "bum",
+    "examples": []
+  },
+  {
+    "code": "puu",
+    "name": "Punu",
+    "status": "experimental",
+    "nearest": "lug",
+    "examples": []
+  },
+  {
+    "code": "fue",
+    "name": "Borgu Fulfulde",
+    "status": "experimental",
+    "nearest": "lug",
+    "examples": []
+  },
+  {
+    "code": "lik",
+    "name": "Lika",
+    "status": "experimental",
+    "nearest": "ngb",
+    "examples": []
+  },
+  {
+    "code": "xmd",
+    "name": "Mbudum",
+    "status": "experimental",
+    "nearest": "her",
+    "examples": []
+  },
+  {
+    "code": "mfq",
+    "name": "Moba",
+    "status": "experimental",
+    "nearest": "ajg",
+    "examples": []
+  },
+  {
+    "code": "bwj",
+    "name": "Láá Láá Bwamu",
+    "status": "experimental",
+    "nearest": "gur",
+    "examples": []
+  },
+  {
+    "code": "nnh",
+    "name": "Ngyembɔɔn",
+    "status": "experimental",
+    "nearest": "nzi",
+    "examples": []
+  },
+  {
+    "code": "god",
+    "name": "Godié",
+    "status": "experimental",
+    "nearest": "gxx",
+    "examples": []
+  },
+  {
+    "code": "gqa",
+    "name": "Ga’anda",
+    "status": "experimental",
+    "nearest": "hau",
+    "examples": []
+  },
+  {
+    "code": "dmf",
+    "name": "Medefaidrin",
+    "status": "experimental",
+    "nearest": "bin",
+    "examples": []
+  },
+  {
+    "code": "luw",
+    "name": "Luo",
+    "status": "experimental",
+    "nearest": "lun",
+    "examples": []
+  },
+  {
+    "code": "koo",
+    "name": "Konjo",
+    "status": "experimental",
+    "nearest": "nnb",
+    "examples": []
+  },
+  {
+    "code": "etn",
+    "name": "Western Ejagham",
+    "status": "experimental",
+    "nearest": "xpe",
+    "examples": []
+  },
+  {
+    "code": "snm",
+    "name": "Ma’di, Southern",
+    "status": "experimental",
+    "nearest": "kss",
+    "examples": []
+  },
+  {
+    "code": "azo",
+    "name": "Awing",
+    "status": "experimental",
+    "nearest": "tui",
+    "examples": []
+  },
+  {
+    "code": "csk",
+    "name": "Jola-Kasa",
+    "status": "experimental",
+    "nearest": "kss",
+    "examples": []
+  },
+  {
+    "code": "mlw",
+    "name": "Moloko",
+    "status": "experimental",
+    "nearest": "bas",
+    "examples": []
+  },
+  {
+    "code": "uba",
+    "name": "Ubang",
+    "status": "experimental",
+    "nearest": "nzi",
+    "examples": []
+  },
+  {
+    "code": "bec",
+    "name": "Iceve-Maci",
+    "status": "experimental",
+    "nearest": "bum",
+    "examples": []
+  },
+  {
+    "code": "ach",
+    "name": "Acholi",
+    "status": "experimental",
+    "nearest": "lug",
+    "examples": []
+  },
+  {
+    "code": "ybb",
+    "name": "Yemba",
+    "status": "experimental",
+    "nearest": "nzi",
+    "examples": []
+  },
+  {
+    "code": "gud",
+    "name": "Yocoboué Dida",
+    "status": "experimental",
+    "nearest": "ibo",
+    "examples": []
+  },
+  {
+    "code": "tbt",
+    "name": "Tembo",
+    "status": "experimental",
+    "nearest": "lub",
+    "examples": []
+  },
+  {
+    "code": "kcn",
+    "name": "Nubi",
+    "status": "experimental",
+    "nearest": "tll",
+    "examples": []
+  },
+  {
+    "code": "ebo",
+    "name": "Central Teke",
+    "status": "experimental",
+    "nearest": "lin",
+    "examples": []
+  },
+  {
+    "code": "mcp",
+    "name": "Makaa",
+    "status": "experimental",
+    "nearest": "dua",
+    "examples": []
+  },
+  {
+    "code": "bxk",
+    "name": "Bukusu",
+    "status": "experimental",
+    "nearest": "kik",
+    "examples": []
+  },
+  {
+    "code": "shu",
+    "name": "Arabic (Chadian)",
+    "status": "experimental",
+    "nearest": "hau",
+    "examples": []
+  },
+  {
+    "code": "lln",
+    "name": "Lele",
+    "status": "experimental",
+    "nearest": "mgh",
+    "examples": []
+  },
+  {
+    "code": "bqx",
+    "name": "Kambari",
+    "status": "experimental",
+    "nearest": "urh",
+    "examples": []
+  },
+  {
+    "code": "bjo",
+    "name": "Banda",
+    "status": "experimental",
+    "nearest": "lun",
+    "examples": []
+  },
+  {
+    "code": "taq",
+    "name": "Tamasheq",
+    "status": "experimental",
+    "nearest": "mos",
+    "examples": []
+  },
+  {
+    "code": "mdj",
+    "name": "Mangbetu (Meje)",
+    "status": "experimental",
+    "nearest": "xpe",
+    "examples": []
+  },
+  {
+    "code": "tan",
+    "name": "Tangale",
+    "status": "experimental",
+    "nearest": "tui",
+    "examples": []
+  },
+  {
+    "code": "bcw",
+    "name": "Bana",
+    "status": "experimental",
+    "nearest": "bum",
+    "examples": []
+  },
+  {
+    "code": "shi",
+    "name": "Tashelhayt",
+    "status": "experimental",
+    "nearest": "kab",
+    "examples": []
+  },
+  {
+    "code": "aeb",
+    "name": "Arabic (Tunisian)",
+    "status": "experimental",
+    "nearest": "kab",
+    "examples": []
+  },
+  {
+    "code": "bav",
+    "name": "Vengo",
+    "status": "experimental",
+    "nearest": "lub",
+    "examples": []
+  },
+  {
+    "code": "kcg",
+    "name": "Tyap",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "hau-niger",
+    "name": "Hausa",
+    "status": "experimental",
+    "nearest": "hau",
+    "examples": []
+  },
+  {
+    "code": "pny",
+    "name": "Pinyin",
+    "status": "experimental",
+    "nearest": "bum",
+    "examples": []
+  },
+  {
+    "code": "tig",
+    "name": "Tigre",
+    "status": "experimental",
+    "nearest": "tir",
+    "examples": []
+  },
+  {
+    "code": "plt",
+    "name": "Malgache",
+    "status": "experimental",
+    "nearest": "leh",
+    "examples": []
+  },
+  {
+    "code": "aks",
+    "name": "Kamba",
+    "status": "experimental",
+    "nearest": "tui",
+    "examples": []
+  },
+  {
+    "code": "nmq",
+    "name": "Nambya",
+    "status": "experimental",
+    "nearest": "lin",
+    "examples": []
+  },
+  {
+    "code": "zne",
+    "name": "Zande",
+    "status": "experimental",
+    "nearest": "xpe",
+    "examples": []
+  },
+  {
+    "code": "bex",
+    "name": "Jur Modo",
+    "status": "experimental",
+    "nearest": "cjk",
+    "examples": []
+  },
+  {
+    "code": "efi",
+    "name": "Efik",
+    "status": "experimental",
+    "nearest": "ewo",
+    "examples": []
+  },
+  {
+    "code": "ttq",
+    "name": "Tawallammat Tamajaq",
+    "status": "experimental",
+    "nearest": "lug",
+    "examples": []
+  },
+  {
+    "code": "udu",
+    "name": "Uduk",
+    "status": "experimental",
+    "nearest": "nse",
+    "examples": []
+  },
+  {
+    "code": "onw",
+    "name": "Old Nubian",
+    "status": "experimental",
+    "nearest": "ngl",
+    "examples": []
+  },
+  {
+    "code": "gho",
+    "name": "Ghomara",
+    "status": "experimental",
+    "nearest": "kab",
+    "examples": []
+  },
+  {
+    "code": "nhb",
+    "name": "Gan",
+    "status": "experimental",
+    "nearest": "dyu",
+    "examples": []
+  },
+  {
+    "code": "bsc",
+    "name": "Bassari",
+    "status": "experimental",
+    "nearest": "dua",
+    "examples": []
+  },
+  {
+    "code": "siz",
+    "name": "Siwi",
+    "status": "experimental",
+    "nearest": "kab",
+    "examples": []
+  },
+  {
+    "code": "lky",
+    "name": "Lokoya",
+    "status": "experimental",
+    "nearest": "shr",
+    "examples": []
+  },
+  {
+    "code": "ank",
+    "name": "Goemai",
+    "status": "experimental",
+    "nearest": "hau",
+    "examples": []
+  },
+  {
+    "code": "mdy",
+    "name": "Maale",
+    "status": "experimental",
+    "nearest": "amh",
+    "examples": []
+  },
+  {
+    "code": "bfa",
+    "name": "Bari",
+    "status": "experimental",
+    "nearest": "shr",
+    "examples": []
+  },
+  {
+    "code": "luc",
+    "name": "Aringa",
+    "status": "experimental",
+    "nearest": "mos",
+    "examples": []
+  },
+  {
+    "code": "bej",
+    "name": "Beja",
+    "status": "experimental",
+    "nearest": "lug",
+    "examples": []
+  },
+  {
+    "code": "mpg",
+    "name": "Marba",
+    "status": "experimental",
+    "nearest": "her",
+    "examples": []
+  },
+  {
+    "code": "suk",
+    "name": "Sukuma",
+    "status": "experimental",
+    "nearest": "lub",
+    "examples": []
+  },
+  {
+    "code": "thv",
+    "name": "Tamahaq",
+    "status": "experimental",
+    "nearest": "lug",
+    "examples": []
+  },
+  {
+    "code": "irk",
+    "name": "Iraqw",
+    "status": "experimental",
+    "nearest": "lug",
+    "examples": []
+  },
+  {
+    "code": "byv",
+    "name": "Medumba",
+    "status": "experimental",
+    "nearest": "dua",
+    "examples": []
+  },
+  {
+    "code": "bcq",
+    "name": "Bench",
+    "status": "experimental",
+    "nearest": "mos",
+    "examples": []
+  },
+  {
+    "code": "fuc",
+    "name": "Pulaar (Fulfulde)",
+    "status": "experimental",
+    "nearest": "lun",
+    "examples": []
+  },
+  {
+    "code": "guk",
+    "name": "Gumuz",
+    "status": "experimental",
+    "nearest": "lug",
+    "examples": []
+  },
+  {
+    "code": "kbr",
+    "name": "Kafa",
+    "status": "experimental",
+    "nearest": "tui",
+    "examples": []
+  },
+  {
+    "code": "bot",
+    "name": "Bongo",
+    "status": "experimental",
+    "nearest": "din",
+    "examples": []
+  },
+  {
+    "code": "gwd",
+    "name": "Gawwada",
+    "status": "experimental",
+    "nearest": "lug",
+    "examples": []
+  },
+  {
+    "code": "mey",
+    "name": "Hassaniyya",
+    "status": "experimental",
+    "nearest": "hau",
+    "examples": []
+  },
+  {
+    "code": "arz",
+    "name": "Arabic (Egyptian)",
+    "status": "experimental",
+    "nearest": "hau",
+    "examples": []
+  },
+  {
+    "code": "rif",
+    "name": "Tarifit",
+    "status": "experimental",
+    "nearest": "mer",
+    "examples": []
+  },
+  {
+    "code": "knc",
+    "name": "Kanuri",
+    "status": "experimental",
+    "nearest": "mgh",
+    "examples": []
+  },
+  {
+    "code": "acz",
+    "name": "Acheron",
+    "status": "experimental",
+    "nearest": "din",
+    "examples": []
+  },
+  {
+    "code": "lch",
+    "name": "Luchazi",
+    "status": "experimental",
+    "nearest": "umb",
+    "examples": []
+  },
+  {
+    "code": "mck",
+    "name": "Mbunda",
+    "status": "experimental",
+    "nearest": "nba",
+    "examples": []
+  },
+  {
+    "code": "jbn",
+    "name": "Nafusi",
+    "status": "experimental",
+    "nearest": "hau",
+    "examples": []
+  },
+  {
+    "code": "nhr",
+    "name": "Naro",
+    "status": "experimental",
+    "nearest": "zul",
+    "examples": []
+  },
+  {
+    "code": "taz",
+    "name": "Tocho",
+    "status": "experimental",
+    "nearest": "din",
+    "examples": []
+  },
+  {
+    "code": "bqp",
+    "name": "Busa",
+    "status": "experimental",
+    "nearest": "gur",
+    "examples": []
+  },
+  {
+    "code": "spy",
+    "name": "Sabaot",
+    "status": "experimental",
+    "nearest": "mgh",
+    "examples": []
+  },
+  {
+    "code": "zen",
+    "name": "Zenaga",
+    "status": "experimental",
+    "nearest": "kab",
+    "examples": []
+  },
+  {
+    "code": "she",
+    "name": "Sheko",
+    "status": "experimental",
+    "nearest": "lug",
+    "examples": []
+  },
+  {
+    "code": "lns",
+    "name": "Nso",
+    "status": "experimental",
+    "nearest": "tui",
+    "examples": []
+  },
+  {
+    "code": "ary",
+    "name": "Arabic (Moroccan)",
+    "status": "experimental",
+    "nearest": "kab",
+    "examples": []
+  },
+  {
+    "code": "bwr",
+    "name": "Bura-Pabir",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "cop",
+    "name": "Coptic",
+    "status": "experimental",
+    "nearest": "lug",
+    "examples": []
+  },
+  {
+    "code": "avi",
+    "name": "Lahu",
+    "status": "experimental",
+    "nearest": "nzi",
+    "examples": []
+  },
+  {
+    "code": "guz",
+    "name": "Gusii",
+    "status": "experimental",
+    "nearest": "kik",
+    "examples": []
+  },
+  {
+    "code": "gmv",
+    "name": "Gamo",
+    "status": "experimental",
+    "nearest": "amh",
+    "examples": []
+  },
+  {
+    "code": "mgc",
+    "name": "Morokodo",
+    "status": "experimental",
+    "nearest": "cjk",
+    "examples": []
+  },
+  {
+    "code": "alw",
+    "name": "Alaba-K’abeena",
+    "status": "experimental",
+    "nearest": "amh",
+    "examples": []
+  },
+  {
+    "code": "lmd",
+    "name": "Lumun",
+    "status": "experimental",
+    "nearest": "mer",
+    "examples": []
+  },
+  {
+    "code": "spa",
+    "name": "Spanish",
+    "status": "experimental",
+    "nearest": "pov",
+    "examples": []
+  },
+  {
+    "code": "kiz",
+    "name": "Kisi",
+    "status": "experimental",
+    "nearest": "nya",
+    "examples": []
+  },
+  {
+    "code": "knf",
+    "name": "Bola",
+    "status": "experimental",
+    "nearest": "mgh",
+    "examples": []
+  },
+  {
+    "code": "ldd",
+    "name": "Luri",
+    "status": "experimental",
+    "nearest": "hau",
+    "examples": []
+  },
+  {
+    "code": "bsw",
+    "name": "Baiso",
+    "status": "experimental",
+    "nearest": "amh",
+    "examples": []
+  },
+  {
+    "code": "lad",
+    "name": "Ladino",
+    "status": "experimental",
+    "nearest": "toi",
+    "examples": []
+  },
+  {
+    "code": "har",
+    "name": "Harari",
+    "status": "experimental",
+    "nearest": "lug",
+    "examples": []
+  },
+  {
+    "code": "gou",
+    "name": "Gawar",
+    "status": "experimental",
+    "nearest": "dua",
+    "examples": []
+  },
+  {
+    "code": "xog",
+    "name": "Soga",
+    "status": "experimental",
+    "nearest": "toh",
+    "examples": []
+  },
+  {
+    "code": "grr",
+    "name": "Garawa",
+    "status": "experimental",
+    "nearest": "mgh",
+    "examples": []
+  },
+  {
+    "code": "thz",
+    "name": "Tayart Tamajeq",
+    "status": "experimental",
+    "nearest": "kab",
+    "examples": []
+  },
+  {
+    "code": "arb",
+    "name": "Arabic (Modern Standard)",
+    "status": "experimental",
+    "nearest": "hau",
+    "examples": []
+  },
+  {
+    "code": "fng",
+    "name": "Fanagalo",
+    "status": "experimental",
+    "nearest": "shr",
+    "examples": []
+  },
+  {
+    "code": "nuj",
+    "name": "Nyole",
+    "status": "experimental",
+    "nearest": "lug",
+    "examples": []
+  },
+  {
+    "code": "ziw",
+    "name": "Zigula",
+    "status": "experimental",
+    "nearest": "swh",
+    "examples": []
+  },
+  {
+    "code": "afr",
+    "name": "Afrikaans",
+    "status": "experimental",
+    "nearest": "bem",
+    "examples": []
+  },
+  {
+    "code": "amb",
+    "name": "Andoa",
+    "status": "experimental",
+    "nearest": "gur",
+    "examples": []
+  },
+  {
+    "code": "blm",
+    "name": "Beli",
+    "status": "experimental",
+    "nearest": "dua",
+    "examples": []
+  },
+  {
+    "code": "mhi",
+    "name": "Ma'di",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "lul",
+    "name": "Olu'bo",
+    "status": "experimental",
+    "nearest": "mos",
+    "examples": []
+  },
+  {
+    "code": "mgd",
+    "name": "Moru",
+    "status": "experimental",
+    "nearest": "ewe",
+    "examples": []
+  },
+  {
+    "code": "lpx",
+    "name": "Lopit",
+    "status": "experimental",
+    "nearest": "din",
+    "examples": []
+  },
+  {
+    "code": "gha",
+    "name": "Ghadamès",
+    "status": "experimental",
+    "nearest": "kab",
+    "examples": []
+  },
+  {
+    "code": "amf",
+    "name": "Hamer",
+    "status": "experimental",
+    "nearest": "amh",
+    "examples": []
+  },
+  {
+    "code": "rmt",
+    "name": "Domari",
+    "status": "experimental",
+    "nearest": "gur",
+    "examples": []
+  },
+  {
+    "code": "bax",
+    "name": "Bamum",
+    "status": "experimental",
+    "nearest": "tui",
+    "examples": []
+  },
+  {
+    "code": "sad",
+    "name": "Sandawe",
+    "status": "experimental",
+    "nearest": "tui",
+    "examples": []
+  },
+  {
+    "code": "kdx",
+    "name": "Kam",
+    "status": "experimental",
+    "nearest": "ibo",
+    "examples": []
+  },
+  {
+    "code": "loi",
+    "name": "Loma",
+    "status": "experimental",
+    "nearest": "nzi",
+    "examples": []
+  },
+  {
+    "code": "bdj",
+    "name": "Bai",
+    "status": "experimental",
+    "nearest": "nse",
+    "examples": []
+  },
+  {
+    "code": "vai",
+    "name": "Vai",
+    "status": "experimental",
+    "nearest": "amh",
+    "examples": []
+  },
+  {
+    "code": "ngh",
+    "name": "Nǁng",
+    "status": "experimental",
+    "nearest": "zul",
+    "examples": []
+  },
+  {
+    "code": "mfb",
+    "name": "Mbembe",
+    "status": "experimental",
+    "nearest": "tiv",
+    "examples": []
+  },
+  {
+    "code": "nus",
+    "name": "Nuer",
+    "status": "experimental",
+    "nearest": "din",
+    "examples": []
+  },
+  {
+    "code": "gez",
+    "name": "Ge'ez",
+    "status": "experimental",
+    "nearest": "amh",
+    "examples": []
+  },
+  {
+    "code": "khy",
+    "name": "Kili",
+    "status": "experimental",
+    "nearest": "lug",
+    "examples": []
+  },
+  {
+    "code": "alz",
+    "name": "Alur",
+    "status": "experimental",
+    "nearest": "shr",
+    "examples": []
+  },
+  {
+    "code": "bkc",
+    "name": "Baka",
+    "status": "experimental",
+    "nearest": "sag",
+    "examples": []
+  },
+  {
+    "code": "bkm",
+    "name": "Kom (Cameroon)",
+    "status": "experimental",
+    "nearest": "dua",
+    "examples": []
+  },
+  {
+    "code": "bfj",
+    "name": "Bafanji",
+    "status": "experimental",
+    "nearest": "dua",
+    "examples": []
+  },
+  {
+    "code": "ara",
+    "name": "Cypriot Arabic",
+    "status": "experimental",
+    "nearest": "sag",
+    "examples": []
+  },
+  {
+    "code": "ktz",
+    "name": "Juǀʼhoan",
+    "status": "experimental",
+    "nearest": "zul",
+    "examples": []
+  },
+  {
+    "code": "aiw",
+    "name": "Aari",
+    "status": "experimental",
+    "nearest": "amh",
+    "examples": []
+  },
+  {
+    "code": "hts",
+    "name": "Hadza",
+    "status": "experimental",
+    "nearest": "ibo",
+    "examples": []
+  },
+  {
+    "code": "nmn",
+    "name": "Taa",
+    "status": "experimental",
+    "nearest": "zul",
+    "examples": []
+  }
+]

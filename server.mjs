@@ -32,6 +32,50 @@ app.get('/health', (req, res) => {
   res.status(200).json({ status: 'ok', uptime: process.uptime() });
 });
 
+// API: Africa-TTS browser demo proxy to the official Africa TTS API server.
+// The demo uses a server-side route so the browser never needs an API key and
+// the public demo stays same-origin, while it can support the full Africa TTS
+// language catalogue including experimental languages.
+const TTS_DEMO_API = (process.env.AFRICA_TTS_DEMO_API
+  || 'https://michsethowusuwfp3--africa-tts-api-api.us-east.modal.run').replace(/\/+$/, '');
+
+const handleTtsDemo = async (req, res) => {
+  const text = String(req.body?.text || '').trim();
+  const lang = String(req.body?.lang || '').trim();
+
+  if (!text) return res.status(400).json({ error: 'text is required' });
+  if (!lang) return res.status(400).json({ error: 'lang is required' });
+
+  try {
+    const upstream = await fetch(`${TTS_DEMO_API}/v1/tts`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ text, lang, format: 'wav' }),
+      signal: AbortSignal.timeout(120000),
+    });
+
+    const body = Buffer.from(await upstream.arrayBuffer());
+    const contentType = upstream.headers.get('content-type') || 'audio/wav';
+
+    ['x-audio-seconds', 'x-compute-seconds', 'retry-after'].forEach((header) => {
+      const value = upstream.headers.get(header);
+      if (value) res.setHeader(header, value);
+    });
+
+    if (!upstream.ok) {
+      return res.status(upstream.status).type(contentType).send(body);
+    }
+
+    return res.status(200).type(contentType).send(body);
+  } catch (err) {
+    console.error('[server] tts-demo error:', err);
+    return res.status(502).json({ error: 'Could not reach the Africa TTS server.' });
+  }
+};
+
+app.post('/api/tts-demo', handleTtsDemo);
+app.post('/.netlify/functions/tts-demo', handleTtsDemo);
+
 // API: Join Community (supports both /.netlify/functions/join-community and /api/join-community)
 const handleJoinCommunity = async (req, res) => {
   try {

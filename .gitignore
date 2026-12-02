@@ -7,3 +7,5 @@ dist/
 !.env.example
 .DS_Store
 data/
+!public/data/
+!public/data/**
