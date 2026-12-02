@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import joinCommunityHandler from './netlify/functions/join-community.mjs';
 import { getTrafficData, runTrafficSnapshot, startTrafficScheduler } from './src/lib/traffic-service.mjs';
 import { getHfStats, startHfScheduler } from './src/lib/hf-service.mjs';
+import { recordFeedback, getFeedbackLeaderboard } from './src/lib/demo-feedback.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -32,12 +33,13 @@ app.get('/health', (req, res) => {
   res.status(200).json({ status: 'ok', uptime: process.uptime() });
 });
 
-// API: Africa-TTS browser demo proxy to the official Africa TTS API server.
-// The demo uses a server-side route so the browser never needs an API key and
-// the public demo stays same-origin, while it can support the full Africa TTS
-// language catalogue including experimental languages.
-const TTS_DEMO_API = (process.env.AFRICA_TTS_DEMO_API
-  || 'https://michsethowusuwfp3--africa-tts-api-api.us-east.modal.run').replace(/\/+$/, '');
+// API: Africa-TTS browser demo proxy. The demo uses a server-side route so the
+// browser never needs an API key and the public demo stays same-origin, while it
+// can support the full Africa TTS language catalogue including experimental
+// languages. Configure the upstream with AFRICA_TTS_DEMO_API and, when the
+// upstream requires auth, AFRICA_TTS_DEMO_API_KEY.
+const TTS_DEMO_API = (process.env.AFRICA_TTS_DEMO_API || '').replace(/\/+$/, '');
+const TTS_DEMO_API_KEY = process.env.AFRICA_TTS_DEMO_API_KEY || '';
 
 const handleTtsDemo = async (req, res) => {
   const text = String(req.body?.text || '').trim();
@@ -45,11 +47,15 @@ const handleTtsDemo = async (req, res) => {
 
   if (!text) return res.status(400).json({ error: 'text is required' });
   if (!lang) return res.status(400).json({ error: 'lang is required' });
+  if (!TTS_DEMO_API) return res.status(503).json({ error: 'Demo TTS server is not configured.' });
 
   try {
+    const upstreamHeaders = { 'content-type': 'application/json' };
+    if (TTS_DEMO_API_KEY) upstreamHeaders.authorization = `Bearer ${TTS_DEMO_API_KEY}`;
+
     const upstream = await fetch(`${TTS_DEMO_API}/v1/tts`, {
       method: 'POST',
-      headers: { 'content-type': 'application/json' },
+      headers: upstreamHeaders,
       body: JSON.stringify({ text, lang, format: 'wav' }),
       signal: AbortSignal.timeout(120000),
     });
@@ -75,6 +81,43 @@ const handleTtsDemo = async (req, res) => {
 
 app.post('/api/tts-demo', handleTtsDemo);
 app.post('/.netlify/functions/tts-demo', handleTtsDemo);
+
+// API: Demo feedback + leaderboard. Feedback is recorded per language, not per
+// audio file: the browser sends the language whose generated speech the user is
+// rating when they click thumbs up/down.
+const handleTtsDemoFeedback = async (req, res) => {
+  const lang = String(req.body?.lang || '').trim();
+  const rating = String(req.body?.rating || '').trim().toLowerCase();
+  const name = String(req.body?.name || '').trim();
+  const voice = String(req.body?.voice || '').trim();
+
+  try {
+    await recordFeedback({ lang, rating, name, voice });
+    const leaderboard = await getFeedbackLeaderboard();
+    return res.status(200).json(leaderboard);
+  } catch (err) {
+    return res.status(400).json({ error: err.message || 'Could not record feedback.' });
+  }
+};
+
+app.post('/api/tts-demo-feedback', handleTtsDemoFeedback);
+app.post('/.netlify/functions/tts-demo-feedback', handleTtsDemoFeedback);
+app.get('/api/tts-demo-feedback', async (req, res) => {
+  try {
+    const leaderboard = await getFeedbackLeaderboard();
+    return res.status(200).json(leaderboard);
+  } catch (err) {
+    return res.status(500).json({ error: 'Could not load feedback.' });
+  }
+});
+app.get('/.netlify/functions/tts-demo-feedback', async (req, res) => {
+  try {
+    const leaderboard = await getFeedbackLeaderboard();
+    return res.status(200).json(leaderboard);
+  } catch (err) {
+    return res.status(500).json({ error: 'Could not load feedback.' });
+  }
+});
 
 // API: Join Community (supports both /.netlify/functions/join-community and /api/join-community)
 const handleJoinCommunity = async (req, res) => {
