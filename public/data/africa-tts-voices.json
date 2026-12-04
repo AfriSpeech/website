@@ -1,0 +1,374 @@
+{
+  "ada": {
+    "female": "/voices/female/ada.wav",
+    "male": "/voices/male/ada.wav"
+  },
+  "aha": {
+    "female": "/voices/female/aha.wav",
+    "male": "/voices/male/aha.wav"
+  },
+  "ajg": {
+    "female": "/voices/female/ajg.wav",
+    "male": "/voices/male/ajg.wav"
+  },
+  "bas": {
+    "female": "/voices/female/bas.wav",
+    "male": "/voices/male/bas.wav"
+  },
+  "bci": {
+    "female": "/voices/female/bci.wav",
+    "male": "/voices/male/bci.wav"
+  },
+  "bem": {
+    "female": "/voices/female/bem.wav",
+    "male": "/voices/male/bem.wav"
+  },
+  "bin": {
+    "female": "/voices/female/bin.wav",
+    "male": "/voices/male/bin.wav"
+  },
+  "bsq": {
+    "female": "/voices/female/bsq.wav",
+    "male": "/voices/male/bsq.wav"
+  },
+  "bum": {
+    "female": "/voices/female/bum.wav",
+    "male": "/voices/male/bum.wav"
+  },
+  "cce": {
+    "female": "/voices/female/cce.wav",
+    "male": "/voices/male/cce.wav"
+  },
+  "cjk": {
+    "female": "/voices/female/cjk.wav",
+    "male": "/voices/male/cjk.wav"
+  },
+  "daf": {
+    "female": "/voices/female/daf.wav",
+    "male": "/voices/male/daf.wav"
+  },
+  "dga": {
+    "female": "/voices/female/dga.wav",
+    "male": "/voices/male/dga.wav"
+  },
+  "din": {
+    "female": "/voices/female/din.wav",
+    "male": "/voices/male/din.wav"
+  },
+  "dua": {
+    "female": "/voices/female/dua.wav",
+    "male": "/voices/male/dua.wav"
+  },
+  "dyu": {
+    "female": "/voices/female/dyu.wav",
+    "male": "/voices/male/dyu.wav"
+  },
+  "ewe": {
+    "female": "/voices/female/ewe.wav",
+    "male": "/voices/male/ewe.wav"
+  },
+  "ewo": {
+    "female": "/voices/female/ewo.wav",
+    "male": "/voices/male/ewo.wav"
+  },
+  "fat": {
+    "female": "/voices/female/fat.wav",
+    "male": "/voices/male/fat.wav"
+  },
+  "fon": {
+    "female": "/voices/female/fon.wav",
+    "male": "/voices/male/fon.wav"
+  },
+  "gaa": {
+    "female": "/voices/female/gaa.wav",
+    "male": "/voices/male/gaa.wav"
+  },
+  "gur": {
+    "female": "/voices/female/gur.wav",
+    "male": "/voices/male/gur.wav"
+  },
+  "guw": {
+    "female": "/voices/female/guw.wav",
+    "male": "/voices/male/guw.wav"
+  },
+  "gxx": {
+    "female": "/voices/female/gxx.wav",
+    "male": "/voices/male/gxx.wav"
+  },
+  "her": {
+    "female": "/voices/female/her.wav",
+    "male": "/voices/male/her.wav"
+  },
+  "iso": {
+    "female": "/voices/female/iso.wav",
+    "male": "/voices/male/iso.wav"
+  },
+  "kam": {
+    "female": "/voices/female/kam.wav",
+    "male": "/voices/male/kam.wav"
+  },
+  "kbp": {
+    "female": "/voices/female/kbp.wav",
+    "male": "/voices/male/kbp.wav"
+  },
+  "kea": {
+    "female": "/voices/female/kea.wav",
+    "male": "/voices/male/kea.wav"
+  },
+  "kik": {
+    "female": "/voices/female/kik.wav",
+    "male": "/voices/male/kik.wav"
+  },
+  "kmb": {
+    "female": "/voices/female/kmb.wav",
+    "male": "/voices/male/kmb.wav"
+  },
+  "kri": {
+    "female": "/voices/female/kri.wav",
+    "male": "/voices/male/kri.wav"
+  },
+  "kss": {
+    "female": "/voices/female/kss.wav",
+    "male": "/voices/male/kss.wav"
+  },
+  "leh": {
+    "female": "/voices/female/leh.wav",
+    "male": "/voices/male/leh.wav"
+  },
+  "lin": {
+    "female": "/voices/female/lin.wav",
+    "male": "/voices/male/lin.wav"
+  },
+  "lom": {
+    "female": "/voices/female/lom.wav",
+    "male": "/voices/male/lom.wav"
+  },
+  "lub": {
+    "female": "/voices/female/lub.wav",
+    "male": "/voices/male/lub.wav"
+  },
+  "lue": {
+    "female": "/voices/female/lue.wav",
+    "male": "/voices/male/lue.wav"
+  },
+  "lug": {
+    "female": "/voices/female/lug.wav",
+    "male": "/voices/male/lug.wav"
+  },
+  "lun": {
+    "female": "/voices/female/lun.wav",
+    "male": "/voices/male/lun.wav"
+  },
+  "mer": {
+    "female": "/voices/female/mer.wav",
+    "male": "/voices/male/mer.wav"
+  },
+  "mfe": {
+    "female": "/voices/female/mfe.wav",
+    "male": "/voices/male/mfe.wav"
+  },
+  "mgh": {
+    "female": "/voices/female/mgh.wav",
+    "male": "/voices/male/mgh.wav"
+  },
+  "mlg": {
+    "female": "/voices/female/mlg.wav",
+    "male": "/voices/male/mlg.wav"
+  },
+  "mos": {
+    "female": "/voices/female/mos.wav",
+    "male": "/voices/male/mos.wav"
+  },
+  "naq": {
+    "female": "/voices/female/naq.wav",
+    "male": "/voices/male/naq.wav"
+  },
+  "nba": {
+    "female": "/voices/female/nba.wav",
+    "male": "/voices/male/nba.wav"
+  },
+  "ndo": {
+    "female": "/voices/female/ndo.wav",
+    "male": "/voices/male/ndo.wav"
+  },
+  "ngb": {
+    "female": "/voices/female/ngb.wav",
+    "male": "/voices/male/ngb.wav"
+  },
+  "ngl": {
+    "female": "/voices/female/ngl.wav",
+    "male": "/voices/male/ngl.wav"
+  },
+  "nnb": {
+    "female": "/voices/female/nnb.wav",
+    "male": "/voices/male/nnb.wav"
+  },
+  "nse": {
+    "female": "/voices/female/nse.wav",
+    "male": "/voices/male/nse.wav"
+  },
+  "nzi": {
+    "female": "/voices/female/nzi.wav",
+    "male": "/voices/male/nzi.wav"
+  },
+  "pov": {
+    "female": "/voices/female/pov.wav",
+    "male": "/voices/male/pov.wav"
+  },
+  "rng": {
+    "female": "/voices/female/rng.wav",
+    "male": "/voices/male/rng.wav"
+  },
+  "sag": {
+    "female": "/voices/female/sag.wav",
+    "male": "/voices/male/sag.wav"
+  },
+  "seh": {
+    "female": "/voices/female/seh.wav",
+    "male": "/voices/male/seh.wav"
+  },
+  "sfw": {
+    "female": "/voices/female/sfw.wav",
+    "male": "/voices/male/sfw.wav"
+  },
+  "shr": {
+    "female": "/voices/female/shr.wav",
+    "male": "/voices/male/shr.wav"
+  },
+  "sop": {
+    "female": "/voices/female/sop.wav",
+    "male": "/voices/male/sop.wav"
+  },
+  "tiv": {
+    "female": "/voices/female/tiv.wav",
+    "male": "/voices/male/tiv.wav"
+  },
+  "tll": {
+    "female": "/voices/female/tll.wav",
+    "male": "/voices/male/tll.wav"
+  },
+  "tog": {
+    "female": "/voices/female/tog.wav",
+    "male": "/voices/male/tog.wav"
+  },
+  "toh": {
+    "female": "/voices/female/toh.wav",
+    "male": "/voices/male/toh.wav"
+  },
+  "toi": {
+    "female": "/voices/female/toi.wav",
+    "male": "/voices/male/toi.wav"
+  },
+  "tsc": {
+    "female": "/voices/female/tsc.wav",
+    "male": "/voices/male/tsc.wav"
+  },
+  "tui": {
+    "female": "/voices/female/tui.wav",
+    "male": "/voices/male/tui.wav"
+  },
+  "tum": {
+    "female": "/voices/female/tum.wav",
+    "male": "/voices/male/tum.wav"
+  },
+  "umb": {
+    "female": "/voices/female/umb.wav",
+    "male": "/voices/male/umb.wav"
+  },
+  "urh": {
+    "female": "/voices/female/urh.wav",
+    "male": "/voices/male/urh.wav"
+  },
+  "vmw": {
+    "female": "/voices/female/vmw.wav",
+    "male": "/voices/male/vmw.wav"
+  },
+  "wol": {
+    "female": "/voices/female/wol.wav",
+    "male": "/voices/male/wol.wav"
+  },
+  "xpe": {
+    "female": "/voices/female/xpe.wav",
+    "male": "/voices/male/xpe.wav"
+  },
+  "yao": {
+    "female": "/voices/female/yao.wav",
+    "male": "/voices/male/yao.wav"
+  },
+  "amh": {
+    "female": "/voices/female/amh.wav",
+    "male": null
+  },
+  "eng": {
+    "female": "/voices/female/eng.wav",
+    "male": null
+  },
+  "hau": {
+    "female": "/voices/female/hau.wav",
+    "male": null
+  },
+  "ibo": {
+    "female": "/voices/female/ibo.wav",
+    "male": null
+  },
+  "kab": {
+    "female": "/voices/female/kab.wav",
+    "male": null
+  },
+  "kin": {
+    "female": "/voices/female/kin.wav",
+    "male": null
+  },
+  "nso": {
+    "female": "/voices/female/nso.wav",
+    "male": null
+  },
+  "nya": {
+    "female": "/voices/female/nya.wav",
+    "male": null
+  },
+  "run": {
+    "female": "/voices/female/run.wav",
+    "male": null
+  },
+  "sna": {
+    "female": "/voices/female/sna.wav",
+    "male": null
+  },
+  "ssw": {
+    "female": "/voices/female/ssw.wav",
+    "male": null
+  },
+  "swh": {
+    "female": "/voices/female/swh.wav",
+    "male": null
+  },
+  "tir": {
+    "female": "/voices/female/tir.wav",
+    "male": null
+  },
+  "tso": {
+    "female": "/voices/female/tso.wav",
+    "male": null
+  },
+  "twi": {
+    "female": "/voices/female/twi.wav",
+    "male": null
+  },
+  "ven": {
+    "female": "/voices/female/ven.wav",
+    "male": null
+  },
+  "xho": {
+    "female": "/voices/female/xho.wav",
+    "male": null
+  },
+  "yor": {
+    "female": "/voices/female/yor.wav",
+    "male": null
+  },
+  "zul": {
+    "female": "/voices/female/zul.wav",
+    "male": null
+  }
+}

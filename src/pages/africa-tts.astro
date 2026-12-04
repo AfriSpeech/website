@@ -47,6 +47,10 @@ import Footer from '../components/Footer.astro';
             <label for="tts-demo-lang" class="sr-only">Language</label>
             <select id="tts-demo-lang" class="w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-ink-700 focus:border-forest-600 focus:ring-2 focus:ring-forest-100"></select>
             <p id="tts-demo-lang-note" class="text-xs text-ink-500 mt-2"></p>
+
+            <label for="tts-demo-voice" class="block text-sm font-semibold text-forest-800 mb-2 mt-6">Voice</label>
+            <select id="tts-demo-voice" class="w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-ink-700 focus:border-forest-600 focus:ring-2 focus:ring-forest-100"></select>
+            <p id="tts-demo-voice-note" class="text-xs text-ink-500 mt-2"></p>
           </div>
         </div>
         <div class="mt-6 flex flex-wrap items-center gap-4">
@@ -75,6 +79,31 @@ import Footer from '../components/Footer.astro';
             <span id="tts-demo-feedback-status" class="text-sm text-ink-500" aria-live="polite"></span>
           </div>
           <p id="tts-demo-feedback-context" class="mt-2 text-xs text-ink-500">Generate audio first to rate the last generated language.</p>
+        </div>
+      </div>
+
+      <div id="tts-recorder-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true" aria-labelledby="tts-recorder-title">
+        <div class="w-full max-w-md rounded-md border border-neutral-200 bg-white p-6 shadow-card">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h2 id="tts-recorder-title" class="text-lg font-bold text-forest-800">Record your voice</h2>
+              <p class="mt-1 text-sm text-ink-500">Record 3-10 seconds of clear speech in the selected language.</p>
+            </div>
+            <button id="tts-recorder-close" type="button" class="text-2xl leading-none text-ink-400 hover:text-forest-700" aria-label="Close">&times;</button>
+          </div>
+
+          <div class="mt-5 flex flex-wrap items-center gap-3">
+            <button id="tts-recorder-toggle" type="button" class="inline-flex items-center px-4 py-2 rounded-full bg-forest-800 text-white text-sm font-semibold hover:bg-forest-900 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Start recording</button>
+            <span id="tts-recorder-time" class="text-sm font-medium text-ink-500 tabular-nums">0.0s / 10.0s</span>
+          </div>
+
+          <audio id="tts-recorder-audio" controls class="hidden w-full mt-4"></audio>
+          <p id="tts-recorder-status" class="mt-3 text-sm text-ink-500" aria-live="polite"></p>
+
+          <div class="mt-6 flex flex-wrap justify-end gap-3">
+            <button id="tts-recorder-cancel" type="button" class="inline-flex items-center px-4 py-2 rounded-full border border-neutral-300 text-ink-700 text-sm font-semibold hover:bg-neutral-50 transition-colors">Cancel</button>
+            <button id="tts-recorder-use" type="button" disabled class="inline-flex items-center px-4 py-2 rounded-full bg-forest-800 text-white text-sm font-semibold hover:bg-forest-900 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Use recording</button>
+          </div>
         </div>
       </div>
     </div>
@@ -156,9 +185,218 @@ import Footer from '../components/Footer.astro';
     const examplesNote = document.querySelector('#tts-demo-examples-note');
     const langNote = document.querySelector('#tts-demo-lang-note');
     let languages = [];
+    let voiceManifest = {};
+    let voicePromptCache = new Map();
+    let userVoiceBase64 = null;
     let objectUrl = null;
     let lastGeneratedLanguage = null;
     const DEFAULT_LANGUAGE = 'twi';
+    const voiceSelect = document.querySelector('#tts-demo-voice');
+    const voiceNote = document.querySelector('#tts-demo-voice-note');
+    const recorderModal = document.querySelector('#tts-recorder-modal');
+    const recorderToggle = document.querySelector('#tts-recorder-toggle');
+    const recorderClose = document.querySelector('#tts-recorder-close');
+    const recorderCancel = document.querySelector('#tts-recorder-cancel');
+    const recorderUse = document.querySelector('#tts-recorder-use');
+    const recorderAudio = document.querySelector('#tts-recorder-audio');
+    const recorderTime = document.querySelector('#tts-recorder-time');
+    const recorderStatus = document.querySelector('#tts-recorder-status');
+
+    function escapeAttr(value) {
+      return escapeHtml(value).replace(/"/g, '"');
+    }
+
+    async function fetchVoicePrompt(code, gender) {
+      const entry = voiceManifest[code];
+      if (!entry || !entry[gender]) return null;
+
+      const cacheKey = `${code}:${gender}`;
+      if (voicePromptCache.has(cacheKey)) return voicePromptCache.get(cacheKey);
+
+      const response = await fetch(entry[gender]);
+      if (!response.ok) throw new Error(`Could not load ${gender} voice prompt.`);
+      const bytes = new Uint8Array(await response.arrayBuffer());
+      const binary = bytes.reduce((data, byte) => data + String.fromCharCode(byte), '');
+      const base64 = window.btoa(binary);
+      voicePromptCache.set(cacheKey, base64);
+      return base64;
+    }
+
+    function renderVoices(code) {
+      const entry = voiceManifest[code];
+      const options = [];
+
+      if (entry?.female) options.push(`<option value="female">Female voice</option>`);
+      if (entry?.male) options.push(`<option value="male">Male voice</option>`);
+      options.push('<option value="record">Record my voice</option>');
+      if (!entry?.female) options.push('<option value="default" selected>Default voice</option>');
+
+      voiceSelect.innerHTML = options.join('');
+
+      if (entry?.female) {
+        voiceSelect.value = 'female';
+        voiceNote.textContent = entry?.male
+          ? 'Female voice is selected by default. You can switch to Male or record your own.'
+          : 'Female voice is selected by default. You can record your own voice.';
+      } else {
+        voiceSelect.value = userVoiceBase64 ? 'record' : 'default';
+        voiceNote.textContent = 'This language uses the model default voice. You can record your own voice.';
+      }
+    }
+
+    function resetRecorderState() {
+      recorderToggle.textContent = 'Start recording';
+      recorderTime.textContent = '0.0s / 10.0s';
+      recorderStatus.textContent = '';
+      recorderUse.disabled = true;
+      recorderAudio.classList.add('hidden');
+      recorderAudio.removeAttribute('src');
+      if (recorderAudio.src) URL.revokeObjectURL(recorderAudio.src);
+    }
+
+    function closeRecorder() {
+      recorderModal.classList.add('hidden');
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+      if (mediaStream) mediaStream.getTracks().forEach((track) => track.stop());
+      if (!userVoiceBase64 && voiceSelect.value === 'record') {
+        voiceSelect.value = voiceManifest[select.value]?.male ? 'male' : 'female';
+      }
+      renderVoices(select.value);
+      resetRecorderState();
+    }
+
+    let mediaRecorder = null;
+    let mediaStream = null;
+    let recordChunks = [];
+    let recordTimer = null;
+    let recordSeconds = 0;
+
+    function updateRecorderTime() {
+      recorderTime.textContent = `${recordSeconds.toFixed(1)}s / 10.0s`;
+    }
+
+    async function startRecording() {
+      if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
+        recorderStatus.textContent = 'Recording is not supported in this browser.';
+        return;
+      }
+
+      try {
+        mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        recordChunks = [];
+        recordSeconds = 0;
+        updateRecorderTime();
+
+        mediaRecorder = new MediaRecorder(mediaStream);
+        mediaRecorder.ondataavailable = (event) => {
+          if (event.data.size > 0) recordChunks.push(event.data);
+        };
+        mediaRecorder.onstop = async () => {
+          clearInterval(recordTimer);
+          recordTimer = null;
+          mediaRecorder = null;
+          mediaStream.getTracks().forEach((track) => track.stop());
+
+          const blob = new Blob(recordChunks, { type: 'audio/webm' });
+          if (!blob.size) {
+            recorderStatus.textContent = 'Recording failed. Please try again.';
+            return;
+          }
+
+          const objectUrl = URL.createObjectURL(blob);
+          recorderAudio.src = objectUrl;
+          recorderAudio.classList.remove('hidden');
+          recorderStatus.textContent = 'Recording ready. Click Use recording to clone this voice.';
+          recorderUse.disabled = false;
+          recorderToggle.textContent = 'Start recording';
+        };
+
+        mediaRecorder.start();
+        recorderToggle.textContent = 'Stop recording';
+        recorderStatus.textContent = 'Recording… speak clearly.';
+        recorderUse.disabled = true;
+        recordTimer = setInterval(() => {
+          recordSeconds += 0.1;
+          updateRecorderTime();
+          if (recordSeconds >= 10) recorderToggle.click();
+        }, 100);
+      } catch (error) {
+        recorderStatus.textContent = error.name === 'NotAllowedError'
+          ? 'Microphone permission was denied.'
+          : 'Could not start recording.';
+      }
+    }
+
+    recorderToggle.addEventListener('click', () => {
+      if (mediaRecorder && mediaRecorder.state === 'recording') {
+        mediaRecorder.stop();
+      } else {
+        startRecording();
+      }
+    });
+
+    recorderClose.addEventListener('click', closeRecorder);
+    recorderCancel.addEventListener('click', closeRecorder);
+
+    recorderUse.addEventListener('click', async () => {
+      const blob = new Blob(recordChunks, { type: 'audio/webm' });
+      if (!blob.size || recordSeconds < 1) {
+        recorderStatus.textContent = 'Record at least 1 second before using this voice.';
+        return;
+      }
+
+      try {
+        const arrayBuffer = await blob.arrayBuffer();
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const decoded = await audioContext.decodeAudioData(arrayBuffer.slice(0));
+        const wav = encodeWav(decoded, 24000);
+        userVoiceBase64 = wav;
+        voiceSelect.value = 'record';
+        voiceNote.textContent = 'Using your recorded voice.';
+        closeRecorder();
+      } catch (error) {
+        recorderStatus.textContent = 'Could not process the recording. Please try again.';
+      }
+    });
+
+    function encodeWav(audioBuffer, sampleRate) {
+      const channels = 1;
+      const samples = audioBuffer.getChannelData(0);
+      const length = Math.min(samples.length, Math.floor(sampleRate * 10));
+      const blockAlign = channels * 2;
+      const dataBytes = length * 2;
+      const buffer = new ArrayBuffer(44 + dataBytes);
+      const view = new DataView(buffer);
+
+      const writeText = (offset, text) => {
+        for (let i = 0; i < text.length; i += 1) view.setUint8(offset + i, text.charCodeAt(i));
+      };
+
+      writeText(0, 'RIFF');
+      view.setUint32(4, 36 + dataBytes, true);
+      writeText(8, 'WAVE');
+      writeText(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, channels, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * blockAlign, true);
+      view.setUint16(32, blockAlign, true);
+      view.setUint16(34, 16, true);
+      writeText(36, 'data');
+      view.setUint32(40, dataBytes, true);
+
+      let offset = 44;
+      for (let i = 0; i < length; i += 1) {
+        const sample = Math.max(-1, Math.min(1, samples[Math.floor((i / length) * samples.length)]));
+        view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7fff, true);
+        offset += 2;
+      }
+
+      const bytes = new Uint8Array(buffer);
+      const binary = bytes.reduce((data, byte) => data + String.fromCharCode(byte), '');
+      return window.btoa(binary);
+    }
 
     const feedbackUp = document.querySelector('#tts-demo-feedback-up');
     const feedbackDown = document.querySelector('#tts-demo-feedback-down');
@@ -196,7 +434,7 @@ import Footer from '../components/Footer.astro';
           body: JSON.stringify({
             lang: lastGeneratedLanguage.code,
             name: lastGeneratedLanguage.name,
-            voice: lastGeneratedLanguage.code,
+            voice: lastGeneratedLanguage.voice || lastGeneratedLanguage.code,
             rating,
           }),
         });
@@ -302,13 +540,31 @@ import Footer from '../components/Footer.astro';
         languages.forEach((lang) => byCode.set(lang.code, lang));
         updateLanguageNote();
         renderLanguages('');
+        return fetch('/data/africa-tts-voices.json');
+      })
+      .then((response) => {
+        if (!response.ok) throw new Error('Could not load voice prompts');
+        return response.json();
+      })
+      .then((data) => {
+        voiceManifest = data;
+        renderVoices(select.value);
       })
       .catch((error) => {
         status.textContent = error.message || 'Could not load the language list.';
         button.disabled = true;
       });
 
-    select.addEventListener('change', () => renderExamples(select.value));
+    select.addEventListener('change', () => {
+      renderExamples(select.value);
+      renderVoices(select.value);
+    });
+    voiceSelect.addEventListener('change', () => {
+      if (voiceSelect.value === 'record') {
+        recorderModal.classList.remove('hidden');
+        resetRecorderState();
+      }
+    });
     search.addEventListener('input', () => renderLanguages(search.value));
 
     form.addEventListener('submit', async (event) => {
@@ -327,11 +583,38 @@ import Footer from '../components/Footer.astro';
       button.textContent = 'Generating…';
       status.textContent = 'Synthesising…';
 
+      const voiceMode = voiceSelect.value;
+      let voiceWavBase64 = null;
+
+      if (voiceMode === 'record') {
+        voiceWavBase64 = userVoiceBase64;
+        if (!voiceWavBase64) {
+          status.textContent = 'Record your voice before generating speech.';
+          button.disabled = false;
+          button.textContent = 'Generate speech';
+          return;
+        }
+      } else if (voiceMode === 'female' || voiceMode === 'male') {
+        try {
+          voiceWavBase64 = await fetchVoicePrompt(language, voiceMode);
+        } catch (error) {
+          status.textContent = error.message || 'Could not load the selected voice.';
+          button.disabled = false;
+          button.textContent = 'Generate speech';
+          return;
+        }
+      }
+
       try {
         const response = await fetch('/api/tts-demo', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ text: text.value, lang: language, format: 'wav' }),
+          body: JSON.stringify({
+            text: text.value,
+            lang: language,
+            format: 'wav',
+            voice_wav_base64: voiceWavBase64,
+          }),
         });
 
         if (!response.ok) {
@@ -352,9 +635,7 @@ import Footer from '../components/Footer.astro';
         result.classList.remove('hidden');
 
         const audioSeconds = response.headers.get('x-audio-seconds');
-        meta.textContent = audioSeconds
-          ? `${Number(audioSeconds).toFixed(2)}s of audio`
-          : '';
+        meta.textContent = `${voiceMode === 'default' ? 'Default' : voiceMode} voice${audioSeconds ? ` · ${Number(audioSeconds).toFixed(2)}s of audio` : ''}`;
         status.textContent = 'Ready.';
 
         const selectedLanguage = byCode.get(language);
@@ -362,6 +643,7 @@ import Footer from '../components/Footer.astro';
           code: language,
           name: selectedLanguage ? selectedLanguage.name : language,
           experimental: selectedLanguage ? selectedLanguage.status === 'experimental' : false,
+          voice: voiceMode,
         };
         enableFeedback();
 

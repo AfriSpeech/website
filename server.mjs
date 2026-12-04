@@ -44,6 +44,7 @@ const TTS_DEMO_API_KEY = process.env.AFRICA_TTS_DEMO_API_KEY || '';
 const handleTtsDemo = async (req, res) => {
   const text = String(req.body?.text || '').trim();
   const lang = String(req.body?.lang || '').trim();
+  const voiceWavBase64 = String(req.body?.voice_wav_base64 || '').trim();
 
   if (!text) return res.status(400).json({ error: 'text is required' });
   if (!lang) return res.status(400).json({ error: 'lang is required' });
@@ -53,10 +54,13 @@ const handleTtsDemo = async (req, res) => {
     const upstreamHeaders = { 'content-type': 'application/json' };
     if (TTS_DEMO_API_KEY) upstreamHeaders.authorization = `Bearer ${TTS_DEMO_API_KEY}`;
 
+    const payload = { text, lang, format: 'wav' };
+    if (voiceWavBase64) payload.voice_wav_base64 = voiceWavBase64;
+
     const upstream = await fetch(`${TTS_DEMO_API}/v1/tts`, {
       method: 'POST',
       headers: upstreamHeaders,
-      body: JSON.stringify({ text, lang, format: 'wav' }),
+      body: JSON.stringify(payload),
       signal: AbortSignal.timeout(120000),
     });
 
