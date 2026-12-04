@@ -187,7 +187,7 @@ import Footer from '../components/Footer.astro';
     let languages = [];
     let voiceManifest = {};
     let voicePromptCache = new Map();
-    let userVoiceBase64 = null;
+    const recordedVoices = new Map();
     let objectUrl = null;
     let lastGeneratedLanguage = null;
     const DEFAULT_LANGUAGE = 'twi';
@@ -224,22 +224,28 @@ import Footer from '../components/Footer.astro';
 
     function renderVoices(code) {
       const entry = voiceManifest[code];
+      const hasRecording = recordedVoices.has(code);
       const options = [];
 
-      if (entry?.female) options.push(`<option value="female">Female voice</option>`);
-      if (entry?.male) options.push(`<option value="male">Male voice</option>`);
-      options.push('<option value="record">Record my voice</option>');
-      if (!entry?.female) options.push('<option value="default" selected>Default voice</option>');
+      if (entry?.female) options.push('<option value="female">Female voice</option>');
+      if (entry?.male) options.push('<option value="male">Male voice</option>');
+      options.push(hasRecording
+        ? '<option value="record">Recorded voice</option>'
+        : '<option value="record">Record my voice</option>');
+      if (!entry?.female) options.push('<option value="default">Default voice</option>');
 
       voiceSelect.innerHTML = options.join('');
 
-      if (entry?.female) {
+      if (hasRecording) {
+        voiceSelect.value = 'record';
+        voiceNote.textContent = 'Using your recorded voice for this language.';
+      } else if (entry?.female) {
         voiceSelect.value = 'female';
         voiceNote.textContent = entry?.male
           ? 'Female voice is selected by default. You can switch to Male or record your own.'
           : 'Female voice is selected by default. You can record your own voice.';
       } else {
-        voiceSelect.value = userVoiceBase64 ? 'record' : 'default';
+        voiceSelect.value = 'default';
         voiceNote.textContent = 'This language uses the model default voice. You can record your own voice.';
       }
     }
@@ -258,8 +264,10 @@ import Footer from '../components/Footer.astro';
       recorderModal.classList.add('hidden');
       if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
       if (mediaStream) mediaStream.getTracks().forEach((track) => track.stop());
-      if (!userVoiceBase64 && voiceSelect.value === 'record') {
-        voiceSelect.value = voiceManifest[select.value]?.male ? 'male' : 'female';
+      if (!recordedVoices.has(select.value) && voiceSelect.value === 'record') {
+        voiceSelect.value = voiceManifest[select.value]?.female
+          ? 'female'
+          : (voiceManifest[select.value]?.male ? 'male' : 'default');
       }
       renderVoices(select.value);
       resetRecorderState();
@@ -350,9 +358,9 @@ import Footer from '../components/Footer.astro';
         const audioContext = new (window.AudioContext || window.webkitAudioContext)();
         const decoded = await audioContext.decodeAudioData(arrayBuffer.slice(0));
         const wav = encodeWav(decoded, 24000);
-        userVoiceBase64 = wav;
+        recordedVoices.set(select.value, wav);
         voiceSelect.value = 'record';
-        voiceNote.textContent = 'Using your recorded voice.';
+        voiceNote.textContent = 'Using your recorded voice for this language.';
         closeRecorder();
       } catch (error) {
         recorderStatus.textContent = 'Could not process the recording. Please try again.';
@@ -560,10 +568,15 @@ import Footer from '../components/Footer.astro';
       renderVoices(select.value);
     });
     voiceSelect.addEventListener('change', () => {
-      if (voiceSelect.value === 'record') {
-        recorderModal.classList.remove('hidden');
-        resetRecorderState();
+      if (voiceSelect.value !== 'record') return;
+
+      if (recordedVoices.has(select.value)) {
+        voiceNote.textContent = 'Using your recorded voice for this language.';
+        return;
       }
+
+      recorderModal.classList.remove('hidden');
+      resetRecorderState();
     });
     search.addEventListener('input', () => renderLanguages(search.value));
 
@@ -587,7 +600,7 @@ import Footer from '../components/Footer.astro';
       let voiceWavBase64 = null;
 
       if (voiceMode === 'record') {
-        voiceWavBase64 = userVoiceBase64;
+        voiceWavBase64 = recordedVoices.get(language);
         if (!voiceWavBase64) {
           status.textContent = 'Record your voice before generating speech.';
           button.disabled = false;
