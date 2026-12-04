@@ -18,7 +18,7 @@ const DIST_DIR = path.join(__dirname, 'dist');
 
 // Middleware
 app.use(compression());
-app.use(express.json());
+app.use(express.json({ limit: '10mb' }));
 
 // Global security headers (matching netlify.toml)
 app.use((req, res, next) => {
