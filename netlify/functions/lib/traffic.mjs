@@ -51,7 +51,10 @@ export function totalsFor(days = {}) {
 
 async function fetchJson(url, token) {
   const res = await fetch(url, { headers: ghHeaders(token) });
-  if (!res.ok) return null;
+  if (!res.ok) {
+    const detail = (await res.text()).slice(0, 160);
+    throw new Error(`GitHub request failed: ${res.status} ${detail}`);
+  }
   return res.json();
 }
 

@@ -63,6 +63,7 @@ export function startTrafficScheduler({ intervalMs = 24 * 60 * 60 * 1000, store 
   }
 
   console.log('[traffic-service] Automatic GitHub traffic sync scheduled (every 24h)');
+  console.log('[traffic-service] GITHUB_TOKEN present at scheduler startup:', Boolean(token));
 
   // Run initial check after 15s to allow server startup
   setTimeout(async () => {
