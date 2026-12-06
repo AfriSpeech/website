@@ -5,11 +5,6 @@ interface Props {
   image?: string;
   /** Set false when `title` is already the complete title (e.g. the homepage). */
   appendSiteName?: boolean;
-  /**
-   * Show the Listen button. Off by default: it reads the page it is on, so a
-   * page with no prose on it would only offer a button that cannot work.
-   */
-  listen?: boolean;
   /** Keep the page out of search results, for utility pages. */
   noindex?: boolean;
 }
@@ -17,17 +12,10 @@ interface Props {
 import '@fontsource-variable/geist';
 import '@fontsource-variable/geist-mono';
 
-const { title, listen = true, noindex = false, description = 'Building open-source NLP tools for African languages. Models, datasets, and demos for 1,386 African languages.', image = '/images/afrispeech-logo.png', appendSiteName = true } = Astro.props;
+const { title, noindex = false, description = 'Building open-source NLP tools for African languages. Models, datasets, and demos for 1,386 African languages.', image = '/images/afrispeech-logo.png', appendSiteName = true } = Astro.props;
 const pageTitle = appendSiteName ? `${title} | AfriSpeech` : title;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
-// Optional overrides. If unset, the widget automatically uses its built-in default endpoint and key.
-const listenEndpoint = (import.meta.env.PUBLIC_LISTEN_ENDPOINT || '').trim();
-const listenKey = (import.meta.env.PUBLIC_LISTEN_API_KEY || '').trim();
-
-/* The widget itself lives in the AfriSpeech/afrilisten repository now, not here,
-   and is served from the pinned Africa TTS release through jsDelivr. */
-const listenWidgetUrl = 'https://cdn.jsdelivr.net/gh/AfriSpeech/afrilisten@0e6cba0/public/afrilisten.js';
 ---
 
 <!doctype html>
@@ -58,14 +46,6 @@ const listenWidgetUrl = 'https://cdn.jsdelivr.net/gh/AfriSpeech/afrilisten@0e6cb
     <meta name="twitter:image" content={new URL(image, Astro.url)} />
 
     <link rel="sitemap" href="/sitemap-index.xml" />
-    {listen && (
-      <script
-        src={listenWidgetUrl}
-        {...(listenEndpoint ? { 'data-endpoint': listenEndpoint } : {})}
-        {...(listenKey ? { 'data-key': listenKey } : {})}
-        defer
-      />
-    )}
   </head>
   <body id="top" class="bg-white text-ink-600 font-sans antialiased">
     <slot name="nav" />
