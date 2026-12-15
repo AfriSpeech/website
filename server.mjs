@@ -328,7 +328,7 @@ app.get('/admin/trial-licenses', (req, res) => {
   }
 
   async function verifyCode() {
-    const code = document.getElementById('otp-input').value.replace(/\D+/g, '');
+    const code = document.getElementById('otp-input').value.replace(/\\D+/g, '');
     const message = document.getElementById('login-message');
     const error = document.getElementById('login-error');
     if (!/^\d{6}$/.test(code)) {
@@ -415,7 +415,7 @@ app.get('/admin/trial-licenses', (req, res) => {
 
     requestButton.addEventListener('click', requestCode);
     otpInput.addEventListener('input', () => {
-      otpInput.value = otpInput.value.replace(/\D+/g, '');
+      otpInput.value = otpInput.value.replace(/\\D+/g, '');
     });
     otpInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') verifyCode();
