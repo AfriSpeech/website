@@ -20,11 +20,11 @@ let writeQueue = Promise.resolve();
 
 const ADMIN_EMAIL = process.env.TRIAL_LICENSE_ADMIN_EMAIL || 'michseth@afrispeech.org';
 const ADMIN_COOKIE = 'afrispeech_admin_session';
-const OTP_TTL_MS = 10 * 60 * 1000;
+const LOGIN_TTL_MS = 10 * 60 * 1000;
 const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
-const OTP_RESEND_SECONDS = 30;
+const LOGIN_RESEND_SECONDS = 30;
 
-let otp = null;
+let loginLink = null;
 const sessions = new Set();
 
 function parseCookies(header = '') {
@@ -90,61 +90,62 @@ async function sendBrevoEmail({ to, subject, htmlContent }) {
   }
 }
 
-export async function requestAdminLogin() {
+function hashLoginToken(token) {
+  return crypto.createHash('sha256').update(String(token)).digest('hex');
+}
+
+export async function requestAdminLogin(baseUrl = 'https://www.afrispeech.org') {
   const now = Date.now();
 
-  if (otp && otp.expiresAt > now && (now - otp.sentAt) / 1000 < OTP_RESEND_SECONDS) {
-    throw new Error(`Please wait ${OTP_RESEND_SECONDS} seconds before requesting another code.`);
+  if (loginLink && loginLink.expiresAt > now && (now - loginLink.sentAt) / 1000 < LOGIN_RESEND_SECONDS) {
+    throw new Error(`Please wait ${LOGIN_RESEND_SECONDS} seconds before requesting another link.`);
   }
 
-  const code = String(crypto.randomInt(0, 1000000)).padStart(6, '0');
-  otp = {
-    code,
-    expiresAt: now + OTP_TTL_MS,
-    attempts: 0,
+  const token = crypto.randomBytes(32).toString('base64url');
+  loginLink = {
+    tokenHash: hashLoginToken(token),
+    expiresAt: now + LOGIN_TTL_MS,
     sentAt: now,
   };
+  const origin = String(baseUrl || 'https://www.afrispeech.org').replace(/\/+$/, '');
+  const loginUrl = `${origin}/api/admin/trial-licenses/login?token=${encodeURIComponent(token)}`;
 
   const sent = await sendBrevoEmail({
     to: [{ email: ADMIN_EMAIL }],
-    subject: 'Your AfriSpeech admin login code',
+    subject: 'Your AfriSpeech admin login link',
     htmlContent:
-      `<p>Use this one-time code to log in to the AfriSpeech trial licence dashboard:</p>` +
-      `<p style="font-size:20px;font-weight:700">${escapeHtml(otp.code)}</p>` +
-      `<p>The code expires in 10 minutes. If you did not request it, ignore this email.</p>`,
+      `<p>Use this one-time link to log in to the AfriSpeech trial licence dashboard:</p>` +
+      `<p><a href="${escapeHtml(loginUrl)}" style="display:inline-block;background:#173f2c;color:#ffffff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:700">Open trial licence dashboard</a></p>` +
+      `<p>The link expires in 10 minutes and can be used once. If you did not request it, ignore this email.</p>` +
+      `<p style="word-break:break-all">${escapeHtml(loginUrl)}</p>`,
   });
 
   if (!sent) {
-    otp = null;
-    throw new Error('Could not send the login code. Please try again.');
+    loginLink = null;
+    throw new Error('Could not send the login link. Please try again.');
   }
 
   return { ok: true, email: ADMIN_EMAIL };
 }
 
-export function verifyAdminLogin(code) {
+export function verifyAdminLoginToken(token) {
   cleanSessions();
 
-  const attempted = String(code || '').replace(/\D+/g, '');
-  if (!otp || otp.expiresAt <= Date.now()) {
-    throw new Error('The login code has expired. Request a new code.');
+  const attemptedHash = hashLoginToken(String(token || ''));
+  if (!loginLink || loginLink.expiresAt <= Date.now()) {
+    loginLink = null;
+    throw new Error('The login link has expired. Request a new one.');
   }
 
-  otp.attempts += 1;
-  if (otp.attempts > 5) {
-    otp = null;
-    throw new Error('Too many incorrect code attempts. Request a new code.');
+  if (!safeEqual(attemptedHash, loginLink.tokenHash)) {
+    throw new Error('The login link is invalid. Request a new one.');
   }
 
-  if (attempted.length !== 6 || !/^\d{6}$/.test(attempted) || !safeEqual(attempted, otp.code)) {
-    throw new Error('The login code is incorrect.');
-  }
+  loginLink = null;
+  const sessionToken = crypto.randomBytes(32).toString('base64url');
+  addSessionExpiry(sessionToken);
 
-  const token = crypto.randomBytes(32).toString('hex');
-  addSessionExpiry(token);
-  otp = null;
-
-  return { token, expiresAt: Date.now() + SESSION_TTL_MS, cookie: ADMIN_COOKIE };
+  return { token: sessionToken, expiresAt: Date.now() + SESSION_TTL_MS, cookie: ADMIN_COOKIE };
 }
 
 export function revokeAdminSession(req) {

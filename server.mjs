@@ -15,7 +15,7 @@ import {
   rejectTrialApplication,
   isAdminAuthorized,
   requestAdminLogin,
-  verifyAdminLogin,
+  verifyAdminLoginToken,
   safeApplication,
 } from './src/lib/trial-licenses.mjs';
 
@@ -23,6 +23,21 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
+
+const APP_DEFAULT_ORIGIN = 'https://www.afrispeech.org';
+const EXTRA_ADMIN_ORIGINS = String(process.env.ADMIN_ORIGINS || '')
+  .split(',')
+  .map((origin) => origin.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
+function getRequestOrigin(req) {
+  const forwardedProto = String(req.headers['x-forwarded-proto'] || 'https').split(',')[0].trim().toLowerCase();
+  const forwardedHost = String(req.headers['x-forwarded-host'] || req.headers.host || 'www.afrispeech.org').split(',')[0].trim().toLowerCase();
+  const origin = `${forwardedProto === 'http' ? 'http' : 'https'}://${forwardedHost}`;
+  const allowed = new Set([APP_DEFAULT_ORIGIN, 'http://localhost:3000', 'http://127.0.0.1:3000', ...EXTRA_ADMIN_ORIGINS]);
+  return allowed.has(origin) ? origin : APP_DEFAULT_ORIGIN;
+}
+
 const PORT = process.env.PORT || 3000;
 const DIST_DIR = path.join(__dirname, 'dist');
 
@@ -210,26 +225,26 @@ app.post(['/api/trial-license', '/.netlify/functions/trial-license'], async (req
 
 app.post('/api/admin/trial-licenses/login/request', async (req, res) => {
   try {
-    const result = await requestAdminLogin();
-    return res.json({ ok: true, message: 'Login code sent.', email: result.email });
+    const result = await requestAdminLogin(getRequestOrigin(req));
+    return res.json({ ok: true, message: 'Login link sent.', email: result.email });
   } catch (err) {
-    return res.status(400).json({ ok: false, error: err.message || 'Could not send login code.' });
+    return res.status(400).json({ ok: false, error: err.message || 'Could not send login link.' });
   }
 });
 
-app.post('/api/admin/trial-licenses/login/verify', (req, res) => {
+app.get('/api/admin/trial-licenses/login', (req, res) => {
   try {
-    const session = verifyAdminLogin(String(req.body?.code || '').replace(/\D+/g, ''));
-    const isSecure = req.secure || req.headers['x-forwarded-proto'] === 'https';
+    const session = verifyAdminLoginToken(req.query?.token);
+    const isSecure = req.secure || req.headers['x-forwarded-proto'] === 'https' || getRequestOrigin(req).startsWith('https://');
     res.cookie(session.cookie, session.token, {
       httpOnly: true,
       sameSite: 'lax',
       secure: isSecure,
       maxAge: 12 * 60 * 60 * 1000,
     });
-    return res.json({ ok: true, message: 'Logged in.', expiresAt: session.expiresAt });
-  } catch (err) {
-    return res.status(400).json({ ok: false, error: err.message || 'Could not verify login code.' });
+    return res.redirect(303, '/admin/trial-licenses/');
+  } catch {
+    return res.redirect(303, '/admin/trial-licenses/?login=failed');
   }
 });
 
@@ -300,54 +315,29 @@ app.get('/admin/trial-licenses', (req, res) => {
 <body>
 <header>
   <h1>Admin Access</h1>
-  <p class="muted">Enter your login code to continue.</p>
+  <p class="muted">Sign in with a one-time email link.</p>
 </header>
 <main id="app"><p class="muted">Loading…</p></main>
 <script>
   const app = document.getElementById('app');
   let applications = [];
 
-  async function requestCode() {
-    const button = document.getElementById('request-code');
+  async function requestLoginLink() {
+    const button = document.getElementById('request-login-link');
     const message = document.getElementById('login-message');
     const error = document.getElementById('login-error');
     button.disabled = true;
-    message.textContent = 'Sending code…';
+    message.textContent = 'Sending link…';
     error.textContent = '';
     try {
       const res = await fetch('/api/admin/trial-licenses/login/request', { method: 'POST' });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Could not send code.');
-      message.textContent = 'Code sent to the admin email. Enter it below.';
-      document.getElementById('code-entry').classList.remove('hidden');
+      if (!res.ok) throw new Error(data.error || 'Could not send login link.');
+      message.textContent = 'Check your inbox, then click the login link.';
     } catch (err) {
       error.textContent = err.message;
     } finally {
       button.disabled = false;
-    }
-  }
-
-  async function verifyCode() {
-    const code = document.getElementById('otp-input').value.replace(/\\D+/g, '');
-    const message = document.getElementById('login-message');
-    const error = document.getElementById('login-error');
-    if (!/^\d{6}$/.test(code)) {
-      error.textContent = 'Enter the 6-digit code from your email.';
-      return;
-    }
-
-    try {
-      const res = await fetch('/api/admin/trial-licenses/login/verify', {
-        method: 'POST',
-        credentials: 'include',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ code }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Could not verify code.');
-      await loadApplications();
-    } catch (err) {
-      error.textContent = err.message;
     }
   }
 
@@ -363,7 +353,7 @@ app.get('/admin/trial-licenses', (req, res) => {
 
     const description = document.createElement('p');
     description.className = 'muted';
-    description.textContent = 'Use the one-time code sent to michseth@afrispeech.org.';
+    description.textContent = 'Use the one-time login link sent to michseth@afrispeech.org.';
     section.append(description);
 
     const requestRow = document.createElement('div');
@@ -372,10 +362,10 @@ app.get('/admin/trial-licenses', (req, res) => {
     requestRow.style.margin = '14px 0';
 
     const requestButton = document.createElement('button');
-    requestButton.id = 'request-code';
+    requestButton.id = 'request-login-link';
     requestButton.className = 'primary';
     requestButton.type = 'button';
-    requestButton.textContent = 'Send login code';
+    requestButton.textContent = 'Send login link';
 
     const loginMessage = document.createElement('span');
     loginMessage.id = 'login-message';
@@ -384,28 +374,6 @@ app.get('/admin/trial-licenses', (req, res) => {
     requestRow.append(requestButton, loginMessage);
     section.append(requestRow);
 
-    const codeRow = document.createElement('div');
-    codeRow.id = 'code-entry';
-    codeRow.className = 'row hidden';
-    codeRow.style.alignItems = 'center';
-    codeRow.style.margin = '14px 0';
-
-    const otpInput = document.createElement('input');
-    otpInput.id = 'otp-input';
-    otpInput.type = 'text';
-    otpInput.placeholder = '6-digit code';
-    otpInput.inputMode = 'numeric';
-    otpInput.autocomplete = 'one-time-code';
-
-    const verifyButton = document.createElement('button');
-    verifyButton.className = 'primary';
-    verifyButton.type = 'button';
-    verifyButton.textContent = 'Verify code';
-    verifyButton.addEventListener('click', verifyCode);
-
-    codeRow.append(otpInput, verifyButton);
-    section.append(codeRow);
-
     const loginError = document.createElement('div');
     loginError.id = 'login-error';
     loginError.className = 'error';
@@ -413,13 +381,11 @@ app.get('/admin/trial-licenses', (req, res) => {
 
     app.append(section);
 
-    requestButton.addEventListener('click', requestCode);
-    otpInput.addEventListener('input', () => {
-      otpInput.value = otpInput.value.replace(/\\D+/g, '');
-    });
-    otpInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') verifyCode();
-    });
+    if (new URLSearchParams(window.location.search).get('login') === 'failed') {
+      loginError.textContent = 'That login link is invalid or expired. Request a new one.';
+    }
+
+    requestButton.addEventListener('click', requestLoginLink);
   }
 
   function renderApplications() {
