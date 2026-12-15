@@ -25,7 +25,7 @@ const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
 const LOGIN_RESEND_SECONDS = 30;
 
 let loginLink = null;
-const sessions = new Set();
+const sessions = new Map();
 
 function parseCookies(header = '') {
   return String(header || '')
@@ -116,7 +116,7 @@ export async function requestAdminLogin(baseUrl = 'https://www.afrispeech.org') 
     htmlContent:
       `<p>Use this one-time link to log in to the AfriSpeech trial licence dashboard:</p>` +
       `<p><a href="${escapeHtml(loginUrl)}" style="display:inline-block;background:#173f2c;color:#ffffff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:700">Open trial licence dashboard</a></p>` +
-      `<p>The link expires in 10 minutes and can be used once. If you did not request it, ignore this email.</p>` +
+      `<p>The link expires in 10 minutes. If you did not request it, ignore this email.</p>` +
       `<p style="word-break:break-all">${escapeHtml(loginUrl)}</p>`,
   });
 
@@ -141,7 +141,6 @@ export function verifyAdminLoginToken(token) {
     throw new Error('The login link is invalid. Request a new one.');
   }
 
-  loginLink = null;
   const sessionToken = crypto.randomBytes(32).toString('base64url');
   addSessionExpiry(sessionToken);
 
