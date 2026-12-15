@@ -292,16 +292,22 @@ export async function createTrialApplication(body) {
     licenseFrom: null,
     licenseTo: null,
     approvalEmailSent: false,
+    adminNotified: false,
+    applicantNotified: false,
   };
 
   state.applications.unshift(application);
   await queueWrite(save);
 
-  application.adminNotified = await sendAdminApplicationEmail(application);
-  if (application.adminNotified) {
-    state.applications[0] = { ...application };
-    await queueWrite(save);
-  }
+  const [adminNotified, applicantNotified] = await Promise.all([
+    sendAdminApplicationEmail(application),
+    sendApplicantApplicationEmail(application),
+  ]);
+
+  application.adminNotified = adminNotified;
+  application.applicantNotified = applicantNotified;
+  state.applications[0] = { ...application };
+  await queueWrite(save);
 
   return application;
 }
@@ -385,6 +391,20 @@ export async function sendAdminApplicationEmail(application) {
       `<p><strong>Use case:</strong> ${escapeHtml(application.useCase)}</p>` +
       `<p><strong>Languages:</strong> ${escapeHtml(application.languageNames.join(', '))}</p>` +
       `<p>Review it in the trial licence dashboard: /admin/trial-licenses</p>`,
+  });
+}
+
+export async function sendApplicantApplicationEmail(application) {
+  return sendBrevoEmail({
+    to: [{ email: application.email, name: application.requesterName }],
+    subject: 'We have received your AfriSpeech trial licence request',
+    htmlContent:
+      `<p>Hi ${escapeHtml(application.requesterName)},</p>` +
+      `<p>We have received your AfriSpeech trial licence request.</p>` +
+      `<p><strong>Organization:</strong> ${escapeHtml(application.organization)}</p>` +
+      `<p><strong>Requested licence period:</strong> ${escapeHtml(application.requestedFrom)} to ${escapeHtml(application.requestedTo)}</p>` +
+      `<p>Our team will review it and contact you after approval. Trial licences are for commercial project use only and do not permit API inference resale.</p>` +
+      '<p>Thank you,<br>The AfriSpeech team</p>',
   });
 }
 
