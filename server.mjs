@@ -219,7 +219,7 @@ app.post('/api/admin/trial-licenses/login/request', async (req, res) => {
 
 app.post('/api/admin/trial-licenses/login/verify', (req, res) => {
   try {
-    const session = verifyAdminLogin(req.body?.code);
+    const session = verifyAdminLogin(String(req.body?.code || '').replace(/\D+/g, ''));
     const isSecure = req.secure || req.headers['x-forwarded-proto'] === 'https';
     res.cookie(session.cookie, session.token, {
       httpOnly: true,
@@ -328,7 +328,7 @@ app.get('/admin/trial-licenses', (req, res) => {
   }
 
   async function verifyCode() {
-    const code = document.getElementById('otp-input').value.trim();
+    const code = document.getElementById('otp-input').value.replace(/\D+/g, '');
     const message = document.getElementById('login-message');
     const error = document.getElementById('login-error');
     if (!/^\d{6}$/.test(code)) {
@@ -414,6 +414,9 @@ app.get('/admin/trial-licenses', (req, res) => {
     app.append(section);
 
     requestButton.addEventListener('click', requestCode);
+    otpInput.addEventListener('input', () => {
+      otpInput.value = otpInput.value.replace(/\D+/g, '');
+    });
     otpInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') verifyCode();
     });

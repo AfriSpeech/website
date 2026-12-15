@@ -107,10 +107,10 @@ export async function requestAdminLogin() {
 
   const sent = await sendBrevoEmail({
     to: [{ email: ADMIN_EMAIL }],
-    subject: 'Your AfriSpeech trial licence dashboard code',
+    subject: 'Your AfriSpeech admin login code',
     htmlContent:
       `<p>Use this one-time code to log in to the AfriSpeech trial licence dashboard:</p>` +
-      `<p style="font-size:20px;font-weight:700;letter-spacing:2px">${escapeHtml(otp.code)}</p>` +
+      `<p style="font-size:20px;font-weight:700">${escapeHtml(otp.code)}</p>` +
       `<p>The code expires in 10 minutes. If you did not request it, ignore this email.</p>`,
   });
 
@@ -125,7 +125,7 @@ export async function requestAdminLogin() {
 export function verifyAdminLogin(code) {
   cleanSessions();
 
-  const attempted = String(code || '').trim();
+  const attempted = String(code || '').replace(/\D+/g, '');
   if (!otp || otp.expiresAt <= Date.now()) {
     throw new Error('The login code has expired. Request a new code.');
   }
