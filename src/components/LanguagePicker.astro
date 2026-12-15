@@ -1,0 +1,348 @@
+---
+const idPrefix = 'trial-language';
+---
+
+<div class="relative" id={`${idPrefix}-combo`}>
+  <div
+    id={`${idPrefix}-field`}
+    class="w-full flex flex-wrap items-center gap-2 pl-2 pr-10 py-2 max-h-56 overflow-y-auto rounded-md border border-neutral-300 bg-white focus-within:border-forest-600 transition-colors"
+  >
+    <ul id={`${idPrefix}-chips`} class="contents" aria-label="Selected languages"></ul>
+    <input
+      id={`${idPrefix}-search`}
+      type="text"
+      role="combobox"
+      autocomplete="off"
+      aria-expanded="false"
+      aria-controls={`${idPrefix}-listbox`}
+      aria-autocomplete="list"
+      placeholder="Start typing a language or ISO code..."
+      class="flex-1 min-w-[12rem] px-2 py-1.5 text-sm bg-transparent text-ink-700 placeholder-ink-400 focus:outline-none"
+    />
+  </div>
+  <input type="hidden" id={`${idPrefix}-codes`} name="languageCodes" value="" />
+
+  <button
+    type="button"
+    id={`${idPrefix}-toggle`}
+    tabindex="-1"
+    aria-label="Show languages"
+    class="absolute top-0 right-0 h-[3.25rem] flex items-center px-3 text-ink-400 hover:text-forest-700 transition-colors"
+  >
+    <svg id={`${idPrefix}-chevron`} class="w-4 h-4 transition-transform" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M5 7.5 10 12.5 15 7.5" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+
+  <ul
+    id={`${idPrefix}-listbox`}
+    role="listbox"
+    aria-label="African languages"
+    aria-multiselectable="true"
+    class="hidden absolute z-20 left-0 right-0 mt-1 max-h-72 overflow-y-auto rounded-md border border-neutral-300 bg-white shadow-lg py-1"
+  ></ul>
+</div>
+
+<div class="mt-1.5 flex items-start justify-between gap-4">
+  <p class="text-xs text-ink-500">
+    Add the languages you plan to use the model for, or type a country to add every language spoken there.
+  </p>
+  <button
+    type="button"
+    id={`${idPrefix}-clear`}
+    class="hidden shrink-0 text-xs font-semibold text-ink-500 hover:text-forest-800 transition-colors"
+  >
+    Clear all
+  </button>
+</div>
+
+<script>
+  import {
+    LANGUAGES,
+    OTHER_LANGUAGE,
+    COUNTRY_NAMES,
+    countryNamesFor,
+  } from '../data/languages.js';
+
+  const idPrefix = 'trial-language';
+  const combo = document.getElementById(`${idPrefix}-combo`);
+  const field = document.getElementById(`${idPrefix}-field`);
+  const search = document.getElementById(`${idPrefix}-search`);
+  const chipList = document.getElementById(`${idPrefix}-chips`);
+  const listbox = document.getElementById(`${idPrefix}-listbox`);
+  const toggle = document.getElementById(`${idPrefix}-toggle`);
+  const chevron = document.getElementById(`${idPrefix}-chevron`);
+  const clearAll = document.getElementById(`${idPrefix}-clear`);
+  const hiddenCodes = document.getElementById(`${idPrefix}-codes`);
+
+  if (combo) {
+    const MAX_RESULTS = 60;
+    const MAX_SELECTED = 600;
+    const ACTIVE = ['bg-forest-50', 'text-forest-800'];
+    const normalize = (value) =>
+      String(value).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+    const chosen = new Map();
+    const haystack = LANGUAGES.map((l) => normalize(l.name));
+
+    const BY_COUNTRY = new Map();
+    for (const lang of LANGUAGES) {
+      for (const cc of lang.countries) {
+        if (!BY_COUNTRY.has(cc)) BY_COUNTRY.set(cc, []);
+        BY_COUNTRY.get(cc).push(lang);
+      }
+    }
+
+    const COUNTRIES = [...BY_COUNTRY.entries()]
+      .map(([code, langs]) => ({ kind: 'country', code, name: COUNTRY_NAMES[code] || code, langs }))
+      .sort((a, b) => a.name.localeCompare(b.name, 'en'));
+
+    const countryHaystack = COUNTRIES.map((c) => normalize(c.name));
+    const remaining = (country) => country.langs.filter((l) => !chosen.has(l.code));
+
+    function matches(term) {
+      const q = normalize(term.trim());
+      const out = [];
+
+      if (q) {
+        for (let i = 0; i < COUNTRIES.length; i += 1) {
+          if (!countryHaystack[i].includes(q)) continue;
+          if (!remaining(COUNTRIES[i]).length) continue;
+          out.push(COUNTRIES[i]);
+        }
+      }
+
+      const byCode = [];
+      const starts = [];
+      const contains = [];
+
+      for (let i = 0; i < LANGUAGES.length; i += 1) {
+        const lang = LANGUAGES[i];
+        if (chosen.has(lang.code)) continue;
+        if (!q) starts.push(lang);
+        else if (lang.code === q) byCode.push(lang);
+        else if (haystack[i].startsWith(q)) starts.push(lang);
+        else if (haystack[i].includes(q)) contains.push(lang);
+        if (byCode.length + starts.length + contains.length >= MAX_RESULTS * 3) break;
+      }
+
+      return [...out, ...byCode, ...starts, ...contains].slice(0, MAX_RESULTS);
+    }
+
+    function renderChips() {
+      chipList.replaceChildren();
+
+      for (const lang of chosen.values()) {
+        const chip = document.createElement('li');
+        chip.className =
+          'inline-flex items-center gap-1.5 pl-2.5 pr-1.5 py-1 rounded-md bg-forest-50 text-forest-800 text-xs font-semibold';
+
+        const label = document.createElement('span');
+        label.textContent = lang.name;
+        chip.append(label);
+
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'text-forest-800/60 hover:text-forest-800 transition-colors';
+        remove.setAttribute('aria-label', `Remove ${lang.name}`);
+        remove.textContent = '×';
+        remove.addEventListener('click', () => {
+          deselect(lang);
+          search.focus();
+        });
+
+        chip.append(remove);
+        chipList.append(chip);
+      }
+
+      hiddenCodes.value = [...chosen.keys()].join(',');
+      search.placeholder = chosen.size ? 'Add another...' : 'Language or country, e.g. Yoruba or Ghana...';
+      clearAll.classList.toggle('hidden', chosen.size < 2);
+      clearAll.textContent = `Clear all (${chosen.size})`;
+    }
+
+    function renderOptions() {
+      listbox.replaceChildren();
+      const results = matches(search.value);
+      const activeIndex = { value: results.length ? 0 : -1 };
+
+      const applyActive = () => {
+        Array.from(listbox.children).forEach((li) => {
+          li.classList.remove(...ACTIVE);
+          li.setAttribute('aria-selected', 'false');
+        });
+        const li = listbox.children[activeIndex.value];
+        if (!li) return;
+        li.classList.add(...ACTIVE);
+        li.setAttribute('aria-selected', 'true');
+        li.scrollIntoView({ block: 'nearest' });
+      };
+
+      for (const item of results) {
+        const li = document.createElement('li');
+        li.setAttribute('role', 'option');
+        li.setAttribute('aria-selected', 'false');
+
+        if (item.kind === 'country') {
+          const count = remaining(item).length;
+          li.className = 'px-4 py-2 cursor-pointer border-b border-neutral-200';
+
+          const label = document.createElement('span');
+          label.className = 'text-sm font-semibold text-forest-800';
+          label.textContent = `Add all languages in ${item.name}`;
+          li.append(label);
+
+          const meta = document.createElement('span');
+          meta.className = 'block text-xs text-ink-500';
+          meta.textContent = `${count} language${count === 1 ? '' : 's'}`;
+          li.append(meta);
+        } else {
+          li.className = 'px-4 py-2 cursor-pointer';
+
+          const name = document.createElement('span');
+          name.className = 'text-sm text-ink-700';
+          name.textContent = item.name;
+          li.append(name);
+
+          const where = item === OTHER_LANGUAGE ? '' : countryNamesFor(item);
+          if (where) {
+            const meta = document.createElement('span');
+            meta.className = 'block text-xs text-ink-500 truncate';
+            meta.textContent = `${item.code} · ${where}`;
+            li.append(meta);
+          }
+        }
+
+        li.addEventListener('mousedown', (e) => {
+          e.preventDefault();
+          select(item);
+        });
+        li.addEventListener('mouseenter', () => {
+          activeIndex.value = [...listbox.children].indexOf(li);
+          applyActive();
+        });
+
+        listbox.append(li);
+      }
+
+      if (!results.length) {
+        const li = document.createElement('li');
+        li.className = 'px-4 py-2 text-sm text-ink-500';
+        li.textContent = 'No match. Try a language name, ISO code, or country.';
+        listbox.append(li);
+      }
+
+      applyActive();
+    }
+
+    const isOpen = () => !listbox.classList.contains('hidden');
+
+    function open() {
+      listbox.classList.remove('hidden');
+      search.setAttribute('aria-expanded', 'true');
+      chevron.classList.add('rotate-180');
+    }
+
+    function close() {
+      listbox.classList.add('hidden');
+      search.setAttribute('aria-expanded', 'false');
+      chevron.classList.remove('rotate-180');
+    }
+
+    function add(lang) {
+      if (chosen.size >= MAX_SELECTED || chosen.has(lang.code)) return;
+      chosen.set(lang.code, lang);
+    }
+
+    function select(item) {
+      if (!item) return;
+      if (item.kind === 'country') {
+        for (const lang of remaining(item)) add(lang);
+      } else {
+        add(item);
+      }
+
+      renderChips();
+      search.value = '';
+      renderOptions();
+      open();
+    }
+
+    function deselect(lang) {
+      chosen.delete(lang.code);
+      renderChips();
+      renderOptions();
+    }
+
+    search.addEventListener('input', () => {
+      renderOptions();
+      open();
+    });
+
+    search.addEventListener('focus', () => {
+      renderOptions();
+      open();
+    });
+
+    search.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (!isOpen()) {
+          renderOptions();
+          open();
+        }
+        const children = [...listbox.children].filter((li) => li.getAttribute('role') === 'option');
+        if (!children.length) return;
+        const current = children.findIndex((li) => li.classList.contains(...ACTIVE));
+        const step = e.key === 'ArrowDown' ? 1 : -1;
+        const next = (current + step + children.length) % children.length;
+        children.forEach((li) => li.classList.remove(...ACTIVE));
+        children[next].classList.add(...ACTIVE);
+        children[next].scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'Enter') {
+        if (isOpen()) {
+          e.preventDefault();
+          const active = [...listbox.children].find((li) => li.classList.contains(...ACTIVE));
+          if (active) active.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+        }
+      } else if (e.key === 'Backspace' && !search.value && chosen.size) {
+        e.preventDefault();
+        deselect([...chosen.values()].pop());
+      } else if (e.key === 'Escape' || e.key === 'Tab') {
+        close();
+      }
+    });
+
+    search.addEventListener('blur', () => {
+      window.setTimeout(() => {
+        const typed = normalize(search.value);
+        if (!typed) return;
+        const exact = LANGUAGES.find((l, i) => haystack[i] === typed || l.code === typed);
+        if (exact) select(exact);
+        search.value = '';
+      }, 120);
+    });
+
+    clearAll.addEventListener('click', () => {
+      chosen.clear();
+      renderChips();
+      renderOptions();
+      search.focus();
+    });
+
+    field.addEventListener('mousedown', (e) => {
+      if (e.target === field || e.target === chipList) search.focus();
+    });
+
+    toggle.addEventListener('click', () => {
+      if (isOpen()) close();
+      else search.focus();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!combo.contains(e.target)) close();
+    });
+
+    renderChips();
+  }
+</script>

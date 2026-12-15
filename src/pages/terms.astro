@@ -1,0 +1,125 @@
+---
+import Base from '../layouts/Base.astro';
+import Navigation from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
+
+const sections = [
+  {
+    title: 'Licence scope',
+    items: [
+      'AfriSpeech grants a non-transferable, non-exclusive right to use the applicable AfriSpeech model and default voices under the licence selected at the time of application.',
+      'The Non-Commercial Licence permits research, education, public-interest, community and other non-commercial use.',
+      'The Standard Licence permits commercial use for specific projects, products and integrations. It does not permit commercialising the model by selling or reselling model inference as an API or hosted inference service.',
+      'The Trial Licence permits approved startups to use the model for commercial projects for the approved licence period only. It does not permit API inference resale.',
+      'The API Hosting Licence permits commercial hosting of the model as an API or inference service.',
+    ],
+  },
+  {
+    title: 'Acceptable use',
+    items: [
+      'You agree not to use AfriSpeech models, voices, datasets or outputs for unlawful, fraudulent, deceptive or infringing purposes.',
+      'You agree not to use the models to create or distribute unlawful, defamatory, harassing, hateful, abusive, privacy-invasive or otherwise harmful content.',
+      'You are responsible for complying with all applicable laws and regulations in your jurisdiction, including privacy, data protection, child safety, consumer protection and intellectual property laws.',
+      'You are responsible for the legality and accuracy of input data, prompts, voices and outputs produced through your use of the models.',
+      'You must not misrepresent AfriSpeech models as your own models or as being endorsed by AfriSpeech.',
+    ],
+  },
+  {
+    title: 'Intellectual property',
+    items: [
+      'AfriSpeech and its licensors retain all rights, title and interest in the models, voices, software and datasets.',
+      'These terms do not grant you any right to use AfriSpeech trademarks, logos or branding except as reasonably necessary to identify the models.',
+      'The API Hosting Licence does not transfer ownership of the model; it grants a commercial hosting right.',
+    ],
+  },
+  {
+    title: 'Fees and trials',
+    items: [
+      'Commercial Licence and API Hosting Licence fees are stated on the Licensing page and are payable for the licence period selected.',
+      'Trial Licences are issued only after review and approval and are limited to the approved start and end dates.',
+      'Unless otherwise agreed in writing, fees are non-refundable once a licence term has started.',
+      'You are responsible for any taxes, duties or charges applicable to your licence.',
+    ],
+  },
+  {
+    title: 'Disclaimers and liability',
+    items: [
+      'AfriSpeech models and outputs are provided "as is" and "as available", without warranties of any kind, whether express, implied, statutory or otherwise.',
+      'AfriSpeech does not warrant that the models will be uninterrupted, error-free, suitable for a particular purpose or that outputs will be accurate, complete or fit for commercial deployment.',
+      'To the maximum extent permitted by law, AfriSpeech is not liable for any indirect, incidental, special, consequential, exemplary or punitive damages, or for loss of profits, revenue, data, business or goodwill, arising out of or related to the use of the models.',
+      'Nothing in these terms limits liability that cannot be limited under applicable law.',
+    ],
+  },
+  {
+    title: 'Term and termination',
+    items: [
+      'These terms apply from the start of your licence until the licence ends or is terminated.',
+      'AfriSpeech may suspend or terminate a licence if the licensee materially breaches these terms or uses the models beyond the approved licence scope.',
+      'Upon termination, the licensee must stop using the models unless a replacement licence is granted.',
+    ],
+  },
+  {
+    title: 'Governing law',
+    items: [
+      'These terms are governed by the laws of Malawi, without regard to its conflict-of-laws principles.',
+      'Questions about licensing or these terms can be sent to michseth@afrispeech.org.',
+    ],
+  },
+];
+---
+
+<Base
+  title="Model Terms of Use"
+  description="AfriSpeech model licensing terms of use: licence scope, acceptable use, disclaimers, liability and trial licence conditions."
+>
+  <Navigation slot="nav" />
+
+  <section class="bg-white border-b border-neutral-200 pt-20 pb-14 sm:pt-24 sm:pb-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-4">Terms</p>
+      <h1 class="max-w-3xl text-3xl sm:text-4xl font-bold text-forest-800 tracking-tight leading-tight mb-4">
+        Model Terms of Use
+      </h1>
+      <p class="max-w-2xl text-lg text-ink-500 leading-relaxed">
+        These terms apply to all AfriSpeech model licences, including Non-Commercial, Standard,
+        Trial and API Hosting licences.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-neutral-50 py-14 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      {sections.map(section => (
+        <article class="rounded-md border border-neutral-200 bg-white p-6">
+          <h2 class="text-xl font-bold text-forest-800 mb-4">{section.title}</h2>
+          <ul class="space-y-3 text-sm text-ink-600">
+            {section.items.map(item => (
+              <li class="flex gap-3">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-forest-500"></span>
+                <span class="leading-relaxed">{item}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-forest-900 text-white py-14 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl font-bold mb-3">Need a signed licence agreement?</h2>
+      <p class="max-w-2xl text-white/80 leading-relaxed mb-6">
+        For Standard, Trial or API Hosting licences, we can provide the applicable licence agreement
+        and invoice before activation.
+      </p>
+      <a
+        href="mailto:michseth@afrispeech.org"
+        class="inline-flex items-center px-5 py-2.5 rounded-full bg-white text-forest-800 text-sm font-semibold hover:bg-forest-50 transition-colors"
+      >
+        michseth@afrispeech.org
+      </a>
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+</Base>

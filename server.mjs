@@ -8,6 +8,16 @@ import joinCommunityHandler from './netlify/functions/join-community.mjs';
 import { getTrafficData, runTrafficSnapshot, startTrafficScheduler } from './src/lib/traffic-service.mjs';
 import { getHfStats, startHfScheduler } from './src/lib/hf-service.mjs';
 import { recordFeedback, getFeedbackLeaderboard } from './src/lib/demo-feedback.mjs';
+import {
+  createTrialApplication,
+  listApplications,
+  approveTrialApplication,
+  rejectTrialApplication,
+  isAdminAuthorized,
+  requestAdminLogin,
+  verifyAdminLogin,
+  safeApplication,
+} from './src/lib/trial-licenses.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -183,18 +193,363 @@ app.get('/api/hf-stats', async (req, res) => {
   }
 });
 
-// API: Manual trigger for traffic snapshot (optional token check)
-app.post(['/api/traffic-snapshot', '/.netlify/functions/traffic-snapshot'], async (req, res) => {
-  const secret = process.env.CRON_SECRET;
-  if (secret) {
-    const auth = req.headers.authorization;
-    if (auth !== `Bearer ${secret}`) {
-      return res.status(401).json({ ok: false, error: 'Unauthorized' });
+// API: Trial commercial licence applications
+app.post(['/api/trial-license', '/.netlify/functions/trial-license'], async (req, res) => {
+  try {
+    const application = await createTrialApplication(req.body || {});
+    return res.status(201).json({
+      ok: true,
+      message: 'Trial licence application submitted. You will receive an email after review.',
+      id: application.id,
+      status: application.status,
+    });
+  } catch (err) {
+    return res.status(400).json({ ok: false, error: err.message || 'Could not submit application.' });
+  }
+});
+
+app.post('/api/admin/trial-licenses/login/request', async (req, res) => {
+  try {
+    const result = await requestAdminLogin();
+    return res.json({ ok: true, message: 'Login code sent.', email: result.email });
+  } catch (err) {
+    return res.status(400).json({ ok: false, error: err.message || 'Could not send login code.' });
+  }
+});
+
+app.post('/api/admin/trial-licenses/login/verify', (req, res) => {
+  try {
+    const session = verifyAdminLogin(req.body?.code);
+    const isSecure = req.secure || req.headers['x-forwarded-proto'] === 'https';
+    res.cookie(session.cookie, session.token, {
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: isSecure,
+      maxAge: 12 * 60 * 60 * 1000,
+    });
+    return res.json({ ok: true, message: 'Logged in.', expiresAt: session.expiresAt });
+  } catch (err) {
+    return res.status(400).json({ ok: false, error: err.message || 'Could not verify login code.' });
+  }
+});
+
+app.post('/api/admin/trial-licenses/logout', (req, res) => {
+  res.clearCookie('afrispeech_admin_session');
+  return res.json({ ok: true, message: 'Logged out.' });
+});
+
+app.use('/api/admin/trial-licenses', (req, res, next) => {
+  if (isAdminAuthorized(req)) return next();
+  return res.status(401).json({ error: 'Unauthorized' });
+});
+
+app.get('/api/admin/trial-licenses', async (req, res) => {
+  try {
+    const applications = await listApplications();
+    return res.json({ applications: applications.map(safeApplication) });
+  } catch (err) {
+    return res.status(500).json({ error: 'Could not load trial licence applications.' });
+  }
+});
+
+app.post('/api/admin/trial-licenses/:id/approve', async (req, res) => {
+  try {
+    const application = await approveTrialApplication(req.params.id);
+    return res.json({
+      ok: true,
+      application: safeApplication(application),
+      emailSent: application.approvalEmailSent,
+    });
+  } catch (err) {
+    return res.status(400).json({ ok: false, error: err.message || 'Could not approve application.' });
+  }
+});
+
+app.post('/api/admin/trial-licenses/:id/reject', async (req, res) => {
+  try {
+    const application = await rejectTrialApplication(req.params.id);
+    return res.json({ ok: true, application: safeApplication(application) });
+  } catch (err) {
+    return res.status(400).json({ ok: false, error: err.message || 'Could not reject application.' });
+  }
+});
+
+app.get('/admin/trial-licenses', (req, res) => {
+  res.type('html').send(`<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AfriSpeech Trial Licenses</title>
+  <style>
+    body { font-family: Inter, system-ui, sans-serif; background:#fafafa; color:#101813; margin:0; }
+    header, main { max-width: 1100px; margin: auto; padding: 24px; }
+    h1 { color:#1B4332; }
+    .card { background:#fff; border:1px solid #E4E4E7; border-radius:10px; padding:18px; margin-bottom:14px; }
+    .row { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .muted { color:#525D56; font-size:14px; }
+    input { width:180px; padding:8px 10px; border:1px solid #D4DAD6; border-radius:8px; }
+    button { border:0; border-radius:999px; padding:8px 14px; font-weight:600; cursor:pointer; }
+    button:disabled { opacity:.6; cursor:not-allowed; }
+    .primary { background:#1B4332; color:white; }
+    .secondary { background:#eee; color:#333; }
+    .status { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:#2D6A4F; }
+    .error { color:#a3271d; font-size:14px; margin-top:8px; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Trial Licence Applications</h1>
+  <p class="muted">Approve or reject startup trial licence applications.</p>
+</header>
+<main id="app"><p class="muted">Loading…</p></main>
+<script>
+  const app = document.getElementById('app');
+  let applications = [];
+
+  async function requestCode() {
+    const button = document.getElementById('request-code');
+    const message = document.getElementById('login-message');
+    const error = document.getElementById('login-error');
+    button.disabled = true;
+    message.textContent = 'Sending code…';
+    error.textContent = '';
+    try {
+      const res = await fetch('/api/admin/trial-licenses/login/request', { method: 'POST' });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Could not send code.');
+      message.textContent = 'Code sent to the admin email. Enter it below.';
+      document.getElementById('code-entry').classList.remove('hidden');
+    } catch (err) {
+      error.textContent = err.message;
+    } finally {
+      button.disabled = false;
     }
   }
 
-  const result = await runTrafficSnapshot();
-  res.status(result.ok ? 200 : 500).json(result);
+  async function verifyCode() {
+    const code = document.getElementById('otp-input').value.trim();
+    const message = document.getElementById('login-message');
+    const error = document.getElementById('login-error');
+    if (!/^\d{6}$/.test(code)) {
+      error.textContent = 'Enter the 6-digit code from your email.';
+      return;
+    }
+
+    try {
+      const res = await fetch('/api/admin/trial-licenses/login/verify', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ code }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Could not verify code.');
+      await loadApplications();
+    } catch (err) {
+      error.textContent = err.message;
+    }
+  }
+
+  function renderLogin() {
+    app.replaceChildren();
+
+    const section = document.createElement('section');
+    section.className = 'card';
+
+    const heading = document.createElement('h2');
+    heading.textContent = 'Admin login';
+    section.append(heading);
+
+    const description = document.createElement('p');
+    description.className = 'muted';
+    description.textContent = 'Use the one-time code sent to michseth@afrispeech.org.';
+    section.append(description);
+
+    const requestRow = document.createElement('div');
+    requestRow.className = 'row';
+    requestRow.style.alignItems = 'center';
+    requestRow.style.margin = '14px 0';
+
+    const requestButton = document.createElement('button');
+    requestButton.id = 'request-code';
+    requestButton.className = 'primary';
+    requestButton.type = 'button';
+    requestButton.textContent = 'Send login code';
+
+    const loginMessage = document.createElement('span');
+    loginMessage.id = 'login-message';
+    loginMessage.className = 'muted';
+
+    requestRow.append(requestButton, loginMessage);
+    section.append(requestRow);
+
+    const codeRow = document.createElement('div');
+    codeRow.id = 'code-entry';
+    codeRow.className = 'row hidden';
+    codeRow.style.alignItems = 'center';
+    codeRow.style.margin = '14px 0';
+
+    const otpInput = document.createElement('input');
+    otpInput.id = 'otp-input';
+    otpInput.type = 'text';
+    otpInput.placeholder = '6-digit code';
+    otpInput.inputMode = 'numeric';
+    otpInput.autocomplete = 'one-time-code';
+
+    const verifyButton = document.createElement('button');
+    verifyButton.className = 'primary';
+    verifyButton.type = 'button';
+    verifyButton.textContent = 'Verify code';
+    verifyButton.addEventListener('click', verifyCode);
+
+    codeRow.append(otpInput, verifyButton);
+    section.append(codeRow);
+
+    const loginError = document.createElement('div');
+    loginError.id = 'login-error';
+    loginError.className = 'error';
+    section.append(loginError);
+
+    app.append(section);
+
+    requestButton.addEventListener('click', requestCode);
+    otpInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') verifyCode();
+    });
+  }
+
+  function renderApplications() {
+    app.replaceChildren();
+
+    if (!applications.length) {
+      const empty = document.createElement('p');
+      empty.className = 'muted';
+      empty.textContent = 'No trial licence applications yet.';
+      app.append(empty);
+      return;
+    }
+
+    applications.forEach((a) => {
+      const card = document.createElement('div');
+      card.className = 'card';
+
+      const topRow = document.createElement('div');
+      topRow.className = 'row';
+
+      const titleBlock = document.createElement('div');
+      const status = document.createElement('div');
+      status.className = 'status';
+      status.textContent = a.status;
+      const name = document.createElement('h2');
+      name.textContent = a.organization;
+      titleBlock.append(status, name);
+
+      const dates = document.createElement('div');
+      dates.className = 'muted';
+      dates.textContent = a.requestedFrom + ' to ' + a.requestedTo;
+
+      topRow.append(titleBlock, dates);
+      card.append(topRow);
+
+      const requester = document.createElement('p');
+      requester.className = 'muted';
+      const requesterStrong = document.createElement('strong');
+      requesterStrong.textContent = 'Requester: ';
+      requester.append(requesterStrong, document.createTextNode(a.requesterName + ' (' + a.position + '), ' + a.country + ' — ' + a.email));
+      card.append(requester);
+
+      const useCase = document.createElement('p');
+      const useCaseStrong = document.createElement('strong');
+      useCaseStrong.textContent = 'Use case: ';
+      useCase.append(useCaseStrong, document.createTextNode(a.useCase));
+      card.append(useCase);
+
+      const languages = document.createElement('p');
+      languages.className = 'muted';
+      const languagesStrong = document.createElement('strong');
+      languagesStrong.textContent = 'Languages: ';
+      languages.append(languagesStrong, document.createTextNode(a.languageNames.join(', ')));
+      card.append(languages);
+
+      if (a.status === 'approved' && a.licenseFrom) {
+        const approved = document.createElement('p');
+        approved.className = 'muted';
+        const approvedStrong = document.createElement('strong');
+        approvedStrong.textContent = 'Approved licence: ';
+        approved.append(approvedStrong, document.createTextNode(a.licenseFrom + ' to ' + a.licenseTo));
+        card.append(approved);
+      }
+
+      const actionRow = document.createElement('div');
+      actionRow.className = 'row';
+      actionRow.style.marginTop = '10px';
+      actionRow.style.alignItems = 'center';
+
+      const note = document.createElement('div');
+      if (a.status === 'approved') {
+        note.textContent = a.approvalEmailSent ? 'Approval email sent' : 'Approved, email failed';
+      } else {
+        note.textContent = 'Pending review';
+      }
+
+      const actions = document.createElement('div');
+      if (a.status === 'pending') {
+        const approveButton = document.createElement('button');
+        approveButton.className = 'primary';
+        approveButton.type = 'button';
+        approveButton.textContent = 'Approve & email';
+        approveButton.dataset.id = a.id;
+        approveButton.addEventListener('click', (event) => window.approveApplication(event));
+
+        const rejectButton = document.createElement('button');
+        rejectButton.className = 'secondary';
+        rejectButton.type = 'button';
+        rejectButton.textContent = 'Reject';
+        rejectButton.dataset.id = a.id;
+        rejectButton.addEventListener('click', (event) => window.rejectApplication(event));
+
+        actions.append(approveButton, rejectButton);
+      }
+
+      actionRow.append(note, actions);
+      card.append(actionRow);
+      app.append(card);
+    });
+  }
+
+  async function loadApplications() {
+    const res = await fetch('/api/admin/trial-licenses', { credentials: 'include' });
+    if (res.status === 401) {
+      renderLogin();
+      return;
+    }
+
+    const data = await res.json();
+    applications = data.applications || [];
+    renderApplications();
+  }
+
+  window.approveApplication = async (event) => {
+    const id = event.target.dataset.id;
+    event.target.disabled = true;
+    const res = await fetch('/api/admin/trial-licenses/' + id + '/approve', { method: 'POST', credentials: 'include' });
+    const data = await res.json();
+    if (!res.ok) alert(data.error || 'Approval failed.');
+    await loadApplications();
+  };
+
+  window.rejectApplication = async (event) => {
+    const id = event.target.dataset.id;
+    event.target.disabled = true;
+    await fetch('/api/admin/trial-licenses/' + id + '/reject', { method: 'POST', credentials: 'include' });
+    await loadApplications();
+  };
+
+  loadApplications();
+</script>
+</body>
+</html>`);
 });
 
 // Static assets with custom caching headers

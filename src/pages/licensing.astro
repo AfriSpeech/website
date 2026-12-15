@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
+import LanguagePicker from '../components/LanguagePicker.astro';
 
 const plans = [
   {
@@ -17,6 +18,23 @@ const plans = [
     ],
     audience: 'Best for academic, non-profit, public-sector and community teams.',
     cta: 'Request non-commercial license',
+    ctaHref: 'mailto:michseth@afrispeech.org',
+  },
+  {
+    title: 'Trial Licence',
+    price: 'Free',
+    cadence: 'for approved startups, up to one year',
+    summary: 'Commercial project use for startups that want to evaluate Africa-TTS before buying a Standard Licence.',
+    includes: [
+      'Commercial project use for approved startups',
+      'Use in your organization’s specific projects and prototypes',
+      'Licence dates are approved after review',
+      'Not for use as an API inference resale service',
+      'Community support',
+    ],
+    audience: 'Best for early-stage teams evaluating African-language speech for a product.',
+    cta: 'Apply for a Trial Licence',
+    ctaHref: '#trial-application',
   },
   {
     title: 'Standard License',
@@ -31,6 +49,7 @@ const plans = [
     ],
     audience: 'Best for teams building African-language speech into a specific product.',
     cta: 'Request standard license',
+    ctaHref: 'mailto:michseth@afrispeech.org',
   },
   {
     title: 'API Hosting License',
@@ -45,13 +64,14 @@ const plans = [
     ],
     audience: 'Best for platforms that plan to sell or serve API inference.',
     cta: 'Request hosting license',
+    ctaHref: 'mailto:michseth@afrispeech.org',
   },
 ];
 ---
 
 <Base
   title="Licensing"
-  description="License Africa-TTS for non-commercial, commercial or API hosting use. Licensing fees support AfriSpeech's non-profit African AI research."
+  description="License Africa-TTS for non-commercial, commercial trial, commercial project or API hosting use. Licensing fees support AfriSpeech's non-profit African AI research."
 >
   <Navigation slot="nav" />
 
@@ -73,7 +93,7 @@ const plans = [
       <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-2">Packages</p>
       <h2 class="text-2xl font-bold text-forest-800 mb-8">Choose the right license</h2>
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
         {plans.map(plan => (
           <article class="flex h-full flex-col rounded-md border border-neutral-200 bg-white p-6 shadow-card">
             <h3 class="text-xl font-bold text-forest-800 mb-2">{plan.title}</h3>
@@ -96,7 +116,7 @@ const plans = [
             <p class="mt-auto mb-5 text-xs font-medium text-ink-500">{plan.audience}</p>
 
             <a
-              href="mailto:michseth@afrispeech.org"
+              href={plan.ctaHref}
               class="inline-flex items-center justify-center rounded-full bg-forest-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-forest-900"
             >
               {plan.cta}
@@ -108,8 +128,8 @@ const plans = [
       <div class="mt-8 rounded-md border border-forest-700/20 bg-forest-50 p-5">
         <h3 class="text-base font-bold text-forest-800 mb-2">Commercial use vs. API resale</h3>
         <p class="text-sm leading-relaxed text-ink-600">
-          The Standard License allows commercial use for specific projects, products and
-          integrations. It does not allow commercializing the model by reselling API inference as a
+          The Trial and Standard Licenses allow commercial use for specific projects, products and
+          integrations. They do not permit commercializing the model by reselling API inference as a
           standalone service. If you plan to host Africa-TTS and serve inference to customers as an
           API, choose the API Hosting License.
         </p>
@@ -117,7 +137,84 @@ const plans = [
     </div>
   </section>
 
-  <section class="bg-white border-b border-neutral-200 py-14 sm:py-16">
+  <section id="trial-application" class="bg-white border-b border-neutral-200 py-14 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-2">Trial Licence</p>
+        <h2 class="text-2xl font-bold text-forest-800 mb-3">Apply for a commercial trial licence</h2>
+        <p class="text-ink-600 leading-relaxed">
+          Startups can apply for commercial project use for up to one year. The trial licence is not
+          for API inference resale. Approved applicants receive an email confirmation with the exact
+          licence period.
+        </p>
+      </div>
+
+      <form id="trial-license-form" class="mt-8 max-w-3xl rounded-md border border-neutral-200 bg-neutral-50 p-6 shadow-card" novalidate>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label for="organization" class="block text-sm font-semibold text-forest-800 mb-2">Organisation</label>
+            <input id="organization" name="organization" type="text" required class="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm text-ink-700 focus:border-forest-600 focus:ring-2 focus:ring-forest-100" />
+          </div>
+
+          <div>
+            <label for="country" class="block text-sm font-semibold text-forest-800 mb-2">Country</label>
+            <input id="country" name="country" type="text" required class="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm text-ink-700 focus:border-forest-600 focus:ring-2 focus:ring-forest-100" />
+          </div>
+
+          <div>
+            <label for="requesterName" class="block text-sm font-semibold text-forest-800 mb-2">Full name</label>
+            <input id="requesterName" name="requesterName" type="text" required class="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm text-ink-700 focus:border-forest-600 focus:ring-2 focus:ring-forest-100" />
+          </div>
+
+          <div>
+            <label for="position" class="block text-sm font-semibold text-forest-800 mb-2">Position</label>
+            <input id="position" name="position" type="text" required class="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm text-ink-700 focus:border-forest-600 focus:ring-2 focus:ring-forest-100" />
+          </div>
+
+          <div>
+            <label for="email" class="block text-sm font-semibold text-forest-800 mb-2">Work email</label>
+            <input id="email" name="email" type="email" required class="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm text-ink-700 focus:border-forest-600 focus:ring-2 focus:ring-forest-100" />
+          </div>
+
+          <div>
+            <label for="requestedFrom" class="block text-sm font-semibold text-forest-800 mb-2">Licence start date</label>
+            <input id="requestedFrom" name="requestedFrom" type="date" required class="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm text-ink-700 focus:border-forest-600 focus:ring-2 focus:ring-forest-100" />
+          </div>
+
+          <div>
+            <label for="requestedTo" class="block text-sm font-semibold text-forest-800 mb-2">Licence end date</label>
+            <input id="requestedTo" name="requestedTo" type="date" required class="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm text-ink-700 focus:border-forest-600 focus:ring-2 focus:ring-forest-100" />
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <label for="useCase" class="block text-sm font-semibold text-forest-800 mb-2">What will you use the model for?</label>
+          <textarea id="useCase" name="useCase" rows="4" required class="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm text-ink-700 focus:border-forest-600 focus:ring-2 focus:ring-forest-100"></textarea>
+        </div>
+
+        <div class="mt-6">
+          <span class="block text-sm font-semibold text-forest-800 mb-2">Languages</span>
+          <LanguagePicker />
+        </div>
+
+        <div class="mt-6 flex items-start gap-3">
+          <input id="termsAccepted" name="termsAccepted" type="checkbox" required class="mt-1 h-4 w-4 rounded border-neutral-300 text-forest-700 focus:ring-forest-500" />
+          <label for="termsAccepted" class="text-sm text-ink-600">
+            I agree to the <a href="/terms" class="font-semibold text-forest-700 underline underline-offset-4">Model Terms of Use</a>, including the trial licence scope, acceptable use rules and liability terms.
+          </label>
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <button type="submit" class="inline-flex items-center rounded-full bg-forest-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-forest-900 disabled:opacity-60">
+            Submit trial licence application
+          </button>
+          <span id="trial-license-status" class="text-sm text-ink-500" aria-live="polite"></span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="bg-neutral-50 border-b border-neutral-200 py-14 sm:py-16">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-2">Licensing in context</p>
       <h2 class="text-2xl font-bold text-forest-800 mb-6">Licensing supports African AI research</h2>
@@ -126,6 +223,9 @@ const plans = [
         research, maintain and update Africa-TTS, expand high-quality African language data, and
         keep tools available for public, educational and community benefit. Licensing helps us remain
         committed to open, responsible African-language AI that others can build on.
+      </p>
+      <p class="max-w-3xl text-sm text-ink-500 leading-relaxed mt-4">
+        These licences are subject to the <a href="/terms" class="font-semibold text-forest-700 underline underline-offset-4">Model Terms of Use</a>.
       </p>
     </div>
   </section>
@@ -148,3 +248,46 @@ const plans = [
 
   <Footer slot="footer" />
 </Base>
+
+<script>
+  const trialForm = document.querySelector('#trial-license-form');
+  const trialStatus = document.querySelector('#trial-license-status');
+
+  trialForm?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    trialStatus.textContent = 'Submitting…';
+    trialStatus.classList.remove('text-red-600');
+
+    const payload = {
+      organization: document.querySelector('#organization').value,
+      country: document.querySelector('#country').value,
+      requesterName: document.querySelector('#requesterName').value,
+      position: document.querySelector('#position').value,
+      email: document.querySelector('#email').value,
+      requestedFrom: document.querySelector('#requestedFrom').value,
+      requestedTo: document.querySelector('#requestedTo').value,
+      useCase: document.querySelector('#useCase').value,
+      languageCodes: document.querySelector('#trial-language-codes').value.split(',').filter(Boolean),
+      termsAccepted: document.querySelector('#termsAccepted').checked,
+    };
+
+    try {
+      const response = await fetch('/api/trial-license', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Could not submit your application.');
+      }
+
+      trialStatus.textContent = data.message || 'Trial licence application submitted.';
+      trialForm.reset();
+    } catch (error) {
+      trialStatus.textContent = error.message || 'Could not submit your application.';
+      trialStatus.classList.add('text-red-600');
+    }
+  });
+</script>

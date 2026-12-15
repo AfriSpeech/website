@@ -1,0 +1,463 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import crypto from 'node:crypto';
+
+import { findLanguage, countryNamesFor } from '../data/languages.js';
+
+const DATA_DIR = process.env.DATA_DIR || path.join(process.cwd(), 'data');
+const TRIAL_DIR = path.join(DATA_DIR, 'trial-licenses');
+const TRIAL_FILE = path.join(TRIAL_DIR, 'applications.json');
+const MAX_LANGUAGES = 600;
+const MAX_DURATION_DAYS = 366;
+
+function emptyState() {
+  return { applications: [] };
+}
+
+let state = emptyState();
+let loaded = false;
+let writeQueue = Promise.resolve();
+
+const ADMIN_EMAIL = process.env.TRIAL_LICENSE_ADMIN_EMAIL || 'michseth@afrispeech.org';
+const ADMIN_COOKIE = 'afrispeech_admin_session';
+const OTP_TTL_MS = 10 * 60 * 1000;
+const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
+const OTP_RESEND_SECONDS = 30;
+
+let otp = null;
+const sessions = new Set();
+
+function parseCookies(header = '') {
+  return String(header || '')
+    .split(';')
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .reduce((acc, part) => {
+      const index = part.indexOf('=');
+      if (index > 0) acc[part.slice(0, index)] = decodeURIComponent(part.slice(index + 1));
+      return acc;
+    }, {});
+}
+
+function addSessionExpiry(token) {
+  const expiresAt = Date.now() + SESSION_TTL_MS;
+  sessions.set(token, expiresAt);
+}
+
+function cleanSessions() {
+  const now = Date.now();
+  for (const [token, expiresAt] of sessions.entries()) {
+    if (expiresAt <= now) sessions.delete(token);
+  }
+}
+
+async function sendBrevoEmail({ to, subject, htmlContent }) {
+  const key = process.env.BREVO_API_KEY || process.env.BRVO_API_KEY;
+  if (!key) {
+    console.error('[trial-license] Brevo email credentials are not configured.');
+    return false;
+  }
+
+  try {
+    const response = await fetch('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST',
+      headers: {
+        'api-key': key,
+        'content-type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        sender: {
+          email: process.env.BREVO_FROM_EMAIL || 'community@afrispeech.org',
+          name: 'AfriSpeech',
+        },
+        to,
+        subject,
+        htmlContent,
+      }),
+    });
+
+    if (!response.ok) {
+      const detail = await response.text().catch(() => '');
+      console.error('[trial-license] Brevo email failed', response.status, detail.slice(0, 500));
+      return false;
+    }
+
+    return true;
+  } catch (error) {
+    console.error('[trial-license] Brevo email request failed:', error.message);
+    return false;
+  }
+}
+
+export async function requestAdminLogin() {
+  const now = Date.now();
+
+  if (otp && otp.expiresAt > now && (now - otp.sentAt) / 1000 < OTP_RESEND_SECONDS) {
+    throw new Error(`Please wait ${OTP_RESEND_SECONDS} seconds before requesting another code.`);
+  }
+
+  const code = String(crypto.randomInt(0, 1000000)).padStart(6, '0');
+  otp = {
+    code,
+    expiresAt: now + OTP_TTL_MS,
+    attempts: 0,
+    sentAt: now,
+  };
+
+  const sent = await sendBrevoEmail({
+    to: [{ email: ADMIN_EMAIL }],
+    subject: 'Your AfriSpeech trial licence dashboard code',
+    htmlContent:
+      `<p>Use this one-time code to log in to the AfriSpeech trial licence dashboard:</p>` +
+      `<p style="font-size:20px;font-weight:700;letter-spacing:2px">${escapeHtml(otp.code)}</p>` +
+      `<p>The code expires in 10 minutes. If you did not request it, ignore this email.</p>`,
+  });
+
+  if (!sent) {
+    otp = null;
+    throw new Error('Could not send the login code. Please try again.');
+  }
+
+  return { ok: true, email: ADMIN_EMAIL };
+}
+
+export function verifyAdminLogin(code) {
+  cleanSessions();
+
+  const attempted = String(code || '').trim();
+  if (!otp || otp.expiresAt <= Date.now()) {
+    throw new Error('The login code has expired. Request a new code.');
+  }
+
+  otp.attempts += 1;
+  if (otp.attempts > 5) {
+    otp = null;
+    throw new Error('Too many incorrect code attempts. Request a new code.');
+  }
+
+  if (attempted.length !== 6 || !/^\d{6}$/.test(attempted) || !safeEqual(attempted, otp.code)) {
+    throw new Error('The login code is incorrect.');
+  }
+
+  const token = crypto.randomBytes(32).toString('hex');
+  addSessionExpiry(token);
+  otp = null;
+
+  return { token, expiresAt: Date.now() + SESSION_TTL_MS, cookie: ADMIN_COOKIE };
+}
+
+export function revokeAdminSession(req) {
+  const { cookie } = req.headers || {};
+  const token = parseCookies(cookie)[ADMIN_COOKIE];
+  if (token) sessions.delete(token);
+}
+
+export function isAdminAuthorized(req) {
+  cleanSessions();
+
+  const headerToken = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
+  const cookieToken = parseCookies(req.headers.cookie)[ADMIN_COOKIE];
+
+  return [headerToken, cookieToken].some((token) => token && sessions.has(token));
+}
+
+function normalize(value, max = 2000) {
+  return String(value || '').trim().slice(0, max);
+}
+
+function normalizeEmail(value) {
+  return normalize(value, 254).toLowerCase();
+}
+
+function isEmail(value) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
+function isValidDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
+function dayDiff(fromDate, toDate) {
+  const from = new Date(`${fromDate}T00:00:00Z`);
+  const to = new Date(`${toDate}T00:00:00Z`);
+  return Math.round((to.getTime() - from.getTime()) / 86400000);
+}
+
+function safeEqual(a, b) {
+  const left = Buffer.from(String(a));
+  const right = Buffer.from(String(b));
+  if (left.length !== right.length) return false;
+  return crypto.timingSafeEqual(left, right);
+}
+
+export async function loadApplications() {
+  if (loaded) return state;
+
+  let raw;
+  try {
+    raw = await fs.readFile(TRIAL_FILE, 'utf-8');
+  } catch {
+    state = emptyState();
+    loaded = true;
+    return state;
+  }
+
+  try {
+    const parsed = JSON.parse(raw);
+    state = { applications: Array.isArray(parsed.applications) ? parsed.applications : [] };
+  } catch {
+    state = emptyState();
+  }
+
+  loaded = true;
+  return state;
+}
+
+function queueWrite(job) {
+  writeQueue = writeQueue.then(job).catch((error) => {
+    console.error('[trial-license] save failed:', error);
+  });
+  return writeQueue;
+}
+
+async function save() {
+  await fs.mkdir(TRIAL_DIR, { recursive: true });
+  await fs.writeFile(TRIAL_FILE, JSON.stringify(state, null, 2), 'utf-8');
+}
+
+function parseLanguages(value) {
+  const values = Array.isArray(value) ? value : String(value || '').split(',');
+  const seen = new Set();
+  const out = [];
+
+  for (const code of values.slice(0, MAX_LANGUAGES + 50)) {
+    const lang = findLanguage(code);
+    if (!lang || seen.has(lang.code)) continue;
+    seen.add(lang.code);
+    out.push(lang);
+    if (out.length >= MAX_LANGUAGES) break;
+  }
+
+  return out;
+}
+
+export async function createTrialApplication(body) {
+  const organization = normalize(body.organization, 200);
+  const useCase = normalize(body.useCase, 2000);
+  const country = normalize(body.country, 80);
+  const requesterName = normalize(body.requesterName, 200);
+  const position = normalize(body.position, 200);
+  const email = normalizeEmail(body.email);
+  const requestedFrom = normalize(body.requestedFrom, 10);
+  const requestedTo = normalize(body.requestedTo, 10);
+  const languages = parseLanguages(body.languageCodes);
+  const termsAccepted = body.termsAccepted === true || body.termsAccepted === 'true' || body.termsAccepted === 'on';
+
+  if (!organization) throw new Error('Please enter your organisation name.');
+  if (!requesterName) throw new Error('Please enter your name.');
+  if (!position) throw new Error('Please enter your position.');
+  if (!isEmail(email)) throw new Error('Please enter a valid work email address.');
+  if (!country) throw new Error('Please enter your country.');
+  if (!useCase) throw new Error('Please tell us what you will use the model for.');
+  if (!requestedFrom || !requestedTo) throw new Error('Please choose the licence period you want.');
+  if (!isValidDate(requestedFrom) || !isValidDate(requestedTo)) throw new Error('Please choose a valid licence period.');
+  if (dayDiff(requestedFrom, requestedTo) < 1) throw new Error('The licence end date must be after the start date.');
+  if (dayDiff(requestedFrom, requestedTo) > MAX_DURATION_DAYS) throw new Error('A trial licence can run for a maximum of one year.');
+  if (!languages.length) throw new Error('Please choose at least one language from the picker.');
+  if (!termsAccepted) throw new Error('You must accept the Model Terms of Use to apply.');
+
+  await loadApplications();
+
+  const application = {
+    id: crypto.randomUUID(),
+    status: 'pending',
+    submittedAt: new Date().toISOString(),
+    organization,
+    useCase,
+    country,
+    requesterName,
+    position,
+    email,
+    requestedFrom,
+    requestedTo,
+    languageCodes: languages.map((l) => l.code),
+    languageNames: languages.map((l) => l.name),
+    spokenIn: spokenIn(languages),
+    termsAccepted: true,
+    termsVersion: '2026-12',
+    approvedAt: null,
+    licenseFrom: null,
+    licenseTo: null,
+    approvalEmailSent: false,
+  };
+
+  state.applications.unshift(application);
+  await queueWrite(save);
+
+  application.adminNotified = await sendAdminApplicationEmail(application);
+  if (application.adminNotified) {
+    state.applications[0] = { ...application };
+    await queueWrite(save);
+  }
+
+  return application;
+}
+
+function spokenIn(languages) {
+  const names = new Set();
+  for (const lang of languages) {
+    for (const country of countryNamesFor(lang).split('; ')) {
+      if (country) names.add(country);
+    }
+  }
+  return [...names].sort().join('; ');
+}
+
+export async function listApplications() {
+  await loadApplications();
+  return [...state.applications].sort((a, b) => {
+    if (a.status !== b.status) return a.status === 'pending' ? -1 : 1;
+    return String(b.submittedAt || '').localeCompare(String(a.submittedAt || ''));
+  });
+}
+
+export async function approveTrialApplication(id) {
+  await loadApplications();
+
+  const application = state.applications.find((item) => item.id === id);
+  if (!application) throw new Error('Application not found.');
+  if (application.status === 'approved') return application;
+
+  const licenseFrom = application.requestedFrom;
+  const licenseTo = application.requestedTo;
+
+  const emailSent = await sendTrialApprovalEmail({
+    ...application,
+    licenseFrom,
+    licenseTo,
+  });
+
+  application.status = 'approved';
+  application.approvedAt = new Date().toISOString();
+  application.licenseFrom = licenseFrom;
+  application.licenseTo = licenseTo;
+  application.approvalEmailSent = emailSent;
+
+  await queueWrite(save);
+  return application;
+}
+
+export async function rejectTrialApplication(id) {
+  await loadApplications();
+  const application = state.applications.find((item) => item.id === id);
+  if (!application) throw new Error('Application not found.');
+  if (application.status === 'approved') return application;
+
+  application.status = 'rejected';
+  application.rejectedAt = new Date().toISOString();
+  await queueWrite(save);
+  return application;
+}
+
+function escapeHtml(value) {
+  const map = {
+    38: String.fromCharCode(38) + String.fromCharCode(97, 109, 112, 59),
+    60: String.fromCharCode(38) + String.fromCharCode(108, 116, 59),
+    62: String.fromCharCode(38) + String.fromCharCode(103, 116, 59),
+    34: String.fromCharCode(38) + String.fromCharCode(113, 117, 111, 116, 59),
+    39: String.fromCharCode(38, 35, 51, 57, 59),
+  };
+  return String(value).replace(/[&<>"\x27]/g, c => map[c.charCodeAt(0)]);
+}
+export async function sendAdminApplicationEmail(application) {
+  return sendBrevoEmail({
+    to: [{ email: ADMIN_EMAIL }],
+    subject: `New trial licence application: ${application.organization}`,
+    htmlContent:
+      `<p>A new trial licence application was submitted.</p>` +
+      `<p><strong>Organization:</strong> ${escapeHtml(application.organization)}</p>` +
+      `<p><strong>Requester:</strong> ${escapeHtml(application.requesterName)} (${escapeHtml(application.position)}), ${escapeHtml(application.country)}</p>` +
+      `<p><strong>Email:</strong> ${escapeHtml(application.email)}</p>` +
+      `<p><strong>Requested period:</strong> ${escapeHtml(application.requestedFrom)} to ${escapeHtml(application.requestedTo)}</p>` +
+      `<p><strong>Use case:</strong> ${escapeHtml(application.useCase)}</p>` +
+      `<p><strong>Languages:</strong> ${escapeHtml(application.languageNames.join(', '))}</p>` +
+      `<p>Review it in the trial licence dashboard: /admin/trial-licenses</p>`,
+  });
+}
+
+export async function sendTrialApprovalEmail(application) {
+  const key = process.env.BREVO_API_KEY || process.env.BRVO_API_KEY;
+  if (!key) {
+    console.error('[trial-license] BREVO_API_KEY not configured');
+    return false;
+  }
+
+  const from = process.env.BREVO_FROM_EMAIL || 'community@afrispeech.org';
+  const fromDate = new Date(`${application.licenseFrom}T00:00:00Z`).toISOString().slice(0, 10);
+  const toDate = new Date(`${application.licenseTo}T00:00:00Z`).toISOString().slice(0, 10);
+
+  const message = {
+    sender: { email: from, name: 'AfriSpeech' },
+    to: [{ email: application.email, name: application.requesterName }],
+    subject: 'Your AfriSpeech Trial Licence has been approved',
+    htmlContent:
+      `<p>Hi ${escapeHtml(application.requesterName)},</p>` +
+      `<p>Your AfriSpeech Trial Licence has been approved.</p>` +
+      `<p><strong>Licence duration:</strong> ${escapeHtml(fromDate)} to ${escapeHtml(toDate)}</p>` +
+      `<p><strong>Licence scope:</strong> commercial project use for ${escapeHtml(application.organization)}. This trial licence does not permit API inference resale.</p>` +
+      `<p><strong>Languages:</strong> ${escapeHtml(application.languageNames.join(', '))}</p>` +
+      `<p>Please keep this email as your licence confirmation. The licence starts on ${escapeHtml(fromDate)} and ends on ${escapeHtml(toDate)}.</p>` +
+      `<p>— The AfriSpeech team</p>`,
+  };
+
+  try {
+    const res = await fetch('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST',
+      headers: {
+        'api-key': key,
+        'content-type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify(message),
+    });
+
+    if (!res.ok) {
+      const detail = await res.text().catch(() => '');
+      console.error('[trial-license] Brevo email failed', res.status, detail.slice(0, 500));
+      return false;
+    }
+
+    return true;
+  } catch (error) {
+    console.error('[trial-license] Brevo email error:', error.message);
+    return false;
+  }
+}
+
+export function safeApplication(application) {
+  return {
+    id: application.id,
+    status: application.status,
+    submittedAt: application.submittedAt,
+    organization: application.organization,
+    useCase: application.useCase,
+    country: application.country,
+    requesterName: application.requesterName,
+    position: application.position,
+    email: application.email,
+    requestedFrom: application.requestedFrom,
+    requestedTo: application.requestedTo,
+    licenseFrom: application.licenseFrom,
+    licenseTo: application.licenseTo,
+    languageCodes: application.languageCodes,
+    languageNames: application.languageNames,
+    spokenIn: application.spokenIn,
+    termsAccepted: application.termsAccepted,
+    approvalEmailSent: application.approvalEmailSent,
+  };
+}
+
+export { isValidDate, dayDiff };
