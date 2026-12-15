@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
 import LanguagePicker from '../components/LanguagePicker.astro';
+import CountryPicker from '../components/CountryPicker.astro';
 
 const plans = [
   {
@@ -141,8 +142,8 @@ const plans = [
           </div>
 
           <div>
-            <label for="country" class="block text-sm font-semibold text-forest-800 mb-2">Country</label>
-            <input id="country" name="country" type="text" required class="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm text-ink-700 focus:border-forest-600 focus:ring-2 focus:ring-forest-100" />
+            <label for="country-search" class="block text-sm font-semibold text-forest-800 mb-2">Country</label>
+            <CountryPicker />
           </div>
 
           <div>
@@ -244,7 +245,7 @@ const plans = [
 
     const payload = {
       organization: document.querySelector('#organization').value,
-      country: document.querySelector('#country').value,
+      country: document.querySelector('#country-code').value,
       requesterName: document.querySelector('#requesterName').value,
       position: document.querySelector('#position').value,
       email: document.querySelector('#email').value,
@@ -269,6 +270,13 @@ const plans = [
 
       trialStatus.textContent = data.message || 'Trial licence application submitted.';
       trialForm.reset();
+      const countrySearch = document.querySelector('#country-search');
+      const countryClear = document.querySelector('#country-clear');
+      if (countrySearch) {
+        countrySearch.value = '';
+        countrySearch.placeholder = 'Search for a country…';
+      }
+      if (countryClear) countryClear.classList.add('hidden');
     } catch (error) {
       trialStatus.textContent = error.message || 'Could not submit your application.';
       trialStatus.classList.add('text-red-600');

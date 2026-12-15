@@ -274,13 +274,13 @@ app.post('/api/admin/trial-licenses/:id/reject', async (req, res) => {
   }
 });
 
-app.get('/admin/trial-licenses', (req, res) => {
+app.get(['/admin', '/admin/'], (req, res) => {
   res.type('html').send(`<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AfriSpeech Trial Licenses</title>
+  <title>AfriSpeech Admin</title>
   <style>
     body { font-family: Inter, system-ui, sans-serif; background:#fafafa; color:#101813; margin:0; }
     header, main { max-width: 1100px; margin: auto; padding: 24px; }
@@ -299,8 +299,8 @@ app.get('/admin/trial-licenses', (req, res) => {
 </head>
 <body>
 <header>
-  <h1>Trial Licence Applications</h1>
-  <p class="muted">Approve or reject startup trial licence applications.</p>
+  <h1>Admin Access</h1>
+  <p class="muted">Enter your login code to continue.</p>
 </header>
 <main id="app"><p class="muted">Loading…</p></main>
 <script>
@@ -551,6 +551,10 @@ app.get('/admin/trial-licenses', (req, res) => {
 </body>
 </html>`);
 });
+app.get('/admin/trial-licenses', (req, res) => {
+  res.redirect(301, '/admin/');
+});
+
 
 // Static assets with custom caching headers
 app.use('/_astro', express.static(path.join(DIST_DIR, '_astro'), {

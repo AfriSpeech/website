@@ -1,0 +1,162 @@
+---
+---
+
+<div class="relative" id="country-combo">
+  <div
+    id="country-field"
+    class="w-full flex items-center gap-2 pl-3 pr-9 py-2 rounded-md border border-neutral-300 bg-white focus-within:border-forest-600 transition-colors"
+  >
+    <input
+      id="country-search"
+      type="text"
+      role="combobox"
+      autocomplete="off"
+      aria-expanded="false"
+      aria-controls="country-listbox"
+      aria-autocomplete="list"
+      placeholder="Search for a country…"
+      class="flex-1 min-w-[12rem] bg-transparent text-sm text-ink-700 placeholder-ink-400 focus:outline-none"
+    />
+    <button
+      type="button"
+      id="country-clear"
+      class="hidden text-ink-400 hover:text-forest-700 transition-colors"
+      aria-label="Clear selected country"
+    >
+      &times;
+    </button>
+  </div>
+  <input type="hidden" id="country-code" name="country" value="" />
+
+  <ul
+    id="country-listbox"
+    role="listbox"
+    aria-label="Countries"
+    class="hidden absolute z-20 left-0 right-0 mt-1 max-h-72 overflow-y-auto rounded-md border border-neutral-300 bg-white shadow-lg py-1"
+  ></ul>
+</div>
+
+<script>
+  const countryCombo = document.getElementById('country-combo');
+  const countrySearch = document.getElementById('country-search');
+  const countryListbox = document.getElementById('country-listbox');
+  const countryCodeInput = document.getElementById('country-code');
+  const countryClear = document.getElementById('country-clear');
+
+  if (countryCombo && window.Intl && Intl.DisplayNames) {
+    const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
+    const countries = [...Array(26)].flatMap((_, first) =>
+      [...Array(26)].map((_, second) => {
+        const code = String.fromCharCode(65 + first) + String.fromCharCode(65 + second);
+        const name = regionNames.of(code);
+        if (!name || name === code) return null;
+        return { code, name };
+      }),
+    )
+      .filter(Boolean)
+      .sort((a, b) => a.name.localeCompare(b.name, 'en'));
+
+    const normalize = (value) =>
+      String(value || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+    const isOpen = () => !countryListbox.classList.contains('hidden');
+
+    function close() {
+      countryListbox.classList.add('hidden');
+      countrySearch.setAttribute('aria-expanded', 'false');
+    }
+
+    function open() {
+      countryListbox.classList.remove('hidden');
+      countrySearch.setAttribute('aria-expanded', 'true');
+    }
+
+    function renderOptions() {
+      const query = normalize(countrySearch.value);
+      const matches = countries.filter(
+        (country) => !query || normalize(country.name).includes(query) || country.code.toLowerCase() === query,
+      );
+
+      countryListbox.replaceChildren();
+
+      if (!matches.length) {
+        const empty = document.createElement('li');
+        empty.className = 'px-4 py-2 text-sm text-ink-500';
+        empty.textContent = 'No matching country.';
+        countryListbox.append(empty);
+        return;
+      }
+
+      matches.forEach((country) => {
+        const option = document.createElement('li');
+        option.setAttribute('role', 'option');
+        option.setAttribute('aria-selected', 'false');
+        option.className = 'px-4 py-2 cursor-pointer';
+
+        const name = document.createElement('span');
+        name.className = 'text-sm text-ink-700';
+        name.textContent = country.name;
+        option.append(name);
+
+        const code = document.createElement('span');
+        code.className = 'block text-xs text-ink-500';
+        code.textContent = country.code;
+        option.append(code);
+
+        option.addEventListener('mousedown', (event) => {
+          event.preventDefault();
+          selectCountry(country);
+        });
+
+        countryListbox.append(option);
+      });
+    }
+
+    function selectCountry(country) {
+      countryCodeInput.value = country.name;
+      countrySearch.value = country.name;
+      countrySearch.placeholder = 'Selected country';
+      countryClear.classList.remove('hidden');
+      close();
+    }
+
+    function clearCountry() {
+      countryCodeInput.value = '';
+      countrySearch.value = '';
+      countrySearch.placeholder = 'Search for a country…';
+      countryClear.classList.add('hidden');
+      renderOptions();
+      countrySearch.focus();
+    }
+
+    countrySearch.addEventListener('input', () => {
+      countryClear.classList.toggle('hidden', !countrySearch.value);
+      renderOptions();
+      open();
+    });
+
+    countrySearch.addEventListener('focus', () => {
+      renderOptions();
+      open();
+    });
+
+    countrySearch.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' || event.key === 'Tab') close();
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        const firstOption = countryListbox.firstElementChild;
+        if (firstOption) {
+          firstOption.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+        }
+      }
+    });
+
+    countryClear.addEventListener('click', clearCountry);
+
+    document.addEventListener('click', (event) => {
+      if (!countryCombo.contains(event.target)) close();
+    });
+
+    renderOptions();
+  }
+</script>
