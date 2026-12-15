@@ -390,7 +390,7 @@ export async function sendAdminApplicationEmail(application) {
       `<p><strong>Requested period:</strong> ${escapeHtml(application.requestedFrom)} to ${escapeHtml(application.requestedTo)}</p>` +
       `<p><strong>Use case:</strong> ${escapeHtml(application.useCase)}</p>` +
       `<p><strong>Languages:</strong> ${escapeHtml(application.languageNames.join(', '))}</p>` +
-      `<p>Review it in the admin dashboard: /admin/</p>`,
+      `<p>Review it in the admin dashboard: /admin/trial-licenses</p>`,
   });
 }
 

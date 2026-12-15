@@ -274,7 +274,7 @@ app.post('/api/admin/trial-licenses/:id/reject', async (req, res) => {
   }
 });
 
-app.get(['/admin', '/admin/'], (req, res) => {
+app.get('/admin/trial-licenses', (req, res) => {
   res.type('html').send(`<!doctype html>
 <html lang="en">
 <head>
@@ -551,8 +551,8 @@ app.get(['/admin', '/admin/'], (req, res) => {
 </body>
 </html>`);
 });
-app.get('/admin/trial-licenses', (req, res) => {
-  res.redirect(301, '/admin/');
+app.get(['/admin', '/admin/'], (req, res) => {
+  res.redirect(301, '/admin/trial-licenses');
 });
 
 
