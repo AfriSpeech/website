@@ -176,8 +176,10 @@ const metricsCode = `curl -H "Authorization: Bearer $AFRICA_TTS_TOKEN" \\
           <h3 class="text-lg font-bold text-forest-800 mb-3 mt-6">Runtime and model bundle</h3>
           <p class="text-ink-600 leading-relaxed mb-4">
             The licensed ONNX runtime is included in the same <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">africa-tts-server</code>
-            package, so there is no second install. On first activation it downloads and caches
-            the model bundle (about 435 MB) under the data directory, then verifies and loads it.
+            package, so there is no second install. Choose Africa-TTS <strong>40M</strong> (default,
+            faster) or <strong>110M</strong> (larger) in Settings. On first activation the selected
+            model bundle downloads and caches under the data directory (about 110 MB compressed for
+            40M, about 435 MB for 110M).
           </p>
           <div class="mt-5 rounded-md border border-forest-700/20 bg-forest-50 p-4 text-sm text-ink-600 leading-relaxed">
             <strong class="text-forest-800">Next step:</strong> request a free one-year trial licence on the
@@ -243,7 +245,8 @@ const metricsCode = `curl -H "Authorization: Bearer $AFRICA_TTS_TOKEN" \\
           <ul class="space-y-3 text-ink-600">
             <li><strong class="text-forest-800">Dashboard:</strong> see server and engine status, start or stop the API listener, and check queue activity and quick stats.</li>
             <li><strong class="text-forest-800">Hardware:</strong> detect CPU, memory and GPU, run one-click optimisation and benchmark the current settings.</li>
-            <li><strong class="text-forest-800">Settings:</strong> configure the API host/port, CORS origins, maximum characters, worker threads, batching, queue limits and request timeouts.</li>
+            <li><strong class="text-forest-800">Voices:</strong> manage built-in and custom prompt voices, set a default voice per language, upload new prompt audio, preview defaults and reset to the built-in default. Built-in voices cannot be removed.</li>
+            <li><strong class="text-forest-800">Settings:</strong> choose the 40M or 110M model, and configure the API host/port, CORS origins, maximum characters, worker threads, batching, queue limits and request timeouts.</li>
             <li><strong class="text-forest-800">Auth:</strong> turn built-in authentication off (<code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">none</code>), use a bearer token, or create named API keys with optional per-key rate limits.</li>
             <li><strong class="text-forest-800">Analytics:</strong> request and character counts, audio minutes, latency percentiles, errors, per-language and per-key breakdowns, with JSON/CSV export.</li>
             <li><strong class="text-forest-800">Licence:</strong> see licence status, activate a key, view activation progress and deactivate the device.</li>
@@ -280,7 +283,11 @@ const metricsCode = `curl -H "Authorization: Bearer $AFRICA_TTS_TOKEN" \\
             <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">twi</code>
             and <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">eng</code>.
             Set <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">format: "json"</code>
-            to receive base64 audio and timing metadata.
+            to receive base64 audio and timing metadata. Pass a saved voice id/name in
+            <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">voice</code>,
+            or send one-off prompt audio with
+            <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">voice_wav_base64</code>.
+            Saved voices and per-language defaults are managed in the <strong>Voices</strong> tab.
           </p>
           <pre class="rounded-md bg-forest-950 p-4 overflow-x-auto text-sm text-forest-50 font-mono"><code>{ttsCode}</code></pre>
           <pre class="rounded-md bg-forest-950 p-4 overflow-x-auto text-sm text-forest-50 font-mono mt-4"><code>{jsonCode}</code></pre>
@@ -366,6 +373,7 @@ const metricsCode = `curl -H "Authorization: Bearer $AFRICA_TTS_TOKEN" \\
                 <tr><td class="px-3 py-2">Max characters per request</td><td class="px-3 py-2 font-mono">4000</td></tr>
                 <tr><td class="px-3 py-2">Worker threads / batch size</td><td class="px-3 py-2 font-mono">1 / 1</td></tr>
                 <tr><td class="px-3 py-2">Queue size / wait / request timeout</td><td class="px-3 py-2 font-mono">128 / 30 s / 120 s</td></tr>
+                <tr><td class="px-3 py-2">Model</td><td class="px-3 py-2 font-mono">Africa-TTS 40M (default) or 110M</td></tr>
                 <tr><td class="px-3 py-2">Hardware optimisation</td><td class="px-3 py-2 font-mono">automatic</td></tr>
               </tbody>
             </table>
