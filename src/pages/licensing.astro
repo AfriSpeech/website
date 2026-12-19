@@ -18,8 +18,9 @@ const plans = [
       'Community support',
     ],
     audience: 'Best for academic, non-profit, public-sector teams and developers doing their own integration work.',
-    cta: 'Request non-commercial licence',
-    ctaHref: 'mailto:michseth@afrispeech.org',
+    cta: 'View Africa-TTS on GitHub',
+    ctaHref: 'https://github.com/AfriSpeech/africa-tts',
+    external: true,
   },
   {
     title: 'Standard Licence',
@@ -126,12 +127,23 @@ const plans = [
 
             <p class="mt-auto mb-5 text-xs font-medium text-ink-500">{plan.audience}</p>
 
-            <a
-              href={plan.ctaHref}
-              class="inline-flex items-center justify-center rounded-full bg-forest-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-forest-900"
-            >
-              {plan.cta}
-            </a>
+            {plan.external ? (
+              <a
+                href={plan.ctaHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 text-sm font-semibold text-forest-700 underline underline-offset-4 hover:text-forest-900 transition-colors"
+              >
+                {plan.cta} <span aria-hidden="true">&rarr;</span>
+              </a>
+            ) : (
+              <a
+                href={plan.ctaHref}
+                class="inline-flex items-center justify-center rounded-full bg-forest-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-forest-900"
+              >
+                {plan.cta}
+              </a>
+            )}
           </article>
         ))}
       </div>
