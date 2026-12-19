@@ -370,7 +370,7 @@ const metricsCode = `curl -H "Authorization: Bearer $AFRICA_TTS_TOKEN" \\
                 <tr><td class="px-3 py-2">Max characters per request</td><td class="px-3 py-2 font-mono">4000</td></tr>
                 <tr><td class="px-3 py-2">Worker threads / batch size</td><td class="px-3 py-2 font-mono">1 / 1</td></tr>
                 <tr><td class="px-3 py-2">Queue size / wait / request timeout</td><td class="px-3 py-2 font-mono">128 / 30 s / 120 s</td></tr>
-                <tr><td class="px-3 py-2">Hardware profile</td><td class="px-3 py-2 font-mono">auto</td></tr>
+                <tr><td class="px-3 py-2">Hardware optimisation</td><td class="px-3 py-2 font-mono">automatic</td></tr>
               </tbody>
             </table>
           </div>
@@ -386,28 +386,11 @@ const metricsCode = `curl -H "Authorization: Bearer $AFRICA_TTS_TOKEN" \\
           <p class="text-ink-600 leading-relaxed mb-5">
             Africa-TTS Server is CPU-first and also uses a GPU when one is available. Open the
             <strong>Hardware</strong> tab and click <strong>Detect hardware</strong> to see the
-            detected CPU cores, memory and accelerator, then use one-click optimisation to apply
-            a recommended profile:
+            detected CPU cores, memory and accelerator. Then click <strong>Optimise automatically</strong>
+            once: the server tunes threads, workers, batching, queue limits and timeouts for the
+            machine it is running on and the active model engine. There is no profile to choose.
           </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-            <div class="rounded-md border border-neutral-200 bg-neutral-50 p-4">
-              <h3 class="font-bold text-forest-800 mb-1">auto</h3>
-              <p class="text-ink-600 leading-relaxed">Picks a sensible profile from the detected hardware and model engine.</p>
-            </div>
-            <div class="rounded-md border border-neutral-200 bg-neutral-50 p-4">
-              <h3 class="font-bold text-forest-800 mb-1">performance</h3>
-              <p class="text-ink-600 leading-relaxed">Uses more threads and memory for faster synthesis on capable machines.</p>
-            </div>
-            <div class="rounded-md border border-neutral-200 bg-neutral-50 p-4">
-              <h3 class="font-bold text-forest-800 mb-1">balanced</h3>
-              <p class="text-ink-600 leading-relaxed">A middle ground for shared desktops and small servers.</p>
-            </div>
-            <div class="rounded-md border border-neutral-200 bg-neutral-50 p-4">
-              <h3 class="font-bold text-forest-800 mb-1">low-memory</h3>
-              <p class="text-ink-600 leading-relaxed">Reduces threads and batching for small VMs, containers and single-board computers such as Raspberry Pi.</p>
-            </div>
-          </div>
-          <p class="text-ink-600 leading-relaxed mt-5">
+          <p class="text-ink-600 leading-relaxed">
             Use <strong>Benchmark</strong> after optimising to see synthesis time on your hardware.
             For busy deployments, raise workers or batch size only while memory allows; requests
             beyond the queue limit receive <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">429</code>
