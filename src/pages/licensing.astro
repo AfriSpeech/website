@@ -127,23 +127,14 @@ const plans = [
 
             <p class="mt-auto mb-5 text-xs font-medium text-ink-500">{plan.audience}</p>
 
-            {plan.external ? (
-              <a
-                href={plan.ctaHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-1 text-sm font-semibold text-forest-700 underline underline-offset-4 hover:text-forest-900 transition-colors"
-              >
-                {plan.cta} <span aria-hidden="true">&rarr;</span>
-              </a>
-            ) : (
-              <a
-                href={plan.ctaHref}
-                class="inline-flex items-center justify-center rounded-full bg-forest-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-forest-900"
-              >
-                {plan.cta}
-              </a>
-            )}
+            <a
+              href={plan.ctaHref}
+              target={plan.external ? '_blank' : undefined}
+              rel={plan.external ? 'noopener noreferrer' : undefined}
+              class="inline-flex items-center justify-center gap-1 rounded-full bg-forest-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-forest-900"
+            >
+              {plan.cta}{plan.external ? <span aria-hidden="true">&rarr;</span> : null}
+            </a>
           </article>
         ))}
       </div>
