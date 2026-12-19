@@ -2,6 +2,7 @@ import express from 'express';
 import compression from 'compression';
 import path from 'node:path';
 import fs from 'node:fs';
+import { Readable } from 'node:stream';
 import { fileURLToPath } from 'node:url';
 
 import joinCommunityHandler from './netlify/functions/join-community.mjs';
@@ -20,6 +21,7 @@ import {
 } from './src/lib/trial-licenses.mjs';
 import { createPaidLicense, listPaidLicenses, resendPaidLicenseEmail } from './src/lib/paid-licenses.mjs';
 import { renderAdminPage } from './src/lib/admin-page.mjs';
+import { licensePublicKey, verifyLicenseToken } from './src/lib/license-tokens.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -153,6 +155,58 @@ app.get('/.netlify/functions/tts-demo-feedback', async (req, res) => {
     return res.status(500).json({ error: 'Could not load feedback.' });
   }
 });
+
+// API: Deliver the licensed 40M runtime bundle to a valid offline licence holder.
+// The bundle lives in a private Hugging Face repo; this route keeps the raw model
+// out of public downloads and streams it only after verifying the signed key.
+const HF_TOKEN = process.env.HF_TOKEN || '';
+const HF_40M_REPO = process.env.HF_40M_REPO || 'AfriSpeech/africa-tts-40m';
+const HF_40M_FILE = process.env.HF_40M_FILE || 'runtime/africa-tts-40m-sherpa.zip';
+
+app.post(['/api/runtime/model/africa-tts-40m', '/.netlify/functions/runtime-model-40m'],
+  async (req, res) => {
+    try {
+      const model = String(req.params?.model || 'africa-tts-40m');
+      if (model !== 'africa-tts-40m') return res.status(404).json({ error: 'Unknown model bundle.' });
+      const licenseKey = String(req.body?.license_key || '').trim();
+      if (!licenseKey) return res.status(400).json({ error: 'license_key is required.' });
+      if (!HF_TOKEN) return res.status(503).json({ error: 'Model delivery is not configured.' });
+
+      let payload;
+      try {
+        payload = verifyLicenseToken(licenseKey, licensePublicKey());
+      } catch {
+        return res.status(403).json({ error: 'Invalid licence key.' });
+      }
+      const plan = String(payload.plan || '');
+      if (!['trial', 'standard', 'api-hosting'].includes(plan)) {
+        return res.status(403).json({ error: 'This licence does not include the runtime model bundle.' });
+      }
+      const expires = Date.parse(payload.expires_at || '');
+      if (!Number.isFinite(expires) || expires <= Date.now()) {
+        return res.status(403).json({ error: 'Licence key has expired.' });
+      }
+
+      const upstream = await fetch(
+        `https://huggingface.co/${HF_40M_REPO}/resolve/main/${HF_40M_FILE}`,
+        { headers: { Authorization: `Bearer ${HF_TOKEN}`, Accept: 'application/zip' }, redirect: 'follow' },
+      );
+      if (!upstream.ok || !upstream.body) {
+        return res.status(502).json({ error: `Could not fetch the model bundle (HTTP ${upstream.status}).` });
+      }
+      res.status(200);
+      res.setHeader('Content-Type', 'application/zip');
+      res.setHeader('Cache-Control', 'private, no-store');
+      const length = upstream.headers.get('content-length');
+      if (length) res.setHeader('Content-Length', length);
+      const stream = Readable.fromWeb(upstream.body);
+      stream.on('error', () => res.destroy());
+      stream.pipe(res);
+    } catch (err) {
+      console.error('[server] runtime model delivery error:', err);
+      if (!res.headersSent) res.status(500).json({ error: 'Could not deliver the model bundle.' });
+    }
+  });
 
 // API: Join Community (supports both /.netlify/functions/join-community and /api/join-community)
 const handleJoinCommunity = async (req, res) => {

@@ -16,10 +16,6 @@ const toc = [
 const installCode = `pip install africa-tts-server
 africa-tts-server`;
 
-const runtimeInstallCode = `pip install africa-tts-runtime
-# or install both together:
-pip install africa-tts-server africa-tts-runtime`;
-
 const dataDirCode = `# Linux
 ~/.config/africa-tts-server/
 
@@ -177,12 +173,12 @@ const metricsCode = `curl -H "Authorization: Bearer $AFRICA_TTS_TOKEN" \\
             dashboard when you are ready to serve requests. You can also start it with
             <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">python -m africa_tts_server</code>.
           </p>
-          <h3 class="text-lg font-bold text-forest-800 mb-3 mt-6">Install the licensed runtime</h3>
+          <h3 class="text-lg font-bold text-forest-800 mb-3 mt-6">Runtime and model bundle</h3>
           <p class="text-ink-600 leading-relaxed mb-4">
-            The licensed runtime wheel handles model download, licence verification and ONNX
-            inference without requiring PyTorch on the target machine:
+            The licensed ONNX runtime is included in the same <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">africa-tts-server</code>
+            package, so there is no second install. On first activation it downloads and caches
+            the model bundle (about 435 MB) under the data directory, then verifies and loads it.
           </p>
-          <pre class="rounded-md bg-forest-950 p-4 overflow-x-auto text-sm text-forest-50 font-mono"><code>{runtimeInstallCode}</code></pre>
           <div class="mt-5 rounded-md border border-forest-700/20 bg-forest-50 p-4 text-sm text-ink-600 leading-relaxed">
             <strong class="text-forest-800">Next step:</strong> request a free one-year trial licence on the
             <a href="/licensing#trial-application" class="font-semibold text-forest-700 underline underline-offset-4">Licensing page</a>,
@@ -208,10 +204,10 @@ const metricsCode = `curl -H "Authorization: Bearer $AFRICA_TTS_TOKEN" \\
             <li>Open the local dashboard at <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">http://127.0.0.1:8765</code> and go to the <strong>Licence</strong> tab.</li>
             <li>Paste your licence key (a signed key starting with <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">ATS1...</code>) and click <strong>Activate</strong>.</li>
             <li>
-              Activation verifies the signed key locally with no activation server. When the
-              licensed runtime is installed it downloads and verifies the encrypted model for your
-              device and reports progress: <em>contacting</em>, <em>downloading</em>,
-              <em>verifying</em>, <em>ready</em>.
+              Activation verifies the signed key locally with no activation server. On first use
+              the bundled runtime downloads and verifies the model bundle for your device and
+              reports progress: <em>contacting</em>, <em>downloading</em>, <em>verifying</em>,
+              <em>ready</em>.
             </li>
             <li>When the model is ready, start the API server from the <strong>Dashboard</strong> tab.</li>
           </ol>
@@ -402,8 +398,8 @@ const metricsCode = `curl -H "Authorization: Bearer $AFRICA_TTS_TOKEN" \\
           <h2 class="text-2xl font-bold text-forest-800 mb-4">Troubleshooting</h2>
           <div class="space-y-4 text-sm">
             <div class="rounded-md border border-neutral-200 bg-neutral-50 p-4">
-              <h3 class="font-bold text-forest-800 mb-1">“Licensed runtime wheel is not installed”</h3>
-              <p class="text-ink-600 leading-relaxed">Install the runtime with <code class="rounded bg-white px-1.5 py-0.5 text-forest-800">pip install africa-tts-runtime</code> and restart <code class="rounded bg-white px-1.5 py-0.5 text-forest-800">africa-tts-server</code>.</p>
+              <h3 class="font-bold text-forest-800 mb-1">Runtime or model bundle failed to load</h3>
+              <p class="text-ink-600 leading-relaxed">Reinstall the packaged app with <code class="rounded bg-white px-1.5 py-0.5 text-forest-800">pip install --force-reinstall africa-tts-server</code> and restart it. If activation cannot download the model bundle, check internet access and free disk space, then retry.</p>
             </div>
             <div class="rounded-md border border-neutral-200 bg-neutral-50 p-4">
               <h3 class="font-bold text-forest-800 mb-1">Licence is invalid or expired</h3>
