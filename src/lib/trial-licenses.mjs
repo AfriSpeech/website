@@ -3,6 +3,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 
 import { findLanguage, countryNamesFor } from '../data/languages.js';
+import { isLicenseSigningConfigured, signLicenseToken } from './license-tokens.mjs';
 
 const DATA_DIR = process.env.DATA_DIR || path.join(process.cwd(), 'data');
 const TRIAL_DIR = path.join(DATA_DIR, 'trial-licenses');
@@ -11,7 +12,6 @@ const MAX_LANGUAGES = 600;
 const MAX_DURATION_DAYS = 366;
 const SITE_ORIGIN = String(process.env.SITE_URL || 'https://www.afrispeech.org').replace(/\/+$/, '');
 const DOCS_URL = `${SITE_ORIGIN}/docs`;
-const KEY_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
 function emptyState() {
   return { applications: [] };
@@ -195,14 +195,23 @@ function trialPeriod() {
   return { licenseFrom, licenseTo: oneYearLater(licenseFrom) };
 }
 
-function generateLicenseKey() {
-  const bytes = crypto.randomBytes(16);
-  let body = '';
-  for (let i = 0; i < 16; i += 1) {
-    body += KEY_ALPHABET[bytes[i] & 31];
+function signTrialLicenseKey({ id, organization, licenseFrom, licenseTo, issuedAt }) {
+  if (!isLicenseSigningConfigured()) {
+    throw new Error('Licence signing is not configured on the website server.');
   }
-  const groups = body.match(/.{4}/g) || [body];
-  return 'ATS-TRIAL-' + groups.join('-');
+  const expiresAt = new Date(`${licenseTo}T23:59:59Z`).toISOString();
+  return signLicenseToken({
+    license_id: id,
+    customer: organization,
+    plan: 'trial',
+    features: ['tts'],
+    issued_at: issuedAt || new Date().toISOString(),
+    expires_at: expiresAt,
+  });
+}
+
+function isOfflineSignedLicense(value) {
+  return typeof value === 'string' && value.startsWith('ATS1.');
 }
 
 function isValidDate(value) {
@@ -298,9 +307,10 @@ export async function createTrialApplication(body) {
 
   const { licenseFrom, licenseTo } = trialPeriod();
   const now = new Date().toISOString();
-  const licenseKey = generateLicenseKey();
+  const id = crypto.randomUUID();
+  const licenseKey = signTrialLicenseKey({ id, organization, licenseFrom, licenseTo, issuedAt: now });
   const application = {
-    id: crypto.randomUUID(),
+    id,
     status: 'approved',
     plan: 'trial',
     submittedAt: now,
@@ -367,13 +377,21 @@ export async function approveTrialApplication(id) {
 
   const application = state.applications.find((item) => item.id === id);
   if (!application) throw new Error('Application not found.');
-  if (application.status === 'approved' && application.licenseKey) return application;
+  if (application.status === 'approved' && isOfflineSignedLicense(application.licenseKey)) return application;
 
   const fallback = trialPeriod();
   const licenseFrom = isValidDate(application.requestedFrom) ? application.requestedFrom : fallback.licenseFrom;
   const licenseTo = isValidDate(application.requestedTo) ? application.requestedTo : oneYearLater(licenseFrom);
-  const licenseKey = application.licenseKey || generateLicenseKey();
   const now = new Date().toISOString();
+  const licenseKey = isOfflineSignedLicense(application.licenseKey)
+    ? application.licenseKey
+    : signTrialLicenseKey({
+        id: application.id,
+        organization: application.organization,
+        licenseFrom,
+        licenseTo,
+        issuedAt: now,
+      });
 
   const updated = {
     ...application,
@@ -517,4 +535,4 @@ export function safeApplication(application) {
   };
 }
 
-export { isValidDate, dayDiff, generateLicenseKey, trialPeriod };
+export { isValidDate, dayDiff, trialPeriod };

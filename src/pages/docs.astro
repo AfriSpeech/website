@@ -193,10 +193,10 @@ const metricsCode = `curl -H "Authorization: Bearer $AFRICA_TTS_TOKEN" \\
         <article id="activation" class="scroll-mt-24 rounded-md border border-neutral-200 bg-white p-6 sm:p-8">
           <h2 class="text-2xl font-bold text-forest-800 mb-4">Licence &amp; activation</h2>
           <p class="text-ink-600 leading-relaxed mb-5">
-            Africa-TTS Server is activated with a licence key. Trial keys are free for one year,
-            approved automatically and emailed instantly when you apply. Paid Standard and API
-            Hosting licences are issued manually after payment is arranged by email, then sent to
-            you as a signed licence key.
+            Africa-TTS Server is activated with a signed licence key that is verified offline.
+            Trial keys are free for one year, approved automatically and emailed instantly when
+            you apply. Paid Standard and API Hosting licences are issued manually after payment
+            is arranged by email, then sent to you as a signed licence key.
           </p>
           <ol class="space-y-3 text-ink-600 list-decimal pl-5 leading-relaxed">
             <li>
@@ -206,11 +206,12 @@ const metricsCode = `curl -H "Authorization: Bearer $AFRICA_TTS_TOKEN" \\
               payment is confirmed.
             </li>
             <li>Open the local dashboard at <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">http://127.0.0.1:8765</code> and go to the <strong>Licence</strong> tab.</li>
-            <li>Paste your licence key (for example <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">ATS1...</code> for a paid licence or <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">ATS-TRIAL-XXXX-XXXX-XXXX-XXXX</code> for a trial) and click <strong>Activate</strong>.</li>
+            <li>Paste your licence key (a signed key starting with <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">ATS1...</code>) and click <strong>Activate</strong>.</li>
             <li>
-              Activation verifies the key. When the licensed runtime is installed it downloads and
-              verifies the encrypted model for your device and reports progress: <em>contacting</em>,
-              <em>downloading</em>, <em>verifying</em>, <em>ready</em>.
+              Activation verifies the signed key locally with no activation server. When the
+              licensed runtime is installed it downloads and verifies the encrypted model for your
+              device and reports progress: <em>contacting</em>, <em>downloading</em>,
+              <em>verifying</em>, <em>ready</em>.
             </li>
             <li>When the model is ready, start the API server from the <strong>Dashboard</strong> tab.</li>
           </ol>
@@ -225,10 +226,9 @@ const metricsCode = `curl -H "Authorization: Bearer $AFRICA_TTS_TOKEN" \\
             <div class="rounded-md border border-neutral-200 bg-neutral-50 p-4">
               <h3 class="font-bold text-forest-800 mb-2">Device binding &amp; offline use</h3>
               <p class="text-ink-600 leading-relaxed">
-                Keys are tied to your organisation and licence period. Paid keys can be bound to
-                one Device ID when issued; unbound paid keys and trial keys are bound to the device
-                they activate on. Signed paid keys are verified locally and work offline; trial
-                keys use the licence activation service.
+                Keys are tied to your organisation and licence period and are verified offline.
+                Trial keys are not device-bound; paid keys can be bound to one Device ID when
+                issued. Keep your key private and do not share it between installations.
               </p>
             </div>
           </div>
