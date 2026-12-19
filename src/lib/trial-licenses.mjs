@@ -9,6 +9,9 @@ const TRIAL_DIR = path.join(DATA_DIR, 'trial-licenses');
 const TRIAL_FILE = path.join(TRIAL_DIR, 'applications.json');
 const MAX_LANGUAGES = 600;
 const MAX_DURATION_DAYS = 366;
+const SITE_ORIGIN = String(process.env.SITE_URL || 'https://www.afrispeech.org').replace(/\/+$/, '');
+const DOCS_URL = `${SITE_ORIGIN}/docs`;
+const KEY_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
 function emptyState() {
   return { applications: [] };
@@ -51,7 +54,7 @@ function cleanSessions() {
   }
 }
 
-async function sendBrevoEmail({ to, subject, htmlContent }) {
+export async function sendBrevoEmail({ to, subject, htmlContent }) {
   const key = process.env.BREVO_API_KEY || process.env.BRVO_API_KEY;
   if (!key) {
     console.error('[trial-license] Brevo email credentials are not configured.');
@@ -174,6 +177,34 @@ function isEmail(value) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
+function todayUtc() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function oneYearLater(dateStr) {
+  const date = new Date(`${dateStr}T00:00:00Z`);
+  const month = date.getUTCMonth();
+  const day = date.getUTCDate();
+  date.setUTCFullYear(date.getUTCFullYear() + 1);
+  if (date.getUTCMonth() !== month) date.setUTCDate(0);
+  return date.toISOString().slice(0, 10);
+}
+
+function trialPeriod() {
+  const licenseFrom = todayUtc();
+  return { licenseFrom, licenseTo: oneYearLater(licenseFrom) };
+}
+
+function generateLicenseKey() {
+  const bytes = crypto.randomBytes(16);
+  let body = '';
+  for (let i = 0; i < 16; i += 1) {
+    body += KEY_ALPHABET[bytes[i] & 31];
+  }
+  const groups = body.match(/.{4}/g) || [body];
+  return 'ATS-TRIAL-' + groups.join('-');
+}
+
 function isValidDate(value) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const date = new Date(`${value}T00:00:00Z`);
@@ -251,8 +282,6 @@ export async function createTrialApplication(body) {
   const requesterName = normalize(body.requesterName, 200);
   const position = normalize(body.position, 200);
   const email = normalizeEmail(body.email);
-  const requestedFrom = normalize(body.requestedFrom, 10);
-  const requestedTo = normalize(body.requestedTo, 10);
   const languages = parseLanguages(body.languageCodes);
   const termsAccepted = body.termsAccepted === true || body.termsAccepted === 'true' || body.termsAccepted === 'on';
 
@@ -261,36 +290,39 @@ export async function createTrialApplication(body) {
   if (!position) throw new Error('Please enter your position.');
   if (!isEmail(email)) throw new Error('Please enter a valid work email address.');
   if (!country) throw new Error('Please enter your country.');
-  if (!useCase) throw new Error('Please tell us what you will use the model for.');
-  if (!requestedFrom || !requestedTo) throw new Error('Please choose the licence period you want.');
-  if (!isValidDate(requestedFrom) || !isValidDate(requestedTo)) throw new Error('Please choose a valid licence period.');
-  if (dayDiff(requestedFrom, requestedTo) < 1) throw new Error('The licence end date must be after the start date.');
-  if (dayDiff(requestedFrom, requestedTo) > MAX_DURATION_DAYS) throw new Error('A trial licence can run for a maximum of one year.');
+  if (!useCase) throw new Error('Please tell us what you will use the server for.');
   if (!languages.length) throw new Error('Please choose at least one language from the picker.');
-  if (!termsAccepted) throw new Error('You must accept the Model Terms of Use to apply.');
+  if (!termsAccepted) throw new Error('You must accept the Licence Terms of Use to apply.');
 
   await loadApplications();
 
+  const { licenseFrom, licenseTo } = trialPeriod();
+  const now = new Date().toISOString();
+  const licenseKey = generateLicenseKey();
   const application = {
     id: crypto.randomUUID(),
-    status: 'pending',
-    submittedAt: new Date().toISOString(),
+    status: 'approved',
+    plan: 'trial',
+    submittedAt: now,
+    approvedAt: now,
+    approvedBy: 'auto',
     organization,
     useCase,
     country,
     requesterName,
     position,
     email,
-    requestedFrom,
-    requestedTo,
+    requestedFrom: licenseFrom,
+    requestedTo: licenseTo,
+    licenseFrom,
+    licenseTo,
+    licenseKey,
+    keyIssuedAt: now,
     languageCodes: languages.map((l) => l.code),
     languageNames: languages.map((l) => l.name),
     spokenIn: spokenIn(languages),
     termsAccepted: true,
     termsVersion: '2026-12',
-    approvedAt: null,
-    licenseFrom: null,
-    licenseTo: null,
     approvalEmailSent: false,
     adminNotified: false,
     applicantNotified: false,
@@ -301,11 +333,11 @@ export async function createTrialApplication(body) {
 
   const [adminNotified, applicantNotified] = await Promise.all([
     sendAdminApplicationEmail(application),
-    sendApplicantApplicationEmail(application),
+    sendTrialLicenseEmail(application),
   ]);
-
   application.adminNotified = adminNotified;
   application.applicantNotified = applicantNotified;
+  application.approvalEmailSent = applicantNotified;
   state.applications[0] = { ...application };
   await queueWrite(save);
 
@@ -335,22 +367,30 @@ export async function approveTrialApplication(id) {
 
   const application = state.applications.find((item) => item.id === id);
   if (!application) throw new Error('Application not found.');
-  if (application.status === 'approved') return application;
+  if (application.status === 'approved' && application.licenseKey) return application;
 
-  const licenseFrom = application.requestedFrom;
-  const licenseTo = application.requestedTo;
+  const fallback = trialPeriod();
+  const licenseFrom = isValidDate(application.requestedFrom) ? application.requestedFrom : fallback.licenseFrom;
+  const licenseTo = isValidDate(application.requestedTo) ? application.requestedTo : oneYearLater(licenseFrom);
+  const licenseKey = application.licenseKey || generateLicenseKey();
+  const now = new Date().toISOString();
 
-  const emailSent = await sendTrialApprovalEmail({
+  const updated = {
     ...application,
+    status: 'approved',
+    plan: application.plan || 'trial',
+    approvedAt: application.approvedAt || now,
+    approvedBy: application.approvedBy || 'admin',
     licenseFrom,
     licenseTo,
-  });
+    licenseKey,
+    keyIssuedAt: application.keyIssuedAt || now,
+  };
 
-  application.status = 'approved';
-  application.approvedAt = new Date().toISOString();
-  application.licenseFrom = licenseFrom;
-  application.licenseTo = licenseTo;
-  application.approvalEmailSent = emailSent;
+  const emailSent = await sendTrialLicenseEmail(updated);
+  updated.approvalEmailSent = emailSent;
+
+  Object.assign(application, updated);
 
   await queueWrite(save);
   return application;
@@ -381,34 +421,21 @@ function escapeHtml(value) {
 export async function sendAdminApplicationEmail(application) {
   return sendBrevoEmail({
     to: [{ email: ADMIN_EMAIL }],
-    subject: `New trial licence application: ${application.organization}`,
+    subject: `New trial licence issued: ${application.organization}`,
     htmlContent:
-      `<p>A new trial licence application was submitted.</p>` +
+      `<p>A new Africa-TTS Server trial licence was requested and issued automatically.</p>` +
       `<p><strong>Organization:</strong> ${escapeHtml(application.organization)}</p>` +
       `<p><strong>Requester:</strong> ${escapeHtml(application.requesterName)} (${escapeHtml(application.position)}), ${escapeHtml(application.country)}</p>` +
       `<p><strong>Email:</strong> ${escapeHtml(application.email)}</p>` +
-      `<p><strong>Requested period:</strong> ${escapeHtml(application.requestedFrom)} to ${escapeHtml(application.requestedTo)}</p>` +
+      `<p><strong>Licence period:</strong> ${escapeHtml(application.licenseFrom)} to ${escapeHtml(application.licenseTo)}</p>` +
+      `<p><strong>Licence key:</strong> ${escapeHtml(application.licenseKey || 'not issued')}</p>` +
       `<p><strong>Use case:</strong> ${escapeHtml(application.useCase)}</p>` +
       `<p><strong>Languages:</strong> ${escapeHtml(application.languageNames.join(', '))}</p>` +
-      `<p>Review it in the admin dashboard: /admin/trial-licenses</p>`,
+      `<p>View all licences in the admin dashboard: /admin/trial-licenses</p>`,
   });
 }
 
-export async function sendApplicantApplicationEmail(application) {
-  return sendBrevoEmail({
-    to: [{ email: application.email, name: application.requesterName }],
-    subject: 'We have received your AfriSpeech trial licence request',
-    htmlContent:
-      `<p>Hi ${escapeHtml(application.requesterName)},</p>` +
-      `<p>We have received your AfriSpeech trial licence request.</p>` +
-      `<p><strong>Organization:</strong> ${escapeHtml(application.organization)}</p>` +
-      `<p><strong>Requested licence period:</strong> ${escapeHtml(application.requestedFrom)} to ${escapeHtml(application.requestedTo)}</p>` +
-      `<p>Our team will review it and contact you after approval. Trial licences are for commercial project use only and do not permit API inference resale.</p>` +
-      '<p>Thank you,<br>The AfriSpeech team</p>',
-  });
-}
-
-export async function sendTrialApprovalEmail(application) {
+export async function sendTrialLicenseEmail(application) {
   const key = process.env.BREVO_API_KEY || process.env.BRVO_API_KEY;
   if (!key) {
     console.error('[trial-license] BREVO_API_KEY not configured');
@@ -418,18 +445,24 @@ export async function sendTrialApprovalEmail(application) {
   const from = process.env.BREVO_FROM_EMAIL || 'community@afrispeech.org';
   const fromDate = new Date(`${application.licenseFrom}T00:00:00Z`).toISOString().slice(0, 10);
   const toDate = new Date(`${application.licenseTo}T00:00:00Z`).toISOString().slice(0, 10);
+  const setupUrl = `${DOCS_URL}#quickstart`;
+  const activationUrl = `${DOCS_URL}#activation`;
 
   const message = {
     sender: { email: from, name: 'AfriSpeech' },
     to: [{ email: application.email, name: application.requesterName }],
-    subject: 'Your AfriSpeech Trial Licence has been approved',
+    subject: 'Your free AfriSpeech Africa-TTS Server trial licence',
     htmlContent:
       `<p>Hi ${escapeHtml(application.requesterName)},</p>` +
-      `<p>Your AfriSpeech Trial Licence has been approved.</p>` +
-      `<p><strong>Licence duration:</strong> ${escapeHtml(fromDate)} to ${escapeHtml(toDate)}</p>` +
-      `<p><strong>Licence scope:</strong> commercial project use for ${escapeHtml(application.organization)}. This trial licence does not permit API inference resale.</p>` +
+      `<p>Your free one-year trial licence for <strong>Africa-TTS Server</strong> has been issued.</p>` +
+      `<p><strong>Licence key:</strong></p>` +
+      `<p style="font-family:monospace;font-size:16px;background:#f4f6f5;padding:12px 14px;border-radius:8px;word-break:break-all">${escapeHtml(application.licenseKey)}</p>` +
+      `<p><strong>Licence duration:</strong> ${escapeHtml(fromDate)} to ${escapeHtml(toDate)} (one year, free)</p>` +
+      `<p><strong>Licence scope:</strong> trial use of Africa-TTS Server for ${escapeHtml(application.organization)}. Does not permit API inference resale.</p>` +
       `<p><strong>Languages:</strong> ${escapeHtml(application.languageNames.join(', '))}</p>` +
-      `<p>Please keep this email as your licence confirmation. The licence starts on ${escapeHtml(fromDate)} and ends on ${escapeHtml(toDate)}.</p>` +
+      `<p><a href="${escapeHtml(setupUrl)}" style="display:inline-block;background:#1B4332;color:#ffffff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:700">Set up Africa-TTS Server</a></p>` +
+      `<p>Quick steps: install Africa-TTS Server, open the local browser dashboard, paste your licence key in the Licence tab, then click Activate. Full instructions, including API examples, are in the <a href="${escapeHtml(DOCS_URL)}">documentation</a> and the <a href="${escapeHtml(activationUrl)}">activation guide</a>.</p>` +
+      `<p>Please keep this email as your licence confirmation. The trial starts on ${escapeHtml(fromDate)} and ends on ${escapeHtml(toDate)}.</p>` +
       `<p>— The AfriSpeech team</p>`,
   };
 
@@ -461,7 +494,9 @@ export function safeApplication(application) {
   return {
     id: application.id,
     status: application.status,
+    plan: application.plan || 'trial',
     submittedAt: application.submittedAt,
+    approvedAt: application.approvedAt || null,
     organization: application.organization,
     useCase: application.useCase,
     country: application.country,
@@ -472,6 +507,8 @@ export function safeApplication(application) {
     requestedTo: application.requestedTo,
     licenseFrom: application.licenseFrom,
     licenseTo: application.licenseTo,
+    licenseKey: application.licenseKey || null,
+    keyIssuedAt: application.keyIssuedAt || null,
     languageCodes: application.languageCodes,
     languageNames: application.languageNames,
     spokenIn: application.spokenIn,
@@ -480,4 +517,4 @@ export function safeApplication(application) {
   };
 }
 
-export { isValidDate, dayDiff };
+export { isValidDate, dayDiff, generateLicenseKey, trialPeriod };

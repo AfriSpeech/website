@@ -1,0 +1,477 @@
+---
+import Base from '../layouts/Base.astro';
+import Navigation from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
+
+const toc = [
+  { id: 'quickstart', label: 'Quick start' },
+  { id: 'activation', label: 'Licence & activation' },
+  { id: 'dashboard', label: 'Browser dashboard' },
+  { id: 'api', label: 'API usage' },
+  { id: 'configuration', label: 'Configuration' },
+  { id: 'hardware', label: 'Hardware & optimisation' },
+  { id: 'troubleshooting', label: 'Troubleshooting' },
+];
+
+const installCode = `pip install africa-tts-server
+africa-tts-server`;
+
+const runtimeInstallCode = `pip install africa-tts-runtime
+# or install both together:
+pip install africa-tts-server africa-tts-runtime`;
+
+const dataDirCode = `# Linux
+~/.config/africa-tts-server/
+
+# macOS
+~/Library/Application Support/africa-tts-server/
+
+# Windows
+%APPDATA%\\africa-tts-server/
+
+# Override the location on any platform:
+export AFRICA_TTS_HOME=/path/to/africa-tts-server`;
+
+const healthCode = `curl http://127.0.0.1:8766/health
+
+curl http://127.0.0.1:8766/ready`;
+
+const languagesCode = `export AFRICA_TTS_TOKEN="your-token-or-api-key"
+
+curl -H "Authorization: Bearer $AFRICA_TTS_TOKEN" \\
+  http://127.0.0.1:8766/v1/languages
+
+curl -H "Authorization: Bearer $AFRICA_TTS_TOKEN" \\
+  http://127.0.0.1:8766/v1/voices`;
+
+const ttsCode = `curl -X POST http://127.0.0.1:8766/v1/tts \\
+  -H "Authorization: Bearer $AFRICA_TTS_TOKEN" \\
+  -H "Content-Type: application/json" \\
+  -d '{"text":"Mframa","lang":"twi","voice":"female-ada"}' \\
+  -o out.wav`;
+
+const apiKeyHeaderCode = `# Named API keys can also be sent as X-API-Key:
+curl -X POST http://127.0.0.1:8766/v1/tts \\
+  -H "X-API-Key: atk_your_key" \\
+  -H "Content-Type: application/json" \\
+  -d '{"text":"Good morning","lang":"eng"}' \\
+  -o out.wav`;
+
+const jsonCode = `curl -X POST http://127.0.0.1:8766/v1/tts \\
+  -H "Authorization: Bearer $AFRICA_TTS_TOKEN" \\
+  -H "Content-Type: application/json" \\
+  -d '{"text":"Mframa","lang":"twi","format":"json"}'`;
+
+const streamCode = `# Streaming WAV response (audio chunks arrive as they are generated):
+curl -N -X POST http://127.0.0.1:8766/v1/tts/stream \\
+  -H "Authorization: Bearer $AFRICA_TTS_TOKEN" \\
+  -H "Content-Type: application/json" \\
+  -d '{"text":"Mframa","lang":"twi"}' \\
+  -o stream.wav`;
+
+const batchCode = `curl -X POST http://127.0.0.1:8766/v1/tts/batch \\
+  -H "Authorization: Bearer $AFRICA_TTS_TOKEN" \\
+  -H "Content-Type: application/json" \\
+  -d '{"items":[
+    {"text":"Mframa","lang":"twi"},
+    {"text":"Good morning","lang":"eng"}
+  ]}'`;
+
+const jobsCode = `# Create an asynchronous job:
+curl -X POST http://127.0.0.1:8766/v1/jobs \\
+  -H "Authorization: Bearer $AFRICA_TTS_TOKEN" \\
+  -H "Content-Type: application/json" \\
+  -d '{"text":"Mframa","lang":"twi"}'
+
+# Poll job state:
+curl -H "Authorization: Bearer $AFRICA_TTS_TOKEN" \\
+  http://127.0.0.1:8766/v1/jobs/JOB_ID
+
+# Download audio once done:
+curl -H "Authorization: Bearer $AFRICA_TTS_TOKEN" \\
+  http://127.0.0.1:8766/v1/jobs/JOB_ID/audio \\
+  -o job.wav
+
+# Cancel / remove a job:
+curl -X DELETE -H "Authorization: Bearer $AFRICA_TTS_TOKEN" \\
+  http://127.0.0.1:8766/v1/jobs/JOB_ID`;
+
+const pythonCode = `import requests
+
+response = requests.post(
+    "http://127.0.0.1:8766/v1/tts",
+    headers={"Authorization": "Bearer YOUR_TOKEN"},
+    json={"text": "Mframa", "lang": "twi"},
+    timeout=120,
+)
+response.raise_for_status()
+with open("out.wav", "wb") as f:
+    f.write(response.content)`;
+
+const metricsCode = `curl -H "Authorization: Bearer $AFRICA_TTS_TOKEN" \\
+  http://127.0.0.1:8766/metrics`;
+---
+
+<Base
+  title="Africa-TTS Server Docs"
+  description="Documentation for Africa-TTS Server: install, activate your licence key, use the browser dashboard and HTTP API, configure hardware optimisation, and troubleshoot a local deployment."
+>
+  <Navigation slot="nav" />
+
+  <section class="bg-white border-b border-neutral-200 pt-20 pb-14 sm:pt-24 sm:pb-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-4">Documentation</p>
+      <h1 class="max-w-3xl text-3xl sm:text-4xl font-bold text-forest-800 tracking-tight leading-tight mb-4">
+        Africa-TTS Server
+      </h1>
+      <p class="max-w-2xl text-lg text-ink-500 leading-relaxed">
+        Run African-language speech synthesis on your own machine: a local browser dashboard and an
+        HTTP API for the Africa-TTS models, with licensed activation, hardware optimisation,
+        authentication and usage analytics built in.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href="#quickstart" class="inline-flex items-center rounded-full bg-forest-800 px-5 py-2.5 text-sm font-semibold text-white hover:bg-forest-900 transition-colors">
+          Quick start
+        </a>
+        <a href="/licensing#trial-application" class="inline-flex items-center rounded-full border border-forest-700 px-5 py-2.5 text-sm font-semibold text-forest-800 hover:bg-forest-50 transition-colors">
+          Get a free one-year trial key
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-neutral-50 border-b border-neutral-200 py-14 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <aside class="lg:col-span-3">
+        <nav class="lg:sticky lg:top-28" aria-label="On this page">
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-3">On this page</p>
+          <ul class="space-y-2 text-sm">
+            {toc.map(item => (
+              <li>
+                <a href={`#${item.id}`} class="text-ink-600 hover:text-forest-700 transition-colors">{item.label}</a>
+              </li>
+            ))}
+          </ul>
+          <div class="mt-8 rounded-md border border-neutral-200 bg-white p-4 text-sm">
+            <p class="font-semibold text-forest-800 mb-1">Need a licence?</p>
+            <p class="text-ink-500 leading-relaxed mb-3">Trial licences are free for one year and issued instantly.</p>
+            <a href="/licensing#trial-application" class="font-semibold text-forest-700 underline underline-offset-4">Request a trial key</a>
+          </div>
+        </nav>
+      </aside>
+
+      <div class="lg:col-span-9 space-y-10">
+
+        <article id="quickstart" class="scroll-mt-24 rounded-md border border-neutral-200 bg-white p-6 sm:p-8">
+          <h2 class="text-2xl font-bold text-forest-800 mb-4">Quick start</h2>
+          <p class="text-ink-600 leading-relaxed mb-4">
+            Africa-TTS Server runs locally and opens a browser dashboard. You need Python 3.10 or
+            newer, then install the server and launch it:
+          </p>
+          <pre class="rounded-md bg-forest-950 p-4 overflow-x-auto text-sm text-forest-50 font-mono"><code>{installCode}</code></pre>
+          <p class="text-ink-600 leading-relaxed mt-4 mb-4">
+            <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">africa-tts-server</code>
+            starts the local control UI on
+            <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">http://127.0.0.1:8765</code>
+            and opens it in your browser. The API listener is off by default; enable it from the
+            dashboard when you are ready to serve requests. You can also start it with
+            <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">python -m africa_tts_server</code>.
+          </p>
+          <h3 class="text-lg font-bold text-forest-800 mb-3 mt-6">Install the licensed runtime</h3>
+          <p class="text-ink-600 leading-relaxed mb-4">
+            The licensed runtime wheel handles model download, licence verification and ONNX
+            inference without requiring PyTorch on the target machine:
+          </p>
+          <pre class="rounded-md bg-forest-950 p-4 overflow-x-auto text-sm text-forest-50 font-mono"><code>{runtimeInstallCode}</code></pre>
+          <div class="mt-5 rounded-md border border-forest-700/20 bg-forest-50 p-4 text-sm text-ink-600 leading-relaxed">
+            <strong class="text-forest-800">Next step:</strong> request a free one-year trial licence on the
+            <a href="/licensing#trial-application" class="font-semibold text-forest-700 underline underline-offset-4">Licensing page</a>,
+            then paste the key into the dashboard to activate the server.
+          </div>
+        </article>
+
+        <article id="activation" class="scroll-mt-24 rounded-md border border-neutral-200 bg-white p-6 sm:p-8">
+          <h2 class="text-2xl font-bold text-forest-800 mb-4">Licence &amp; activation</h2>
+          <p class="text-ink-600 leading-relaxed mb-5">
+            Africa-TTS Server is activated with a licence key. Trial keys are free for one year,
+            approved automatically and emailed instantly when you apply. Paid Standard and API
+            Hosting licences are issued manually after payment is arranged by email, then sent to
+            you as a signed licence key.
+          </p>
+          <ol class="space-y-3 text-ink-600 list-decimal pl-5 leading-relaxed">
+            <li>
+              Request a key on the
+              <a href="/licensing#trial-application" class="font-semibold text-forest-700 underline underline-offset-4">Licensing page</a>.
+              Trial keys appear on screen and are emailed immediately; paid keys are emailed after
+              payment is confirmed.
+            </li>
+            <li>Open the local dashboard at <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">http://127.0.0.1:8765</code> and go to the <strong>Licence</strong> tab.</li>
+            <li>Paste your licence key (for example <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">ATS1...</code> for a paid licence or <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">ATS-TRIAL-XXXX-XXXX-XXXX-XXXX</code> for a trial) and click <strong>Activate</strong>.</li>
+            <li>
+              Activation verifies the key. When the licensed runtime is installed it downloads and
+              verifies the encrypted model for your device and reports progress: <em>contacting</em>,
+              <em>downloading</em>, <em>verifying</em>, <em>ready</em>.
+            </li>
+            <li>When the model is ready, start the API server from the <strong>Dashboard</strong> tab.</li>
+          </ol>
+          <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div class="rounded-md border border-neutral-200 bg-neutral-50 p-4">
+              <h3 class="font-bold text-forest-800 mb-2">Duration &amp; scope</h3>
+              <p class="text-ink-600 leading-relaxed">
+                A trial licence is valid for one year from the issue date and covers commercial
+                project use. It does not permit selling API inference as a hosted service.
+              </p>
+            </div>
+            <div class="rounded-md border border-neutral-200 bg-neutral-50 p-4">
+              <h3 class="font-bold text-forest-800 mb-2">Device binding &amp; offline use</h3>
+              <p class="text-ink-600 leading-relaxed">
+                Keys are tied to your organisation and licence period. Paid keys can be bound to
+                one Device ID when issued; unbound paid keys and trial keys are bound to the device
+                they activate on. Signed paid keys are verified locally and work offline; trial
+                keys use the licence activation service.
+              </p>
+            </div>
+          </div>
+          <p class="text-sm text-ink-500 leading-relaxed mt-5">
+            Keep your key private: it is tied to your organisation and licence period. Licences are
+            subject to the <a href="/terms" class="font-semibold text-forest-700 underline underline-offset-4">Licence Terms of Use</a>.
+          </p>
+        </article>
+
+        <article id="dashboard" class="scroll-mt-24 rounded-md border border-neutral-200 bg-white p-6 sm:p-8">
+          <h2 class="text-2xl font-bold text-forest-800 mb-4">Using the browser dashboard</h2>
+          <p class="text-ink-600 leading-relaxed mb-5">
+            The control dashboard is loopback-only (bound to <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">127.0.0.1</code>)
+            and protected by a per-launch token. It manages the server on the same machine:
+          </p>
+          <ul class="space-y-3 text-ink-600">
+            <li><strong class="text-forest-800">Dashboard:</strong> see server and engine status, start or stop the API listener, and check queue activity and quick stats.</li>
+            <li><strong class="text-forest-800">Hardware:</strong> detect CPU, memory and GPU, run one-click optimisation and benchmark the current settings.</li>
+            <li><strong class="text-forest-800">Settings:</strong> configure the API host/port, CORS origins, maximum characters, worker threads, batching, queue limits and request timeouts.</li>
+            <li><strong class="text-forest-800">Auth:</strong> turn built-in authentication off (<code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">none</code>), use a bearer token, or create named API keys with optional per-key rate limits.</li>
+            <li><strong class="text-forest-800">Analytics:</strong> request and character counts, audio minutes, latency percentiles, errors, per-language and per-key breakdowns, with JSON/CSV export.</li>
+            <li><strong class="text-forest-800">Licence:</strong> see licence status, activate a key, view activation progress and deactivate the device.</li>
+            <li><strong class="text-forest-800">API:</strong> open the OpenAPI reference for the API listener and copy request examples.</li>
+          </ul>
+          <div class="mt-6 rounded-md border border-forest-700/20 bg-forest-50 p-4 text-sm text-ink-600 leading-relaxed">
+            <strong class="text-forest-800">Deploying behind your own gateway?</strong>
+            Set auth mode to <code class="rounded bg-white px-1.5 py-0.5 text-forest-800">none</code> to turn off
+            built-in authentication and handle auth in your reverse proxy, then bind the API to the
+            interface your proxy can reach.
+          </div>
+        </article>
+
+        <article id="api" class="scroll-mt-24 rounded-md border border-neutral-200 bg-white p-6 sm:p-8">
+          <h2 class="text-2xl font-bold text-forest-800 mb-4">API usage</h2>
+          <p class="text-ink-600 leading-relaxed mb-5">
+            The API listener defaults to <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">http://127.0.0.1:8766</code>.
+            Check health and readiness first:
+          </p>
+          <pre class="rounded-md bg-forest-950 p-4 overflow-x-auto text-sm text-forest-50 font-mono"><code>{healthCode}</code></pre>
+
+          <h3 class="text-lg font-bold text-forest-800 mb-3 mt-7">Authentication</h3>
+          <p class="text-ink-600 leading-relaxed mb-4">
+            In <strong>token</strong> mode send your bearer token; in <strong>apikeys</strong> mode send
+            either a bearer key or an <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">X-API-Key</code> header.
+          </p>
+          <pre class="rounded-md bg-forest-950 p-4 overflow-x-auto text-sm text-forest-50 font-mono"><code>{languagesCode}</code></pre>
+          <pre class="rounded-md bg-forest-950 p-4 overflow-x-auto text-sm text-forest-50 font-mono mt-4"><code>{apiKeyHeaderCode}</code></pre>
+
+          <h3 class="text-lg font-bold text-forest-800 mb-3 mt-7">Synthesise speech</h3>
+          <p class="text-ink-600 leading-relaxed mb-4">
+            <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">POST /v1/tts</code>
+            returns WAV audio by default. Language codes use Africa-TTS codes such as
+            <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">twi</code>
+            and <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">eng</code>.
+            Set <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">format: "json"</code>
+            to receive base64 audio and timing metadata.
+          </p>
+          <pre class="rounded-md bg-forest-950 p-4 overflow-x-auto text-sm text-forest-50 font-mono"><code>{ttsCode}</code></pre>
+          <pre class="rounded-md bg-forest-950 p-4 overflow-x-auto text-sm text-forest-50 font-mono mt-4"><code>{jsonCode}</code></pre>
+
+          <h3 class="text-lg font-bold text-forest-800 mb-3 mt-7">Streaming</h3>
+          <p class="text-ink-600 leading-relaxed mb-4">
+            <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">POST /v1/tts/stream</code>
+            streams WAV audio as chunks are generated.
+          </p>
+          <pre class="rounded-md bg-forest-950 p-4 overflow-x-auto text-sm text-forest-50 font-mono"><code>{streamCode}</code></pre>
+
+          <h3 class="text-lg font-bold text-forest-800 mb-3 mt-7">Batch requests</h3>
+          <p class="text-ink-600 leading-relaxed mb-4">
+            <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">POST /v1/tts/batch</code>
+            accepts up to 32 items and queues them together, returning per-item results with base64 WAV audio.
+          </p>
+          <pre class="rounded-md bg-forest-950 p-4 overflow-x-auto text-sm text-forest-50 font-mono"><code>{batchCode}</code></pre>
+
+          <h3 class="text-lg font-bold text-forest-800 mb-3 mt-7">Async jobs</h3>
+          <p class="text-ink-600 leading-relaxed mb-4">
+            Use asynchronous jobs when a client should not hold a request open while queued:
+          </p>
+          <pre class="rounded-md bg-forest-950 p-4 overflow-x-auto text-sm text-forest-50 font-mono"><code>{jobsCode}</code></pre>
+
+          <h3 class="text-lg font-bold text-forest-800 mb-3 mt-7">Python example</h3>
+          <pre class="rounded-md bg-forest-950 p-4 overflow-x-auto text-sm text-forest-50 font-mono"><code>{pythonCode}</code></pre>
+
+          <h3 class="text-lg font-bold text-forest-800 mb-3 mt-7">Endpoints</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm border border-neutral-200 rounded-md">
+              <thead class="bg-neutral-50 text-forest-800">
+                <tr>
+                  <th class="px-3 py-2 font-semibold">Method &amp; path</th>
+                  <th class="px-3 py-2 font-semibold">Purpose</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-neutral-200 text-ink-600">
+                <tr><td class="px-3 py-2 font-mono">GET /health</td><td class="px-3 py-2">Process health, version and engine info</td></tr>
+                <tr><td class="px-3 py-2 font-mono">GET /ready</td><td class="px-3 py-2">Readiness: workers running and licence valid</td></tr>
+                <tr><td class="px-3 py-2 font-mono">GET /v1/languages</td><td class="px-3 py-2">Available languages supported by the engine</td></tr>
+                <tr><td class="px-3 py-2 font-mono">GET /v1/voices</td><td class="px-3 py-2">Available voices</td></tr>
+                <tr><td class="px-3 py-2 font-mono">POST /v1/tts</td><td class="px-3 py-2">Synchronous synthesis (WAV or JSON)</td></tr>
+                <tr><td class="px-3 py-2 font-mono">POST /v1/tts/stream</td><td class="px-3 py-2">Streaming WAV synthesis</td></tr>
+                <tr><td class="px-3 py-2 font-mono">POST /v1/tts/batch</td><td class="px-3 py-2">Synthesise up to 32 texts in one request</td></tr>
+                <tr><td class="px-3 py-2 font-mono">POST /v1/jobs</td><td class="px-3 py-2">Create an async synthesis job</td></tr>
+                <tr><td class="px-3 py-2 font-mono">GET /v1/jobs/{'{job_id}'}</td><td class="px-3 py-2">Job state and metadata</td></tr>
+                <tr><td class="px-3 py-2 font-mono">GET /v1/jobs/{'{job_id}'}/audio</td><td class="px-3 py-2">Download finished job audio</td></tr>
+                <tr><td class="px-3 py-2 font-mono">DELETE /v1/jobs/{'{job_id}'}</td><td class="px-3 py-2">Cancel and remove a job</td></tr>
+                <tr><td class="px-3 py-2 font-mono">GET /metrics</td><td class="px-3 py-2">Prometheus metrics for API usage and queue</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-ink-600 text-sm leading-relaxed mt-4">
+            Response headers include <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-forest-800">X-Job-Id</code>,
+            <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-forest-800">X-Audio-Duration</code>,
+            <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-forest-800">X-Sample-Rate</code>,
+            <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-forest-800">X-Queue-Wait-Ms</code> and
+            <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-forest-800">X-Run-Ms</code>.
+            Prometheus scraping example:
+          </p>
+          <pre class="rounded-md bg-forest-950 p-4 overflow-x-auto text-sm text-forest-50 font-mono mt-3"><code>{metricsCode}</code></pre>
+        </article>
+
+        <article id="configuration" class="scroll-mt-24 rounded-md border border-neutral-200 bg-white p-6 sm:p-8">
+          <h2 class="text-2xl font-bold text-forest-800 mb-4">Configuration</h2>
+          <p class="text-ink-600 leading-relaxed mb-4">
+            Most settings are edited from the browser dashboard and saved immediately. The server
+            keeps its configuration, licence data and analytics in a per-user application folder:
+          </p>
+          <pre class="rounded-md bg-forest-950 p-4 overflow-x-auto text-sm text-forest-50 font-mono"><code>{dataDirCode}</code></pre>
+          <div class="mt-5 overflow-x-auto">
+            <table class="w-full text-left text-sm border border-neutral-200 rounded-md">
+              <thead class="bg-neutral-50 text-forest-800">
+                <tr>
+                  <th class="px-3 py-2 font-semibold">Setting</th>
+                  <th class="px-3 py-2 font-semibold">Default</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-neutral-200 text-ink-600">
+                <tr><td class="px-3 py-2">Control dashboard</td><td class="px-3 py-2 font-mono">127.0.0.1:8765</td></tr>
+                <tr><td class="px-3 py-2">API listener</td><td class="px-3 py-2 font-mono">off · 127.0.0.1:8766</td></tr>
+                <tr><td class="px-3 py-2">Authentication</td><td class="px-3 py-2 font-mono">token</td></tr>
+                <tr><td class="px-3 py-2">Max characters per request</td><td class="px-3 py-2 font-mono">4000</td></tr>
+                <tr><td class="px-3 py-2">Worker threads / batch size</td><td class="px-3 py-2 font-mono">1 / 1</td></tr>
+                <tr><td class="px-3 py-2">Queue size / wait / request timeout</td><td class="px-3 py-2 font-mono">128 / 30 s / 120 s</td></tr>
+                <tr><td class="px-3 py-2">Hardware profile</td><td class="px-3 py-2 font-mono">auto</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-ink-600 leading-relaxed mt-4 text-sm">
+            When the API listener is publicly reachable, use authentication token or named API keys.
+            Setting auth mode to <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-forest-800">none</code>
+            disables the built-in check only when you put your own authentication layer in front.
+          </p>
+        </article>
+
+        <article id="hardware" class="scroll-mt-24 rounded-md border border-neutral-200 bg-white p-6 sm:p-8">
+          <h2 class="text-2xl font-bold text-forest-800 mb-4">Hardware &amp; optimisation</h2>
+          <p class="text-ink-600 leading-relaxed mb-5">
+            Africa-TTS Server is CPU-first and also uses a GPU when one is available. Open the
+            <strong>Hardware</strong> tab and click <strong>Detect hardware</strong> to see the
+            detected CPU cores, memory and accelerator, then use one-click optimisation to apply
+            a recommended profile:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+            <div class="rounded-md border border-neutral-200 bg-neutral-50 p-4">
+              <h3 class="font-bold text-forest-800 mb-1">auto</h3>
+              <p class="text-ink-600 leading-relaxed">Picks a sensible profile from the detected hardware and model engine.</p>
+            </div>
+            <div class="rounded-md border border-neutral-200 bg-neutral-50 p-4">
+              <h3 class="font-bold text-forest-800 mb-1">performance</h3>
+              <p class="text-ink-600 leading-relaxed">Uses more threads and memory for faster synthesis on capable machines.</p>
+            </div>
+            <div class="rounded-md border border-neutral-200 bg-neutral-50 p-4">
+              <h3 class="font-bold text-forest-800 mb-1">balanced</h3>
+              <p class="text-ink-600 leading-relaxed">A middle ground for shared desktops and small servers.</p>
+            </div>
+            <div class="rounded-md border border-neutral-200 bg-neutral-50 p-4">
+              <h3 class="font-bold text-forest-800 mb-1">low-memory</h3>
+              <p class="text-ink-600 leading-relaxed">Reduces threads and batching for small VMs, containers and single-board computers such as Raspberry Pi.</p>
+            </div>
+          </div>
+          <p class="text-ink-600 leading-relaxed mt-5">
+            Use <strong>Benchmark</strong> after optimising to see synthesis time on your hardware.
+            For busy deployments, raise workers or batch size only while memory allows; requests
+            beyond the queue limit receive <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">429</code>
+            with <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">Retry-After</code>.
+          </p>
+        </article>
+
+        <article id="troubleshooting" class="scroll-mt-24 rounded-md border border-neutral-200 bg-white p-6 sm:p-8">
+          <h2 class="text-2xl font-bold text-forest-800 mb-4">Troubleshooting</h2>
+          <div class="space-y-4 text-sm">
+            <div class="rounded-md border border-neutral-200 bg-neutral-50 p-4">
+              <h3 class="font-bold text-forest-800 mb-1">“Licensed runtime wheel is not installed”</h3>
+              <p class="text-ink-600 leading-relaxed">Install the runtime with <code class="rounded bg-white px-1.5 py-0.5 text-forest-800">pip install africa-tts-runtime</code> and restart <code class="rounded bg-white px-1.5 py-0.5 text-forest-800">africa-tts-server</code>.</p>
+            </div>
+            <div class="rounded-md border border-neutral-200 bg-neutral-50 p-4">
+              <h3 class="font-bold text-forest-800 mb-1">Licence is invalid or expired</h3>
+              <p class="text-ink-600 leading-relaxed">Check the licence dates in your confirmation email, confirm the clock on the machine is correct, and re-activate using your key in the Licence tab. Trial keys run for one year from issue.</p>
+            </div>
+            <div class="rounded-md border border-neutral-200 bg-neutral-50 p-4">
+              <h3 class="font-bold text-forest-800 mb-1">401 Unauthorized</h3>
+              <p class="text-ink-600 leading-relaxed">Send the bearer token or an enabled API key in the <code class="rounded bg-white px-1.5 py-0.5 text-forest-800">Authorization</code> or <code class="rounded bg-white px-1.5 py-0.5 text-forest-800">X-API-Key</code> header. If you disabled built-in auth, any header is ignored and your gateway must enforce access.</p>
+            </div>
+            <div class="rounded-md border border-neutral-200 bg-neutral-50 p-4">
+              <h3 class="font-bold text-forest-800 mb-1">403 or 503 from the API</h3>
+              <p class="text-ink-600 leading-relaxed">403 usually means the licence is not valid or the engine is not ready; 503 can mean the API workers are stopped, the engine failed to load, or the licence is unenforced. Check the Dashboard status and logs.</p>
+            </div>
+            <div class="rounded-md border border-neutral-200 bg-neutral-50 p-4">
+              <h3 class="font-bold text-forest-800 mb-1">429 Too Many Requests</h3>
+              <p class="text-ink-600 leading-relaxed">The request queue is full or a per-key rate limit was exceeded. Retry after the <code class="rounded bg-white px-1.5 py-0.5 text-forest-800">Retry-After</code> delay or raise queue/worker limits in Settings.</p>
+            </div>
+            <div class="rounded-md border border-neutral-200 bg-neutral-50 p-4">
+              <h3 class="font-bold text-forest-800 mb-1">Browser does not open</h3>
+              <p class="text-ink-600 leading-relaxed">Open <code class="rounded bg-white px-1.5 py-0.5 text-forest-800">http://127.0.0.1:8765</code> manually. If the port is in use, start with another UI port or close the process already listening on it.</p>
+            </div>
+            <div class="rounded-md border border-neutral-200 bg-neutral-50 p-4">
+              <h3 class="font-bold text-forest-800 mb-1">Moving to a new machine</h3>
+              <p class="text-ink-600 leading-relaxed">Deactivate the old installation from the Licence tab if possible, then activate the same key on the new device. Keep your key email for the licence dates.</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-forest-900 text-white py-14 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div>
+        <h2 class="text-2xl font-bold mb-2">Ready to run Africa-TTS Server?</h2>
+        <p class="max-w-xl text-white/80 leading-relaxed text-sm">
+          Request a free one-year trial licence key, or talk to us about a commercial or API
+          hosting licence for your organisation.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href="/licensing#trial-application" class="inline-flex items-center rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-forest-800 hover:bg-forest-50 transition-colors">
+          Get a free trial key
+        </a>
+        <a href="/licensing" class="inline-flex items-center rounded-full border border-white/40 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors">
+          View licensing
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+</Base>

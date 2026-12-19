@@ -18,6 +18,8 @@ import {
   verifyAdminLoginToken,
   safeApplication,
 } from './src/lib/trial-licenses.mjs';
+import { createPaidLicense, listPaidLicenses, resendPaidLicenseEmail } from './src/lib/paid-licenses.mjs';
+import { renderAdminPage } from './src/lib/admin-page.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -214,9 +216,15 @@ app.post(['/api/trial-license', '/.netlify/functions/trial-license'], async (req
     const application = await createTrialApplication(req.body || {});
     return res.status(201).json({
       ok: true,
-      message: 'Trial licence application submitted. You will receive an email after review.',
+      message: 'Your free one-year trial licence has been issued. Your licence key is below and has been emailed to you.',
       id: application.id,
       status: application.status,
+      plan: application.plan,
+      licenseKey: application.licenseKey,
+      licenseFrom: application.licenseFrom,
+      licenseTo: application.licenseTo,
+      emailSent: application.applicantNotified,
+      docsUrl: '/docs',
     });
   } catch (err) {
     return res.status(400).json({ ok: false, error: err.message || 'Could not submit application.' });
@@ -253,9 +261,36 @@ app.post('/api/admin/trial-licenses/logout', (req, res) => {
   return res.json({ ok: true, message: 'Logged out.' });
 });
 
-app.use('/api/admin/trial-licenses', (req, res, next) => {
+app.use('/api/admin', (req, res, next) => {
   if (isAdminAuthorized(req)) return next();
   return res.status(401).json({ error: 'Unauthorized' });
+});
+
+app.get('/api/admin/paid-licenses', async (req, res) => {
+  try {
+    const licenses = await listPaidLicenses();
+    return res.json({ licenses });
+  } catch (err) {
+    return res.status(500).json({ error: 'Could not load paid licences.' });
+  }
+});
+
+app.post('/api/admin/paid-licenses', async (req, res) => {
+  try {
+    const license = await createPaidLicense(req.body || {});
+    return res.status(201).json({ ok: true, license });
+  } catch (err) {
+    return res.status(400).json({ ok: false, error: err.message || 'Could not generate paid licence.' });
+  }
+});
+
+app.post('/api/admin/paid-licenses/:id/email', async (req, res) => {
+  try {
+    const result = await resendPaidLicenseEmail(req.params.id);
+    return res.json({ ok: true, license: result.license, emailSent: result.emailSent });
+  } catch (err) {
+    return res.status(400).json({ ok: false, error: err.message || 'Could not email paid licence.' });
+  }
 });
 
 app.get('/api/admin/trial-licenses', async (req, res) => {
@@ -289,236 +324,8 @@ app.post('/api/admin/trial-licenses/:id/reject', async (req, res) => {
   }
 });
 
-app.get('/admin/trial-licenses', (req, res) => {
-  res.type('html').send(`<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AfriSpeech Admin</title>
-  <style>
-    body { font-family: Inter, system-ui, sans-serif; background:#fafafa; color:#101813; margin:0; }
-    header, main { max-width: 1100px; margin: auto; padding: 24px; }
-    h1 { color:#1B4332; }
-    .card { background:#fff; border:1px solid #E4E4E7; border-radius:10px; padding:18px; margin-bottom:14px; }
-    .row { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
-    .muted { color:#525D56; font-size:14px; }
-    input { width:180px; padding:8px 10px; border:1px solid #D4DAD6; border-radius:8px; }
-    button { border:0; border-radius:999px; padding:8px 14px; font-weight:600; cursor:pointer; }
-    button:disabled { opacity:.6; cursor:not-allowed; }
-    .primary { background:#1B4332; color:white; }
-    .secondary { background:#eee; color:#333; }
-    .status { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:#2D6A4F; }
-    .error { color:#a3271d; font-size:14px; margin-top:8px; }
-  </style>
-</head>
-<body>
-<header>
-  <h1>Admin Access</h1>
-  <p class="muted">Sign in with a one-time email link.</p>
-</header>
-<main id="app"><p class="muted">Loading…</p></main>
-<script>
-  const app = document.getElementById('app');
-  let applications = [];
-
-  async function requestLoginLink() {
-    const button = document.getElementById('request-login-link');
-    const message = document.getElementById('login-message');
-    const error = document.getElementById('login-error');
-    button.disabled = true;
-    message.textContent = 'Sending link…';
-    error.textContent = '';
-    try {
-      const res = await fetch('/api/admin/trial-licenses/login/request', { method: 'POST' });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Could not send login link.');
-      message.textContent = 'Check your inbox, then click the login link.';
-    } catch (err) {
-      error.textContent = err.message;
-    } finally {
-      button.disabled = false;
-    }
-  }
-
-  function renderLogin() {
-    app.replaceChildren();
-
-    const section = document.createElement('section');
-    section.className = 'card';
-
-    const heading = document.createElement('h2');
-    heading.textContent = 'Admin login';
-    section.append(heading);
-
-    const description = document.createElement('p');
-    description.className = 'muted';
-    description.textContent = 'Use the one-time login link sent to michseth@afrispeech.org.';
-    section.append(description);
-
-    const requestRow = document.createElement('div');
-    requestRow.className = 'row';
-    requestRow.style.alignItems = 'center';
-    requestRow.style.margin = '14px 0';
-
-    const requestButton = document.createElement('button');
-    requestButton.id = 'request-login-link';
-    requestButton.className = 'primary';
-    requestButton.type = 'button';
-    requestButton.textContent = 'Send login link';
-
-    const loginMessage = document.createElement('span');
-    loginMessage.id = 'login-message';
-    loginMessage.className = 'muted';
-
-    requestRow.append(requestButton, loginMessage);
-    section.append(requestRow);
-
-    const loginError = document.createElement('div');
-    loginError.id = 'login-error';
-    loginError.className = 'error';
-    section.append(loginError);
-
-    app.append(section);
-
-    if (new URLSearchParams(window.location.search).get('login') === 'failed') {
-      loginError.textContent = 'That login link is invalid or expired. Request a new one.';
-    }
-
-    requestButton.addEventListener('click', requestLoginLink);
-  }
-
-  function renderApplications() {
-    app.replaceChildren();
-
-    if (!applications.length) {
-      const empty = document.createElement('p');
-      empty.className = 'muted';
-      empty.textContent = 'No trial licence applications yet.';
-      app.append(empty);
-      return;
-    }
-
-    applications.forEach((a) => {
-      const card = document.createElement('div');
-      card.className = 'card';
-
-      const topRow = document.createElement('div');
-      topRow.className = 'row';
-
-      const titleBlock = document.createElement('div');
-      const status = document.createElement('div');
-      status.className = 'status';
-      status.textContent = a.status;
-      const name = document.createElement('h2');
-      name.textContent = a.organization;
-      titleBlock.append(status, name);
-
-      const dates = document.createElement('div');
-      dates.className = 'muted';
-      dates.textContent = a.requestedFrom + ' to ' + a.requestedTo;
-
-      topRow.append(titleBlock, dates);
-      card.append(topRow);
-
-      const requester = document.createElement('p');
-      requester.className = 'muted';
-      const requesterStrong = document.createElement('strong');
-      requesterStrong.textContent = 'Requester: ';
-      requester.append(requesterStrong, document.createTextNode(a.requesterName + ' (' + a.position + '), ' + a.country + ' — ' + a.email));
-      card.append(requester);
-
-      const useCase = document.createElement('p');
-      const useCaseStrong = document.createElement('strong');
-      useCaseStrong.textContent = 'Use case: ';
-      useCase.append(useCaseStrong, document.createTextNode(a.useCase));
-      card.append(useCase);
-
-      const languages = document.createElement('p');
-      languages.className = 'muted';
-      const languagesStrong = document.createElement('strong');
-      languagesStrong.textContent = 'Languages: ';
-      languages.append(languagesStrong, document.createTextNode(a.languageNames.join(', ')));
-      card.append(languages);
-
-      if (a.status === 'approved' && a.licenseFrom) {
-        const approved = document.createElement('p');
-        approved.className = 'muted';
-        const approvedStrong = document.createElement('strong');
-        approvedStrong.textContent = 'Approved licence: ';
-        approved.append(approvedStrong, document.createTextNode(a.licenseFrom + ' to ' + a.licenseTo));
-        card.append(approved);
-      }
-
-      const actionRow = document.createElement('div');
-      actionRow.className = 'row';
-      actionRow.style.marginTop = '10px';
-      actionRow.style.alignItems = 'center';
-
-      const note = document.createElement('div');
-      if (a.status === 'approved') {
-        note.textContent = a.approvalEmailSent ? 'Approval email sent' : 'Approved, email failed';
-      } else {
-        note.textContent = 'Pending review';
-      }
-
-      const actions = document.createElement('div');
-      if (a.status === 'pending') {
-        const approveButton = document.createElement('button');
-        approveButton.className = 'primary';
-        approveButton.type = 'button';
-        approveButton.textContent = 'Approve & email';
-        approveButton.dataset.id = a.id;
-        approveButton.addEventListener('click', (event) => window.approveApplication(event));
-
-        const rejectButton = document.createElement('button');
-        rejectButton.className = 'secondary';
-        rejectButton.type = 'button';
-        rejectButton.textContent = 'Reject';
-        rejectButton.dataset.id = a.id;
-        rejectButton.addEventListener('click', (event) => window.rejectApplication(event));
-
-        actions.append(approveButton, rejectButton);
-      }
-
-      actionRow.append(note, actions);
-      card.append(actionRow);
-      app.append(card);
-    });
-  }
-
-  async function loadApplications() {
-    const res = await fetch('/api/admin/trial-licenses', { credentials: 'include' });
-    if (res.status === 401) {
-      renderLogin();
-      return;
-    }
-
-    const data = await res.json();
-    applications = data.applications || [];
-    renderApplications();
-  }
-
-  window.approveApplication = async (event) => {
-    const id = event.target.dataset.id;
-    event.target.disabled = true;
-    const res = await fetch('/api/admin/trial-licenses/' + id + '/approve', { method: 'POST', credentials: 'include' });
-    const data = await res.json();
-    if (!res.ok) alert(data.error || 'Approval failed.');
-    await loadApplications();
-  };
-
-  window.rejectApplication = async (event) => {
-    const id = event.target.dataset.id;
-    event.target.disabled = true;
-    await fetch('/api/admin/trial-licenses/' + id + '/reject', { method: 'POST', credentials: 'include' });
-    await loadApplications();
-  };
-
-  loadApplications();
-</script>
-</body>
-</html>`);
+app.get(['/admin/trial-licenses', '/admin/licenses'], (req, res) => {
+  res.type('html').send(renderAdminPage());
 });
 app.get(['/admin', '/admin/'], (req, res) => {
   res.redirect(301, '/admin/trial-licenses');
