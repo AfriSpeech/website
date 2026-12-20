@@ -7,70 +7,69 @@ import CountryPicker from '../components/CountryPicker.astro';
 
 const plans = [
   {
-    title: 'Non-Commercial',
+    title: 'Free & Open',
     price: 'Free',
-    cadence: 'for research, education, NGO, government and community work',
-    summary: 'Use the open 110M Africa-TTS model and open inference engine for non-commercial work and your own integrations.',
+    cadence: 'open server, GUI and 110M model',
+    summary: 'Africa-TTS Server and the open 110M GGUF model are free to install, inspect and run on your own hardware.',
     includes: [
-      'Non-commercial use of the 110M Africa-TTS model and open inference engine',
-      'Build your own tools, apps and workflows with the open-source engine',
-      'Research, education, public-interest and community projects',
-      'Community support',
+      'Open Africa-TTS Server with local GUI and HTTP API',
+      'Open 110M GGUF model and audio.cpp runtime adapter',
+      'Custom voices, analytics and local settings',
+      'Use for research, education, community, public-interest and commercial projects',
     ],
-    audience: 'Best for academic, non-profit, public-sector teams and developers doing their own integration work.',
-    cta: 'View Africa-TTS on GitHub',
-    ctaHref: 'https://github.com/AfriSpeech/africa-tts',
-    external: true,
+    audience: 'Best for developers, researchers, NGOs, public-sector teams and anyone who wants a local African-language TTS server without a licence key.',
+    cta: 'Get started',
+    ctaHref: '/docs#quickstart',
   },
   {
-    title: 'Standard Licence',
+    title: 'Commercial 40M Access',
     price: '$595',
-    cadence: 'per year, for commercial use',
-    summary: 'Africa-TTS Server with our best and fastest model included, for commercial use in your own products and workflows.',
+    cadence: 'per year, for commercial use of the 40M model',
+    summary: 'Get access to our best and fastest commercial 40M model.',
     includes: [
-      'Africa-TTS Server app with browser GUI and local API',
-      'Our best and fastest model included for commercial use',
-      'Streaming, batching, analytics and one-click hardware optimisation',
-      'Deployment on your own hardware, with updates and maintenance guidance',
+      'Access to the commercial 40M GGUF model',
+      'Works with the free Africa-TTS Server GUI and API',
+      'Commercial use in your own products and workflows',
+      'Setup and updates guidance by email',
     ],
-    audience: 'Best for teams building African-language speech into a product or workflow.',
-    cta: 'Request standard licence',
-    ctaHref: 'mailto:michseth@afrispeech.org',
+    audience: 'Best for teams building African-language speech into a commercial product or workflow.',
+    cta: 'Request 40M access',
+    ctaHref: 'mailto:michseth@afrispeech.org?subject=Africa-TTS%2040M%20access',
   },
   {
     title: 'API Hosting Licence',
     price: '$2,995',
-    cadence: 'per year, for hosting the server as an API',
-    summary: 'Host Africa-TTS Server and our best and fastest model as a commercial API inference service.',
+    cadence: 'per year, for hosting a commercial API',
+    summary: 'Use the commercial 40M model to host Africa-TTS Server as a paid API or inference service.',
     includes: [
+      'Commercial 40M GGUF access',
       'Commercial hosting of Africa-TTS Server as an API or inference service',
-      'Our best and fastest model included for hosted inference',
       'Serving inference to customers as a hosted product',
-      'Priority support, release updates, queue and usage analytics',
+      'Priority support and release updates',
     ],
     audience: 'Best for platforms that plan to sell or serve API inference.',
-    cta: 'Request hosting licence',
-    ctaHref: 'mailto:michseth@afrispeech.org',
+    cta: 'Request hosting access',
+    ctaHref: 'mailto:michseth@afrispeech.org?subject=Africa-TTS%20API%20hosting',
   },
 ];
 ---
 
 <Base
-  title="Licensing"
-  description="Licence Africa-TTS Server for a free one-year trial, non-commercial, commercial project or API hosting use. Licensing fees support AfriSpeech's non-profit African AI research."
+  title="Trials & commercial access"
+  description="Request a free one-year trial of the open Africa-TTS 110M model, or arrange manual Hugging Face access to the commercial 40M model."
 >
   <Navigation slot="nav" />
 
   <section class="bg-white border-b border-neutral-200 pt-20 pb-14 sm:pt-24 sm:pb-16">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-4">Licensing</p>
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-4">Trials &amp; commercial access</p>
       <h1 class="max-w-3xl text-3xl sm:text-4xl font-bold text-forest-800 tracking-tight leading-tight mb-4">
-        Licence Africa-TTS Server for your work
+        Run Africa-TTS locally. Upgrade only for the 40M model.
       </h1>
       <p class="max-w-2xl text-lg text-ink-500 leading-relaxed">
-        Africa-TTS Server is our licensed product: a local, browser-based server and API for
-        running Africa-TTS models on your own hardware. Start with a free one-year trial key, or
-        choose a plan for non-commercial, commercial or API hosting use.
+        Africa-TTS Server is open and runs the public 110M GGUF model with the audio.cpp runtime.
+        There are no licence keys, device binding or activation steps. The commercial 40M model is
+        available to paid customers with a Hugging Face access token entered in Africa-TTS Server Settings.
       </p>
     </div>
   </section>
@@ -79,18 +78,17 @@ const plans = [
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="rounded-md border border-forest-700/20 bg-forest-50 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div>
-          <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-2">Free Trial Licence</p>
-          <h2 class="text-2xl font-bold text-forest-800 mb-2">Try Africa-TTS Server free for one year</h2>
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-2">Free one-year trial</p>
+          <h2 class="text-2xl font-bold text-forest-800 mb-2">Request a one-year trial for the 110M model</h2>
           <p class="max-w-3xl text-ink-600 leading-relaxed">
-            Every organisation can request a free one-year trial licence for Africa-TTS Server,
-            with our best and fastest model included. Trial requests are approved automatically:
-            you receive your licence key, licence dates and a setup link straight away on screen
-            and by email.
+            Apply below and an admin reviews your request. If approved, you receive an email with your
+            one-year trial dates and setup instructions. The trial covers the open 110M model and the
+            Africa-TTS Server GUI/API; no key is issued. The commercial 40M model is not included.
           </p>
         </div>
         <div class="flex flex-wrap gap-3 shrink-0">
-          <a href="#trial-application" class="inline-flex items-center rounded-full bg-forest-800 px-5 py-2.5 text-sm font-semibold text-white hover:bg-forest-900 transition-colors">
-            Request trial licence
+          <a href="#trial-application" class="inline-flex items-center rounded-full bg-forest-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-forest-800 transition-colors">
+            Request a trial
           </a>
           <a href="/docs" class="inline-flex items-center rounded-full border border-forest-700 px-5 py-2.5 text-sm font-semibold text-forest-800 hover:bg-white transition-colors">
             Setup docs
@@ -102,8 +100,8 @@ const plans = [
 
   <section class="bg-neutral-50 border-b border-neutral-200 py-14 sm:py-16">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-2">Plans</p>
-      <h2 class="text-2xl font-bold text-forest-800 mb-8">Choose the right licence</h2>
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-2">Options</p>
+      <h2 class="text-2xl font-bold text-forest-800 mb-8">Open server, commercial model</h2>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {plans.map(plan => (
@@ -131,7 +129,7 @@ const plans = [
               href={plan.ctaHref}
               target={plan.external ? '_blank' : undefined}
               rel={plan.external ? 'noopener noreferrer' : undefined}
-              class="inline-flex items-center justify-center gap-1 rounded-full bg-forest-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-forest-900"
+              class="inline-flex items-center justify-center gap-1 rounded-full bg-forest-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-forest-800"
             >
               {plan.cta}{plan.external ? <span aria-hidden="true">&rarr;</span> : null}
             </a>
@@ -140,21 +138,16 @@ const plans = [
       </div>
 
       <div class="mt-8 rounded-md border border-forest-700/20 bg-forest-50 p-5">
-        <h3 class="text-base font-bold text-forest-800 mb-2">Commercial use vs. API resale</h3>
+        <h3 class="text-base font-bold text-forest-800 mb-2">How commercial 40M access works</h3>
         <p class="text-sm leading-relaxed text-ink-600">
-          The Non-Commercial licence applies to the open 110M Africa-TTS model and open inference
-          engine, so developers can build their own work without a commercial fee. The Standard
-          Licence applies to Africa-TTS Server with our best and fastest model included for
-          commercial projects, products and integrations, but does not permit commercialising
-          the server by reselling API inference as a standalone service. If you plan to host
-          Africa-TTS Server and serve inference to customers as an API, choose the API Hosting
-          Licence. Paid licences are issued manually after payment: contact
+          The Standard and API Hosting options cover the commercial 40M model. Contact
           <a href="mailto:michseth@afrispeech.org" class="font-semibold text-forest-700 underline underline-offset-4">michseth@afrispeech.org</a>
-          to arrange payment; once it is confirmed we generate a signed licence key for your
-          chosen plan and email it to you. The key activates the server from its Licence tab and
-          can be bound to one device. See the
-          <a href="/docs" class="font-semibold text-forest-700 underline underline-offset-4">Africa-TTS Server documentation</a>
-          for installation, activation and API usage.
+          to arrange payment. Once payment is confirmed, we provide the Hugging Face access token
+          for the commercial 40M model. In Africa-TTS Server, open <strong>Settings</strong>, select
+          <strong>Africa-TTS 40M</strong>, paste the token and save. There is no licence key,
+          device binding or activation step.
+          See the <a href="/docs" class="font-semibold text-forest-700 underline underline-offset-4">Africa-TTS Server documentation</a>
+          for installation and API usage.
         </p>
       </div>
     </div>
@@ -163,14 +156,13 @@ const plans = [
   <section id="trial-application" class="bg-white border-b border-neutral-200 py-14 sm:py-16">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl">
-        <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-2">Trial Licence Application</p>
-        <h2 class="text-2xl font-bold text-forest-800 mb-3">Request your free one-year trial licence</h2>
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-2">Trial application</p>
+        <h2 class="text-2xl font-bold text-forest-800 mb-3">Request a free one-year trial</h2>
         <p class="text-ink-600 leading-relaxed">
-          Fill in the form and your Africa-TTS Server trial licence is approved automatically.
-          You will receive your licence key on this page and by email, along with the licence
-          duration and a link to the setup guide. The trial includes our best and fastest model,
-          is free for one year and covers commercial project use; it does not permit API
-          inference resale.
+          Tell us a little about your organisation and use case. An admin reviews each request and
+          approves or rejects it. Approved trials run for one year and include the open 110M model
+          and Africa-TTS Server setup instructions. The trial does not include the commercial 40M
+          model and does not permit API inference resale.
         </p>
         <p class="mt-3 text-sm text-ink-500">
           New to the server? Read the <a href="/docs" class="font-semibold text-forest-700 underline underline-offset-4">Africa-TTS Server documentation</a>
@@ -219,71 +211,55 @@ const plans = [
         <div class="mt-6 flex items-start gap-3">
           <input id="termsAccepted" name="termsAccepted" type="checkbox" required class="mt-1 h-4 w-4 rounded border-neutral-300 text-forest-700 focus:ring-forest-500" />
           <label for="termsAccepted" class="text-sm text-ink-600">
-            I agree to the <a href="/terms" class="font-semibold text-forest-700 underline underline-offset-4">Licence Terms of Use</a>, including the trial licence scope, acceptable use rules and liability terms.
+            I agree to the <a href="/terms" class="font-semibold text-forest-700 underline underline-offset-4">Terms of Use</a>, including the trial scope, acceptable use rules and liability terms.
           </label>
         </div>
 
         <div class="mt-8 flex flex-wrap items-center gap-4">
-          <button type="submit" class="inline-flex items-center rounded-full bg-forest-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-forest-900 disabled:opacity-60">
-            Get my free one-year licence key
+          <button type="submit" class="inline-flex items-center rounded-full bg-forest-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-forest-800 disabled:opacity-60">
+            Submit trial application
           </button>
           <span id="trial-license-status" class="text-sm text-ink-500" aria-live="polite"></span>
         </div>
       </form>
 
       <div id="trial-license-result" class="mt-8 hidden max-w-3xl rounded-md border border-forest-700/20 bg-forest-50 p-6 shadow-card" aria-live="polite">
-        <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-2">Trial licence issued</p>
-        <h3 class="text-xl font-bold text-forest-800 mb-2">Your Africa-TTS Server licence key</h3>
-        <p class="text-sm text-ink-600 mb-4">
-          Keep this key safe. <span id="trial-result-email-note"></span>
-        </p>
-        <div class="flex flex-wrap items-center gap-3 mb-4">
-          <code id="trial-result-key" class="rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm sm:text-base font-mono font-semibold text-forest-800 break-all"></code>
-          <button id="trial-copy-key" type="button" class="inline-flex items-center rounded-full border border-forest-700 px-4 py-2 text-sm font-semibold text-forest-800 hover:bg-white transition-colors">
-            Copy key
-          </button>
-        </div>
-        <p class="text-sm text-ink-600 mb-2">
-          <strong class="text-forest-800">Licence duration:</strong>
-          <span id="trial-result-period"></span> (one year, free)
-        </p>
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-2">Application received</p>
+        <h3 class="text-xl font-bold text-forest-800 mb-2">Waiting for admin review</h3>
+        <p id="trial-result-message" class="text-sm text-ink-600 mb-4"></p>
         <p class="text-sm text-ink-600 mb-5">
-          <strong class="text-forest-800">Licence scope:</strong> trial use of Africa-TTS Server for commercial projects. Does not permit API inference resale.
+          <strong class="text-forest-800">Requested period:</strong>
+          <span id="trial-result-period"></span> (one year, free). Approved trials cover the open 110M model only.
         </p>
-        <div class="flex flex-wrap gap-3">
-          <a href="/docs#quickstart" class="inline-flex items-center rounded-full bg-forest-800 px-5 py-2.5 text-sm font-semibold text-white hover:bg-forest-900 transition-colors">
-            Set up Africa-TTS Server
-          </a>
-          <a href="/docs#activation" class="inline-flex items-center rounded-full border border-forest-700 px-5 py-2.5 text-sm font-semibold text-forest-800 hover:bg-white transition-colors">
-            How to activate your key
-          </a>
-        </div>
+        <a href="/docs#quickstart" class="inline-flex items-center rounded-full bg-forest-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-forest-800 transition-colors">
+          Read the setup docs
+        </a>
       </div>
     </div>
   </section>
 
   <section class="bg-neutral-50 border-b border-neutral-200 py-14 sm:py-16">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-2">Licensing in context</p>
-      <h2 class="text-2xl font-bold text-forest-800 mb-6">Licensing supports African AI research</h2>
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-2">Why access fees exist</p>
+      <h2 class="text-2xl font-bold text-forest-800 mb-6">Access fees support African AI research</h2>
       <p class="max-w-3xl text-ink-600 leading-relaxed">
-        AfriSpeech is a non-profit African AI research lab. Licensing fees are used to sustain our
-        research, maintain and update Africa-TTS, expand high-quality African language data, and
-        keep tools available for public, educational and community benefit. Licensing helps us remain
-        committed to open, responsible African-language AI that others can build on.
+        AfriSpeech is a non-profit African AI research lab. Fees for the commercial 40M model help
+        sustain our research, maintain and update Africa-TTS, expand high-quality African language
+        data, and keep the open server and 110M model available for public, educational and
+        community benefit.
       </p>
       <p class="max-w-3xl text-sm text-ink-500 leading-relaxed mt-4">
-        These licences are subject to the <a href="/terms" class="font-semibold text-forest-700 underline underline-offset-4">Model Terms of Use</a>.
+        Use is subject to the <a href="/terms" class="font-semibold text-forest-700 underline underline-offset-4">Terms of Use</a>.
       </p>
     </div>
   </section>
 
   <section class="bg-forest-900 text-white py-14 sm:py-16">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-2xl font-bold mb-3">Need a commercial or hosting licence?</h2>
+      <h2 class="text-2xl font-bold mb-3">Need the commercial 40M model or API hosting?</h2>
       <p class="max-w-2xl text-white/80 leading-relaxed mb-6">
-        Tell us your use case, deployment plan and organisation. We will confirm the right
-        Africa-TTS Server licence and help you get started.
+        Tell us your use case, deployment plan and organisation. We will confirm the right option
+        and help you get set up with the 40M model.
       </p>
       <a
         href="mailto:michseth@afrispeech.org"
@@ -301,50 +277,25 @@ const plans = [
   const trialForm = document.querySelector('#trial-license-form');
   const trialStatus = document.querySelector('#trial-license-status');
   const trialResult = document.querySelector('#trial-license-result');
-  const resultKey = document.querySelector('#trial-result-key');
+  const resultMessage = document.querySelector('#trial-result-message');
   const resultPeriod = document.querySelector('#trial-result-period');
-  const resultEmailNote = document.querySelector('#trial-result-email-note');
-  const copyKeyButton = document.querySelector('#trial-copy-key');
 
-  function showTrialResult(data, email) {
-    if (!trialResult || !resultKey) return;
-    resultKey.textContent = data.licenseKey || '';
+  function showTrialResult(data) {
+    if (!trialResult) return;
+    if (resultMessage) resultMessage.textContent = data.message || 'Your application is waiting for admin review.';
     if (resultPeriod) {
-      resultPeriod.textContent = data.licenseFrom && data.licenseTo
-        ? `${data.licenseFrom} to ${data.licenseTo}`
-        : 'one year from issue';
-    }
-    if (resultEmailNote) {
-      resultEmailNote.textContent = data.emailSent
-        ? `A copy has been emailed to ${email}.`
-        : `We could not send the confirmation email to ${email}; please copy your key now.`;
+      resultPeriod.textContent = data.requestedFrom && data.requestedTo
+        ? data.requestedFrom + ' to ' + data.requestedTo
+        : 'one year from approval';
     }
     trialResult.classList.remove('hidden');
     trialResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
-  copyKeyButton?.addEventListener('click', async () => {
-    const value = resultKey?.textContent || '';
-    if (!value) return;
-    try {
-      await navigator.clipboard.writeText(value);
-      copyKeyButton.textContent = 'Copied';
-    } catch {
-      const range = document.createRange();
-      range.selectNodeContents(resultKey);
-      const selection = window.getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
-    }
-    setTimeout(() => { copyKeyButton.textContent = 'Copy key'; }, 2000);
-  });
-
   trialForm?.addEventListener('submit', async (event) => {
     event.preventDefault();
     const submitButton = trialForm.querySelector('button[type="submit"]');
-    const emailInput = document.querySelector('#email');
-    const email = emailInput?.value?.trim() || '';
-    trialStatus.textContent = 'Issuing your trial licence…';
+    trialStatus.textContent = 'Submitting your application...';
     trialStatus.classList.remove('text-red-600');
     if (submitButton) submitButton.disabled = true;
 
@@ -353,7 +304,7 @@ const plans = [
       country: document.querySelector('#country-code').value,
       requesterName: document.querySelector('#requesterName').value,
       position: document.querySelector('#position').value,
-      email,
+      email: document.querySelector('#email').value,
       useCase: document.querySelector('#useCase').value,
       languageCodes: document.querySelector('#trial-language-codes').value.split(',').filter(Boolean),
       termsAccepted: document.querySelector('#termsAccepted').checked,
@@ -367,12 +318,10 @@ const plans = [
       });
       const data = await response.json().catch(() => ({}));
 
-      if (!response.ok) {
-        throw new Error(data.error || 'Could not issue your trial licence.');
-      }
+      if (!response.ok) throw new Error(data.error || 'Could not submit your application.');
 
-      trialStatus.textContent = data.message || 'Your trial licence has been issued.';
-      showTrialResult(data, email);
+      trialStatus.textContent = data.message || 'Application received.';
+      showTrialResult(data);
       trialForm.reset();
       const countrySearch = document.querySelector('#country-search');
       const countryClear = document.querySelector('#country-clear');
@@ -382,7 +331,7 @@ const plans = [
       }
       if (countryClear) countryClear.classList.add('hidden');
     } catch (error) {
-      trialStatus.textContent = error.message || 'Could not issue your trial licence.';
+      trialStatus.textContent = error.message || 'Could not submit your application.';
       trialStatus.classList.add('text-red-600');
     } finally {
       if (submitButton) submitButton.disabled = false;

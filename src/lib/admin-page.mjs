@@ -1,354 +1,235 @@
 export function renderAdminPage() {
-  return [
-    '<!doctype html>',
-    '<html lang="en">',
-    '<head>',
-    '  <meta charset="utf-8">',
-    '  <meta name="viewport" content="width=device-width, initial-scale=1">',
-    '  <title>AfriSpeech Licence Admin</title>',
-    '  <style>',
-    '    * { box-sizing: border-box; }',
-    '    body { font-family: Inter, system-ui, sans-serif; background:#fafafa; color:#101813; margin:0; }',
-    '    header, main { max-width: 1100px; margin: auto; padding: 24px; }',
-    '    h1 { color:#1B4332; margin-bottom: 4px; }',
-    '    h2 { margin: 0; font-size: 18px; }',
-    '    .card { background:#fff; border:1px solid #E4E4E7; border-radius:10px; padding:18px; margin-bottom:14px; }',
-    '    .row { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }',
-    '    .muted { color:#525D56; font-size:14px; }',
-    '    input, select, textarea { width:100%; padding:8px 10px; border:1px solid #D4DAD6; border-radius:8px; font:inherit; }',
-    '    input[type="checkbox"] { width:auto; }',
-    '    label.field { display:block; font-size:13px; font-weight:600; color:#1B4332; }',
-    '    label.field span { display:block; margin-bottom:6px; }',
-    '    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-top:12px; }',
-    '    .full { margin-top:12px; }',
-    '    .check { display:flex; align-items:center; gap:8px; margin-top:14px; font-size:14px; color:#313B33; }',
-    '    button { border:0; border-radius:999px; padding:8px 14px; font-weight:600; cursor:pointer; font:inherit; }',
-    '    button:disabled { opacity:.6; cursor:not-allowed; }',
-    '    .primary { background:#1B4332; color:white; }',
-    '    .secondary { background:#eee; color:#333; }',
-    '    .status { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:#2D6A4F; }',
-    '    .status.expired { color:#a3271d; }',
-    '    .error { color:#a3271d; font-size:14px; margin-top:8px; }',
-    '    .result { background:#f1f8f4; border:1px solid rgba(27,67,50,.2); border-radius:8px; padding:14px; margin:14px 0; }',
-    '    .key { display:inline-block; max-width:100%; background:#f4f6f5; border:1px solid #D4DAD6; border-radius:6px; padding:7px 9px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:12px; word-break:break-all; user-select:all; }',
-    '    .item { border-top:1px solid #E4E4E7; padding:14px 0; }',
-    '    .item:first-child { border-top:0; padding-top:0; }',
-    '    .item:last-child { padding-bottom:0; }',
-    '    .item p { margin:6px 0; }',
-    '    .actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }',
-    '  </style>',
-    '</head>',
-    '<body>',
-    '<header>',
-    '  <h1>AfriSpeech Licence Admin</h1>',
-    '  <p class="muted">Issue paid licences manually and manage trial licence applications.</p>',
-    '</header>',
-    '<main id="app"><p class="muted">Loading…</p></main>',
-    '<script>',
-    '  const app = document.getElementById("app");',
-    '  let applications = [];',
-    '  let paidLicenses = [];',
-    '  let lastCreated = null;',
-    '',
-    '  function el(tag, className, text) {',
-    '    const node = document.createElement(tag);',
-    '    if (className) node.className = className;',
-    '    if (text !== undefined && text !== null) node.textContent = String(text);',
-    '    return node;',
-    '  }',
-    '',
-    '  function oneYearFromToday() {',
-    '    const date = new Date();',
-    '    const month = date.getMonth();',
-    '    const day = date.getDate();',
-    '    date.setFullYear(date.getFullYear() + 1);',
-    '    if (date.getMonth() !== month) date.setDate(0);',
-    '    return date.toISOString().slice(0, 10);',
-    '  }',
-    '',
-    '  async function copyText(value, button) {',
-    '    try {',
-    '      await navigator.clipboard.writeText(value);',
-    '      const old = button.textContent;',
-    '      button.textContent = "Copied";',
-    '      setTimeout(function () { button.textContent = old; }, 1500);',
-    '    } catch (error) {',
-    '      window.prompt("Copy licence key:", value);',
-    '    }',
-    '  }',
-    '',
-    '  async function requestLoginLink() {',
-    '    const button = document.getElementById("request-login-link");',
-    '    const message = document.getElementById("login-message");',
-    '    const error = document.getElementById("login-error");',
-    '    button.disabled = true;',
-    '    message.textContent = "Sending link…";',
-    '    error.textContent = "";',
-    '    try {',
-    '      const res = await fetch("/api/admin/trial-licenses/login/request", { method: "POST" });',
-    '      const data = await res.json().catch(function () { return {}; });',
-    '      if (!res.ok) throw new Error(data.error || "Could not send login link.");',
-    '      message.textContent = "Check your inbox, then click the login link.";',
-    '    } catch (err) {',
-    '      error.textContent = err.message;',
-    '    } finally {',
-    '      button.disabled = false;',
-    '    }',
-    '  }',
-    '',
-    '  function renderLogin() {',
-    '    app.replaceChildren();',
-    '    const section = el("section", "card");',
-    '    section.append(el("h2", "", "Admin login"));',
-    '    section.append(el("p", "muted", "Use the one-time login link sent to michseth@afrispeech.org."));',
-    '    const row = el("div", "row");',
-    '    row.style.margin = "14px 0";',
-    '    const button = el("button", "primary", "Send login link");',
-    '    button.id = "request-login-link";',
-    '    button.type = "button";',
-    '    const message = el("span", "muted", "");',
-    '    message.id = "login-message";',
-    '    row.append(button, message);',
-    '    section.append(row);',
-    '    const error = el("div", "error", "");',
-    '    error.id = "login-error";',
-    '    section.append(error);',
-    '    app.append(section);',
-    '    if (new URLSearchParams(window.location.search).get("login") === "failed") {',
-    '      error.textContent = "That login link is invalid or expired. Request a new one.";',
-    '    }',
-    '    button.addEventListener("click", requestLoginLink);',
-    '  }',
-    '',
-    '  function paidStatus(license) {',
-    '    const timestamp = Date.parse(license.expiresAt || (license.licenseTo + "T23:59:59Z"));',
-    '    return Number.isFinite(timestamp) && timestamp <= Date.now() ? "expired" : "active";',
-    '  }',
-    '',
-    '  function renderLastCreated() {',
-    '    const box = document.getElementById("paid-result");',
-    '    if (!box) return;',
-    '    box.replaceChildren();',
-    '    if (!lastCreated) {',
-    '      box.classList.add("hidden");',
-    '      box.style.display = "none";',
-    '      return;',
-    '    }',
-    '    box.style.display = "block";',
-    '    box.classList.remove("hidden");',
-    '    box.append(el("div", "row", ""));',
-    '    const header = box.firstChild;',
-    '    header.append(el("strong", "", "Paid licence generated"));',
-    '    header.append(el("span", "muted", lastCreated.planLabel + " · " + lastCreated.licenseFrom + " to " + lastCreated.licenseTo));',
-    '    const customer = el("p", "muted", "");',
-    '    customer.textContent = lastCreated.customer + (lastCreated.email ? " <" + lastCreated.email + ">" : "");',
-    '    box.append(customer);',
-    '    const keyRow = el("div", "actions");',
-    '    const key = el("code", "key", lastCreated.licenseKey);',
-    '    const copy = el("button", "secondary", "Copy licence key");',
-    '    copy.type = "button";',
-    '    copy.addEventListener("click", function () { copyText(lastCreated.licenseKey, copy); });',
-    '    keyRow.append(key, copy);',
-    '    box.append(keyRow);',
-    '    const note = lastCreated.emailSent',
-    '      ? "Emailed to " + lastCreated.email + "."',
-    '      : (lastCreated.email ? "Email was not sent; copy the key or use Email key below." : "No customer email was provided; copy the key below.");',
-    '    box.append(el("p", "muted", note));',
-    '  }',
-    '',
-    '  function renderPaidLicenses() {',
-    '    const list = document.getElementById("paid-list");',
-    '    if (!list) return;',
-    '    list.replaceChildren();',
-    '    if (!paidLicenses.length) {',
-    '      list.append(el("p", "muted", "No paid licences issued yet."));',
-    '      return;',
-    '    }',
-    '    paidLicenses.forEach(function (license) {',
-    '      const item = el("div", "item");',
-    '      const top = el("div", "row");',
-    '      const title = el("div");',
-    '      const status = el("div", "status" + (paidStatus(license) === "expired" ? " expired" : ""), paidStatus(license));',
-    '      title.append(status, el("h3", "", license.customer));',
-    '      title.querySelector("h3").style.margin = "4px 0 0";',
-    '      top.append(title, el("span", "muted", license.licenseFrom + " to " + license.licenseTo));',
-    '      item.append(top);',
-    '      const details = [',
-    '        "Licence ID: " + license.licenseId,',
-    '        "Plan: " + license.planLabel,',
-    '        "Contact: " + (license.contactName ? license.contactName + " · " : "") + (license.email || "no email"),',
-    '        "Device: " + (license.deviceId || "not bound"),',
-    '        "Payment / notes: " + (license.notes || "—"),',
-    '      ];',
-    '      details.forEach(function (line) { item.append(el("p", "muted", line)); });',
-    '      const keyRow = el("div", "actions");',
-    '      keyRow.append(el("code", "key", license.licenseKey));',
-    '      const copy = el("button", "secondary", "Copy key");',
-    '      copy.type = "button";',
-    '      copy.addEventListener("click", function () { copyText(license.licenseKey, copy); });',
-    '      keyRow.append(copy);',
-    '      if (license.email) {',
-    '        const email = el("button", "secondary", "Email key");',
-    '        email.type = "button";',
-    '        email.addEventListener("click", async function () {',
-    '          email.disabled = true;',
-    '          try {',
-    '            const res = await fetch("/api/admin/paid-licenses/" + encodeURIComponent(license.id) + "/email", { method: "POST", credentials: "include" });',
-    '            const data = await res.json().catch(function () { return {}; });',
-    '            if (!res.ok) throw new Error(data.error || "Email failed.");',
-    '            alert(data.emailSent ? "Licence key emailed." : "Email could not be sent. Copy the key instead.");',
-    '            await loadData();',
-    '          } catch (err) {',
-    '            alert(err.message);',
-    '            email.disabled = false;',
-    '          }',
-    '        });',
-    '        keyRow.append(email);',
-    '      }',
-    '      item.append(keyRow);',
-    '      item.append(el("p", "muted", license.emailSent ? "Emailed to " + license.email : "Not emailed"));',
-    '      list.append(item);',
-    '    });',
-    '  }',
-    '',
-    '  function renderTrialApplications() {',
-    '    const list = document.getElementById("trial-list");',
-    '    if (!list) return;',
-    '    list.replaceChildren();',
-    '    if (!applications.length) {',
-    '      list.append(el("p", "muted", "No trial licence applications yet."));',
-    '      return;',
-    '    }',
-    '    applications.forEach(function (a) {',
-    '      const item = el("div", "item");',
-    '      const top = el("div", "row");',
-    '      const title = el("div");',
-    '      title.append(el("div", "status", a.status), el("h3", "", a.organization));',
-    '      title.querySelector("h3").style.margin = "4px 0 0";',
-    '      top.append(title, el("span", "muted", a.requestedFrom + " to " + a.requestedTo));',
-    '      item.append(top);',
-    '      item.append(el("p", "muted", "Requester: " + a.requesterName + " (" + a.position + "), " + a.country + " — " + a.email));',
-    '      item.append(el("p", "", "Use case: " + a.useCase));',
-    '      item.append(el("p", "muted", "Languages: " + a.languageNames.join(", ")));',
-    '      if (a.licenseFrom) item.append(el("p", "muted", "Licence period: " + a.licenseFrom + " to " + a.licenseTo));',
-    '      if (a.licenseKey) item.append(el("p", "muted", "Trial key: " + a.licenseKey));',
-    '      const row = el("div", "row");',
-    '      row.style.marginTop = "10px";',
-    '      const note = a.status === "approved"',
-    '        ? (a.approvalEmailSent ? "Approval email sent" : "Approval email not sent")',
-    '        : "Pending review";',
-    '      row.append(el("span", "muted", note));',
-    '      if (a.status === "pending" || a.status === "approved") {',
-    '        const actions = el("div", "actions");',
-    '        if (a.status === "pending") {',
-    '          const approve = el("button", "primary", "Issue key & email");',
-    '          approve.type = "button";',
-    '          approve.addEventListener("click", async function () {',
-    '            approve.disabled = true;',
-    '            try {',
-    '              const res = await fetch("/api/admin/trial-licenses/" + encodeURIComponent(a.id) + "/approve", { method: "POST", credentials: "include" });',
-    '              const data = await res.json().catch(function () { return {}; });',
-    '              if (!res.ok) throw new Error(data.error || "Approval failed.");',
-    '              await loadData();',
-    '            } catch (err) { alert(err.message); approve.disabled = false; }',
-    '          });',
-    '          const reject = el("button", "secondary", "Reject");',
-    '          reject.type = "button";',
-    '          reject.addEventListener("click", async function () {',
-    '            reject.disabled = true;',
-    '            await fetch("/api/admin/trial-licenses/" + encodeURIComponent(a.id) + "/reject", { method: "POST", credentials: "include" });',
-    '            await loadData();',
-    '          });',
-    '          actions.append(approve, reject);',
-    '        }',
-    '        row.append(actions);',
-    '      }',
-    '      item.append(row);',
-    '      list.append(item);',
-    '    });',
-    '  }',
-    '',
-    '  function renderDashboard() {',
-    '    app.innerHTML = [',
-    '      \'<section class="card">\',',
-    '      \'  <div class="row"><h2>Issue paid licence</h2><span class="muted">Manual issuance after payment</span></div>\',',
-    '      \'  <p class="muted">Generate a signed ATS1 licence key for a paid buyer. The key works offline in Africa-TTS Server; bind it to a Device ID if the buyer has sent theirs.</p>\',',
-    '      \'  <div id="paid-result" class="result" style="display:none"></div>\',',
-    '      \'  <form id="paid-license-form">\',',
-    '      \'    <div class="grid">\',',
-    '      \'      <label class="field"><span>Organisation / customer</span><input id="paid-customer" required maxlength="200"></label>\',',
-    '      \'      <label class="field"><span>Contact name (optional)</span><input id="paid-contact" maxlength="200"></label>\',',
-    '      \'      <label class="field"><span>Customer email (optional)</span><input id="paid-email" type="email" maxlength="254"></label>\',',
-    '      \'      <label class="field"><span>Plan</span><select id="paid-plan"><option value="standard">Standard Licence — $595/year</option><option value="api-hosting">API Hosting Licence — $2,995/year</option></select></label>\',',
-    '      \'      <label class="field"><span>Expires on</span><input id="paid-expires" type="date" required></label>\',',
-    '      \'      <label class="field"><span>Device ID (optional)</span><input id="paid-device" placeholder="dev_..." maxlength="128"></label>\',',
-    '      \'    </div>\',',
-    '      \'    <label class="field full"><span>Payment reference / notes</span><input id="paid-notes" maxlength="1000"></label>\',',
-    '      \'    <label class="check"><input id="paid-send-email" type="checkbox"> Email the licence key to the customer</label>\',',
-    '      \'    <div class="row" style="margin-top:14px"><button id="paid-submit" class="primary" type="submit">Generate licence key</button><span id="paid-status" class="muted"></span></div>\',',
-    '      \'  </form>\',',
-    '      \'</section>\',',
-    '      \'<section class="card"><div class="row"><h2>Paid licences</h2><span class="muted">Generated keys are stored here for re-copying and emailing.</span></div><div id="paid-list"></div></section>\',',
-    '      \'<section class="card"><div class="row"><h2>Trial licence applications</h2><span class="muted">Auto-approved trial keys</span></div><div id="trial-list"></div></section>\',',
-    '    ].join("");',
-    '',
-    '    const expiresInput = document.getElementById("paid-expires");',
-    '    if (expiresInput && !expiresInput.value) expiresInput.value = oneYearFromToday();',
-    '    const form = document.getElementById("paid-license-form");',
-    '    const status = document.getElementById("paid-status");',
-    '    form.addEventListener("submit", async function (event) {',
-    '      event.preventDefault();',
-    '      const submit = document.getElementById("paid-submit");',
-    '      status.classList.remove("error");',
-    '      status.textContent = "Generating licence key…";',
-    '      submit.disabled = true;',
-    '      const payload = {',
-    '        customer: document.getElementById("paid-customer").value,',
-    '        contactName: document.getElementById("paid-contact").value,',
-    '        email: document.getElementById("paid-email").value,',
-    '        plan: document.getElementById("paid-plan").value,',
-    '        expiresOn: document.getElementById("paid-expires").value,',
-    '        deviceId: document.getElementById("paid-device").value,',
-    '        notes: document.getElementById("paid-notes").value,',
-    '        emailCustomer: document.getElementById("paid-send-email").checked,',
-    '      };',
-    '      try {',
-    '        const res = await fetch("/api/admin/paid-licenses", {',
-    '          method: "POST",',
-    '          headers: { "content-type": "application/json" },',
-    '          credentials: "include",',
-    '          body: JSON.stringify(payload),',
-    '        });',
-    '        const data = await res.json().catch(function () { return {}; });',
-    '        if (!res.ok) throw new Error(data.error || "Could not generate paid licence.");',
-    '        lastCreated = data.license;',
-    '        await loadData();',
-    '      } catch (err) {',
-    '        status.classList.add("error");',
-    '        status.textContent = err.message;',
-    '        submit.disabled = false;',
-    '      }',
-    '    });',
-    '    renderLastCreated();',
-    '    renderPaidLicenses();',
-    '    renderTrialApplications();',
-    '  }',
-    '',
-    '  async function loadData() {',
-    '    const paidRes = await fetch("/api/admin/paid-licenses", { credentials: "include" });',
-    '    if (paidRes.status === 401) { renderLogin(); return; }',
-    '    const trialRes = await fetch("/api/admin/trial-licenses", { credentials: "include" });',
-    '    if (trialRes.status === 401) { renderLogin(); return; }',
-    '    const paidData = await paidRes.json();',
-    '    const trialData = await trialRes.json();',
-    '    paidLicenses = paidData.licenses || [];',
-    '    applications = trialData.applications || [];',
-    '    renderDashboard();',
-    '  }',
-    '',
-    '  loadData();',
-    '</script>',
-    '</body>',
-    '</html>',
-  ].join('\n');
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AfriSpeech Admin</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: Inter, system-ui, sans-serif; background:#fafafa; color:#101813; margin:0; }
+    header, main { max-width: 1100px; margin: auto; padding: 24px; }
+    h1 { color:#1B4332; margin: 0 0 4px; }
+    h2 { margin: 0; font-size: 18px; }
+    .card { background:#fff; border:1px solid #E4E4E7; border-radius:10px; padding:18px; margin-bottom:14px; }
+    .row { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+    .muted { color:#525D56; font-size:14px; }
+    button { border:0; border-radius:999px; padding:8px 14px; font-weight:600; cursor:pointer; font:inherit; }
+    button:disabled { opacity:.6; cursor:not-allowed; }
+    .primary { background:#1B4332; color:white; }
+    .secondary { background:#eee; color:#333; }
+    .danger { background:#fee2e2; color:#991b1b; }
+    .status { display:inline-block; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; padding:2px 8px; border-radius:999px; background:#eef2f0; color:#2D6A4F; }
+    .status.pending { background:#fff4d6; color:#8a5a00; }
+    .status.rejected { background:#fee2e2; color:#991b1b; }
+    .error { color:#a3271d; font-size:14px; margin-top:8px; }
+    .item { border-top:1px solid #E4E4E7; padding:14px 0; }
+    .item:first-child { border-top:0; padding-top:0; }
+    .item:last-child { padding-bottom:0; }
+    .item p { margin:6px 0; }
+    .actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center; }
+    ul { margin:10px 0 0; padding-left:20px; line-height:1.6; }
+    code { background:#f4f6f5; border:1px solid #D4DAD6; border-radius:6px; padding:2px 6px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:13px; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="row">
+    <div>
+      <h1>Africa-TTS Admin</h1>
+      <p class="muted">Review one-year trial applications for the open 110M model. Paid 40M access is shared manually on Hugging Face.</p>
+    </div>
+    <button id="logout" class="secondary" type="button" hidden>Log out</button>
+  </div>
+</header>
+<main id="app"><p class="muted">Loading&hellip;</p></main>
+<script>
+  const app = document.getElementById('app');
+  const logoutButton = document.getElementById('logout');
+  let applications = [];
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+
+  function fmt(value) {
+    if (!value) return '—';
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+  }
+
+  function statusClass(status) {
+    return 'status ' + (status === 'approved' ? '' : status);
+  }
+
+  async function requestLoginLink() {
+    const button = document.getElementById('request-login-link');
+    const message = document.getElementById('login-message');
+    const error = document.getElementById('login-error');
+    button.disabled = true;
+    message.textContent = 'Sending link...';
+    error.textContent = '';
+    try {
+      const res = await fetch('/api/admin/trial-licenses/login/request', { method: 'POST' });
+      const data = await res.json().catch(function () { return {}; });
+      if (!res.ok) throw new Error(data.error || 'Could not send login link.');
+      message.textContent = 'Check your inbox, then click the login link.';
+    } catch (err) {
+      error.textContent = err.message;
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  function renderLogin() {
+    logoutButton.hidden = true;
+    app.replaceChildren();
+    const section = el('section', 'card');
+    section.append(el('h2', '', 'Admin login'));
+    section.append(el('p', 'muted', 'Use the one-time login link sent to the admin email.'));
+    const row = el('div', 'row');
+    row.style.margin = '14px 0';
+    const button = el('button', 'primary', 'Send login link');
+    button.id = 'request-login-link';
+    button.type = 'button';
+    const message = el('span', 'muted', '');
+    message.id = 'login-message';
+    row.append(button, message);
+    section.append(row);
+    const error = el('div', 'error', '');
+    error.id = 'login-error';
+    section.append(error);
+    app.append(section);
+    if (new URLSearchParams(window.location.search).get('login') === 'failed') {
+      error.textContent = 'That login link is invalid or expired. Request a new one.';
+    }
+    button.addEventListener('click', requestLoginLink);
+  }
+
+  function paidAccessCard() {
+    const section = el('section', 'card');
+    section.append(el('h2', '', 'Commercial 40M access — manual Hugging Face sharing'));
+    section.append(el('p', 'muted', 'There are no licence keys and no activation step. Paid customers are added to the private Hugging Face repo.'));
+    const steps = el('ol');
+    steps.style.margin = '10px 0 0';
+    steps.style.paddingLeft = '20px';
+    steps.style.lineHeight = '1.7';
+    [
+      'Confirm payment and plan with the customer by email.',
+      'Ask for their Hugging Face username or account email.',
+      'Add them to the private repo AfriSpeech/africa-tts-40m.',
+      'Send them the setup docs at /docs and ask them to accept the Hugging Face invite. Their token or HF login downloads the 40M model directly.',
+    ].forEach(function (text) { steps.append(el('li', '', text)); });
+    section.append(steps);
+    return section;
+  }
+
+  function renderApplications() {
+    const section = el('section', 'card');
+    const header = el('div', 'row');
+    header.append(el('h2', '', 'Trial applications'));
+    const pending = applications.filter(function (a) { return a.status === 'pending'; }).length;
+    header.append(el('span', 'muted', pending + ' pending · ' + applications.length + ' total'));
+    section.append(header);
+    section.append(el('p', 'muted', 'Approving starts a one-year trial and emails the applicant setup instructions for the open 110M model only. No key is issued and the commercial 40M model is not included.'));
+
+    const list = el('div');
+    if (!applications.length) list.append(el('p', 'muted', 'No trial applications yet.'));
+
+    applications.forEach(function (a) {
+      const item = el('article', 'item');
+      const top = el('div', 'row');
+      const title = el('strong', '', a.organization);
+      const badge = el('span', statusClass(a.status), a.status);
+      top.append(title, badge);
+      item.append(top);
+      item.append(el('p', 'muted', a.requesterName + ' · ' + a.position + ' · ' + a.country + ' · ' + a.email));
+      item.append(el('p', '', 'Use case: ' + a.useCase));
+      item.append(el('p', 'muted', 'Languages: ' + ((a.languageNames || []).join(', ') || '—')));
+      const submitted = 'Submitted ' + fmt(a.submittedAt) + ' · Requested ' + fmt(a.requestedFrom) + ' to ' + fmt(a.requestedTo);
+      item.append(el('p', 'muted', submitted));
+      if (a.status === 'approved') {
+        const dates = 'Approved trial: ' + fmt(a.licenseFrom) + ' to ' + fmt(a.licenseTo);
+        const email = a.approvalEmailSent ? ' · approval email sent' : ' · approval email not sent';
+        item.append(el('p', '', dates + email));
+      }
+      if (a.status === 'pending') {
+        const actions = el('div', 'actions');
+        const approve = el('button', 'primary', 'Approve & email');
+        approve.type = 'button';
+        const reject = el('button', 'danger', 'Reject');
+        reject.type = 'button';
+        const note = el('span', 'muted', '');
+        approve.addEventListener('click', async function () {
+          approve.disabled = true;
+          reject.disabled = true;
+          note.textContent = 'Approving...';
+          try {
+            const res = await fetch('/api/admin/trial-licenses/' + encodeURIComponent(a.id) + '/approve', { method: 'POST', credentials: 'include' });
+            const data = await res.json().catch(function () { return {}; });
+            if (!res.ok) throw new Error(data.error || 'Could not approve application.');
+            await loadData();
+            if (data.emailSent === false) {
+              window.alert('Application approved, but the approval email could not be sent. Check Brevo settings.');
+            }
+          } catch (err) {
+            note.textContent = err.message;
+            approve.disabled = false;
+            reject.disabled = false;
+          }
+        });
+        reject.addEventListener('click', async function () {
+          if (!window.confirm('Reject the trial application from ' + a.organization + '?')) return;
+          approve.disabled = true;
+          reject.disabled = true;
+          note.textContent = 'Rejecting...';
+          try {
+            const res = await fetch('/api/admin/trial-licenses/' + encodeURIComponent(a.id) + '/reject', { method: 'POST', credentials: 'include' });
+            const data = await res.json().catch(function () { return {}; });
+            if (!res.ok) throw new Error(data.error || 'Could not reject application.');
+            await loadData();
+          } catch (err) {
+            note.textContent = err.message;
+            approve.disabled = false;
+            reject.disabled = false;
+          }
+        });
+        actions.append(approve, reject, note);
+        item.append(actions);
+      }
+      list.append(item);
+    });
+    section.append(list);
+    return section;
+  }
+
+  function renderDashboard() {
+    logoutButton.hidden = false;
+    app.replaceChildren(paidAccessCard(), renderApplications());
+  }
+
+  async function loadData() {
+    const res = await fetch('/api/admin/trial-licenses', { credentials: 'include' });
+    if (res.status === 401) { renderLogin(); return; }
+    if (!res.ok) {
+      app.replaceChildren(el('p', 'error', 'Could not load trial applications.'));
+      return;
+    }
+    const data = await res.json().catch(function () { return {}; });
+    applications = data.applications || [];
+    renderDashboard();
+  }
+
+  logoutButton.addEventListener('click', async function () {
+    await fetch('/api/admin/trial-licenses/logout', { method: 'POST', credentials: 'include' }).catch(function () {});
+    renderLogin();
+  });
+
+  loadData();
+</script>
+</body>
+</html>`;
 }

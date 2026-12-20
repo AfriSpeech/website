@@ -54,7 +54,7 @@ import Footer from '../components/Footer.astro';
           </div>
         </div>
         <div class="mt-6 flex flex-wrap items-center gap-4">
-          <button id="tts-demo-button" type="submit" class="inline-flex items-center px-5 py-2.5 rounded-full bg-forest-800 text-white text-sm font-semibold hover:bg-forest-900 transition-colors disabled:opacity-60 disabled:cursor-not-allowed">Generate speech</button>
+          <button id="tts-demo-button" type="submit" class="inline-flex items-center px-5 py-2.5 rounded-full bg-forest-700 text-white text-sm font-semibold hover:bg-forest-800 transition-colors disabled:opacity-60 disabled:cursor-not-allowed">Generate speech</button>
           <span id="tts-demo-status" class="text-sm text-ink-500" aria-live="polite"></span>
         </div>
       </form>
@@ -93,7 +93,7 @@ import Footer from '../components/Footer.astro';
           </div>
 
           <div class="mt-5 flex flex-wrap items-center gap-3">
-            <button id="tts-recorder-toggle" type="button" class="inline-flex items-center px-4 py-2 rounded-full bg-forest-800 text-white text-sm font-semibold hover:bg-forest-900 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Start recording</button>
+            <button id="tts-recorder-toggle" type="button" class="inline-flex items-center px-4 py-2 rounded-full bg-forest-700 text-white text-sm font-semibold hover:bg-forest-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Start recording</button>
             <span id="tts-recorder-time" class="text-sm font-medium text-ink-500 tabular-nums">0.0s / 10.0s</span>
           </div>
 
@@ -102,7 +102,7 @@ import Footer from '../components/Footer.astro';
 
           <div class="mt-6 flex flex-wrap justify-end gap-3">
             <button id="tts-recorder-cancel" type="button" class="inline-flex items-center px-4 py-2 rounded-full border border-neutral-300 text-ink-700 text-sm font-semibold hover:bg-neutral-50 transition-colors">Cancel</button>
-            <button id="tts-recorder-use" type="button" disabled class="inline-flex items-center px-4 py-2 rounded-full bg-forest-800 text-white text-sm font-semibold hover:bg-forest-900 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Use recording</button>
+            <button id="tts-recorder-use" type="button" disabled class="inline-flex items-center px-4 py-2 rounded-full bg-forest-700 text-white text-sm font-semibold hover:bg-forest-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Use recording</button>
           </div>
         </div>
       </div>
@@ -119,9 +119,8 @@ import Footer from '../components/Footer.astro';
           used to clone a voice.
         </p>
         <p class="text-ink-600 leading-relaxed mb-6">
-          The model runs on PyTorch in full precision on CPU, or on an NVIDIA GPU if you have one. There
-          is also an OpenAI-compatible HTTP server, WebSocket streaming, sherpa-onnx mobile bundles and
-          an experimental C++ path.
+          The model runs on CPU or GPU through the audio.cpp GGUF runtime, with local voice prompts
+          and a self-contained server app for running it on your own machine.
         </p>
         <div class="flex flex-wrap gap-5 text-sm font-semibold">
           <a href="https://github.com/AfriSpeech/africa-tts" target="_blank" rel="noopener" class="text-forest-700 hover:underline underline-offset-4">GitHub &rarr;</a>

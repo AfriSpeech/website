@@ -7,12 +7,12 @@ const sections = [
   {
     title: 'Licence scope',
     items: [
-      'AfriSpeech grants a non-transferable, non-exclusive right to use Africa-TTS Server, the applicable Africa-TTS models and default voices under the licence issued to you.',
-      'Licence keys are issued to the licensed organisation and must not be shared, transferred or resold.',
-      'The Non-Commercial Licence applies to the open 110M Africa-TTS model and open inference engine, and permits research, education, public-interest, community and other non-commercial use and developer integration work.',
-      'The Standard Licence permits commercial use of Africa-TTS Server and the model bundled with it for specific projects, products and integrations. It does not permit commercialising the server by selling or reselling model inference as an API or hosted inference service.',
-      'The Trial Licence is issued automatically when requested on the Licensing page. It permits use of Africa-TTS Server and the model bundled with it for commercial projects for one year from the date of issue and does not permit API inference resale.',
-      'The API Hosting Licence permits commercial hosting of Africa-TTS Server and the model bundled with it as an API or inference service.',
+      'AfriSpeech grants a non-transferable, non-exclusive right to use Africa-TTS Server and the applicable Africa-TTS models under these terms and your access option.',
+      'Private Hugging Face repository access for the commercial 40M model is granted to the licensed organisation and must not be shared, transferred or resold.',
+      'Africa-TTS Server and the open 110M model are free to use for research, education, public-interest, community and commercial projects and developer integration work, subject to these terms.',
+      'Commercial 40M access permits use of the commercial 40M model with Africa-TTS Server for specific projects, products and integrations. It does not permit commercialising the server by selling or reselling model inference as an API or hosted inference service.',
+      'A Trial is requested on the Licensing page and approved by an admin. It permits use of Africa-TTS Server and the open 110M model for commercial projects for one year from the approval date. It does not include the commercial 40M model and does not permit API inference resale.',
+      'API Hosting access permits commercial hosting of Africa-TTS Server with the commercial 40M model as an API or inference service.',
     ],
   },
   {
@@ -36,8 +36,8 @@ const sections = [
   {
     title: 'Fees and trials',
     items: [
-      'Standard Licence and API Hosting Licence fees are stated on the Licensing page and are payable for the licence period selected.',
-      'Trial Licences are free, issued automatically as a licence key, and valid for one year from the date of issue unless terminated earlier.',
+      'Commercial 40M Access and API Hosting fees are stated on the Licensing page and are payable for the access period selected.',
+      'Trials are free, subject to admin approval, and valid for one year from the approval date unless terminated earlier.',
       'Unless otherwise agreed in writing, fees are non-refundable once a licence term has started.',
       'You are responsible for any taxes, duties or charges applicable to your licence.',
     ],
@@ -54,7 +54,7 @@ const sections = [
   {
     title: 'Term and termination',
     items: [
-      'These terms apply from the licence issue date until the licence ends or is terminated.',
+      'These terms apply from the access start date until the licence or trial ends or is terminated.',
       'AfriSpeech may suspend or terminate a licence if the licensee materially breaches these terms or uses the models beyond the approved licence scope.',
       'Upon termination, the licensee must stop using the models unless a replacement licence is granted.',
     ],
@@ -70,8 +70,8 @@ const sections = [
 ---
 
 <Base
-  title="Licence Terms of Use"
-  description="AfriSpeech Africa-TTS Server licence terms of use: licence scope, acceptable use, disclaimers, liability and free trial licence conditions."
+  title="Terms of Use"
+  description="AfriSpeech Africa-TTS Server terms of use: access scope, acceptable use, disclaimers, liability and free trial conditions."
 >
   <Navigation slot="nav" />
 
@@ -79,11 +79,11 @@ const sections = [
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-4">Terms</p>
       <h1 class="max-w-3xl text-3xl sm:text-4xl font-bold text-forest-800 tracking-tight leading-tight mb-4">
-        Licence Terms of Use
+        Terms of Use
       </h1>
       <p class="max-w-2xl text-lg text-ink-500 leading-relaxed">
-        These terms apply to all Africa-TTS Server licences, including the free one-year Trial,
-        Non-Commercial, Standard and API Hosting licences.
+        These terms apply to all use of Africa-TTS Server and Africa-TTS models, including the
+        open server, free one-year Trial, commercial 40M access and API Hosting access.
       </p>
     </div>
   </section>
@@ -110,8 +110,9 @@ const sections = [
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 class="text-2xl font-bold mb-3">Need a signed licence agreement?</h2>
       <p class="max-w-2xl text-white/80 leading-relaxed mb-6">
-        For Standard or API Hosting licences, we can provide the applicable licence agreement
-        and invoice before activation. Trial licences are issued instantly on the Licensing page.
+        For commercial 40M or API Hosting access, we can provide the applicable agreement
+        and invoice before sending your 40M Hugging Face access token. Trial requests
+        on the Licensing page are reviewed by an admin.
       </p>
       <a
         href="mailto:michseth@afrispeech.org"
