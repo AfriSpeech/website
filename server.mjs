@@ -63,27 +63,41 @@ app.get('/health', (req, res) => {
 // browser never needs an API key and the public demo stays same-origin, while it
 // can support the full Africa TTS language catalogue including experimental
 // languages. Configure the upstream with AFRICA_TTS_DEMO_API and, when the
-// upstream requires auth, AFRICA_TTS_DEMO_API_KEY.
+// upstream requires auth, AFRICA_TTS_DEMO_API_KEY. The demo page can also pick
+// the 40M model; when AFRICA_TTS_DEMO_API_40M is set, requests with
+// model=40m are routed to that upstream (with AFRICA_TTS_DEMO_API_40M_KEY if set,
+// otherwise AFRICA_TTS_DEMO_API_KEY).
 const TTS_DEMO_API = (process.env.AFRICA_TTS_DEMO_API || '').replace(/\/+$/, '');
+const TTS_DEMO_API_40M = (process.env.AFRICA_TTS_DEMO_API_40M || '').replace(/\/+$/, '');
 const TTS_DEMO_API_KEY = process.env.AFRICA_TTS_DEMO_API_KEY || '';
+const TTS_DEMO_API_40M_KEY = process.env.AFRICA_TTS_DEMO_API_40M_KEY || TTS_DEMO_API_KEY;
 
 const handleTtsDemo = async (req, res) => {
   const text = String(req.body?.text || '').trim();
   const lang = String(req.body?.lang || '').trim();
   const voiceWavBase64 = String(req.body?.voice_wav_base64 || '').trim();
+  const model = String(req.body?.model || '').trim().toLowerCase();
 
   if (!text) return res.status(400).json({ error: 'text is required' });
   if (!lang) return res.status(400).json({ error: 'lang is required' });
-  if (!TTS_DEMO_API) return res.status(503).json({ error: 'Demo TTS server is not configured.' });
+  if (model && !['110m', '40m'].includes(model)) {
+    return res.status(400).json({ error: 'model must be 110m or 40m' });
+  }
+  const upstreamApi = model === '40m' ? TTS_DEMO_API_40M : TTS_DEMO_API;
+  if (model === '40m' && !upstreamApi) {
+    return res.status(503).json({ error: 'The 40M demo model is not configured.' });
+  }
+  if (!upstreamApi) return res.status(503).json({ error: 'Demo TTS server is not configured.' });
 
   try {
     const upstreamHeaders = { 'content-type': 'application/json' };
-    if (TTS_DEMO_API_KEY) upstreamHeaders.authorization = `Bearer ${TTS_DEMO_API_KEY}`;
+    const upstreamKey = model === '40m' ? TTS_DEMO_API_40M_KEY : TTS_DEMO_API_KEY;
+    if (upstreamKey) upstreamHeaders.authorization = `Bearer ${upstreamKey}`;
 
     const payload = { text, lang, format: 'wav' };
     if (voiceWavBase64) payload.voice_wav_base64 = voiceWavBase64;
 
-    const upstream = await fetch(`${TTS_DEMO_API}/v1/tts`, {
+    const upstream = await fetch(`${upstreamApi}/v1/tts`, {
       method: 'POST',
       headers: upstreamHeaders,
       body: JSON.stringify(payload),
@@ -213,9 +227,12 @@ app.get('/api/hf-stats', async (req, res) => {
 app.post(['/api/trial-license', '/.netlify/functions/trial-license'], async (req, res) => {
   try {
     const application = await createTrialApplication(req.body || {});
+    const isTrial = (application.plan || 'trial') === 'trial';
     return res.status(201).json({
       ok: true,
-      message: 'Your trial application has been received and is waiting for admin review. We will email you once it is approved.',
+      message: isTrial
+        ? 'Your trial application has been received and is waiting for admin review. We will email you once it is approved.'
+        : 'Your request has been received. We will contact you by email.',
       id: application.id,
       status: application.status,
       plan: application.plan,

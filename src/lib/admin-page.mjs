@@ -37,7 +37,7 @@ export function renderAdminPage() {
   <div class="row">
     <div>
       <h1>Africa-TTS Admin</h1>
-      <p class="muted">Review one-year trial applications for the open 110M model. Paid 40M access is shared manually on Hugging Face.</p>
+      <p class="muted">Review access requests: free one-year trials, commercial 40M access and API hosting. Paid 40M access is shared manually on Hugging Face.</p>
     </div>
     <button id="logout" class="secondary" type="button" hidden>Log out</button>
   </div>
@@ -127,36 +127,44 @@ export function renderAdminPage() {
     return section;
   }
 
+  const PLAN_LABELS = {
+    trial: 'Free one-year trial (110M model)',
+    'commercial-40m': 'Commercial 40M model access',
+    hosting: 'API hosting licence',
+  };
+
   function renderApplications() {
     const section = el('section', 'card');
     const header = el('div', 'row');
-    header.append(el('h2', '', 'Trial applications'));
+    header.append(el('h2', '', 'Access requests'));
     const pending = applications.filter(function (a) { return a.status === 'pending'; }).length;
     header.append(el('span', 'muted', pending + ' pending · ' + applications.length + ' total'));
     section.append(header);
-    section.append(el('p', 'muted', 'Approving starts a one-year trial and emails the applicant setup instructions for the open 110M model only. No key is issued and the commercial 40M model is not included.'));
+    section.append(el('p', 'muted', 'Trials can be approved or rejected here; approving starts a one-year trial and emails the applicant setup instructions for the open 110M model only. Commercial 40M and hosting requests are handled manually: confirm payment by email, then share the private Hugging Face repo.'));
 
     const list = el('div');
-    if (!applications.length) list.append(el('p', 'muted', 'No trial applications yet.'));
+    if (!applications.length) list.append(el('p', 'muted', 'No access requests yet.'));
 
     applications.forEach(function (a) {
+      const plan = a.plan || 'trial';
       const item = el('article', 'item');
       const top = el('div', 'row');
       const title = el('strong', '', a.organization);
       const badge = el('span', statusClass(a.status), a.status);
       top.append(title, badge);
       item.append(top);
-      item.append(el('p', 'muted', a.requesterName + ' · ' + a.position + ' · ' + a.country + ' · ' + a.email));
-      item.append(el('p', '', 'Use case: ' + a.useCase));
-      item.append(el('p', 'muted', 'Languages: ' + ((a.languageNames || []).join(', ') || '—')));
-      const submitted = 'Submitted ' + fmt(a.submittedAt) + ' · Requested ' + fmt(a.requestedFrom) + ' to ' + fmt(a.requestedTo);
-      item.append(el('p', 'muted', submitted));
+      item.append(el('p', '', PLAN_LABELS[plan] || plan));
+      item.append(el('p', 'muted', [a.requesterName, a.position, a.country, a.email].filter(Boolean).join(' · ')));
+      if (a.useCase) item.append(el('p', '', 'Use case: ' + a.useCase));
+      if ((a.languageNames || []).length) item.append(el('p', 'muted', 'Languages: ' + a.languageNames.join(', ')));
+      const submitted = 'Submitted ' + fmt(a.submittedAt);
+      item.append(el('p', 'muted', plan === 'trial' && a.requestedFrom ? submitted + ' · Requested ' + fmt(a.requestedFrom) + ' to ' + fmt(a.requestedTo) : submitted));
       if (a.status === 'approved') {
         const dates = 'Approved trial: ' + fmt(a.licenseFrom) + ' to ' + fmt(a.licenseTo);
         const email = a.approvalEmailSent ? ' · approval email sent' : ' · approval email not sent';
         item.append(el('p', '', dates + email));
       }
-      if (a.status === 'pending') {
+      if (a.status === 'pending' && plan === 'trial') {
         const actions = el('div', 'actions');
         const approve = el('button', 'primary', 'Approve & email');
         approve.type = 'button';

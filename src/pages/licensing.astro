@@ -2,8 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
-import LanguagePicker from '../components/LanguagePicker.astro';
-import CountryPicker from '../components/CountryPicker.astro';
+
 
 const plans = [
   {
@@ -34,7 +33,7 @@ const plans = [
     ],
     audience: 'Best for teams building African-language speech into a commercial product or workflow.',
     cta: 'Request 40M access',
-    ctaHref: 'mailto:michseth@afrispeech.org?subject=Africa-TTS%2040M%20access',
+    ctaHref: '/access?type=commercial-40m',
   },
   {
     title: 'API Hosting Licence',
@@ -49,7 +48,7 @@ const plans = [
     ],
     audience: 'Best for platforms that plan to sell or serve API inference.',
     cta: 'Request hosting access',
-    ctaHref: 'mailto:michseth@afrispeech.org?subject=Africa-TTS%20API%20hosting',
+    ctaHref: '/access?type=hosting',
   },
 ];
 ---
@@ -87,7 +86,7 @@ const plans = [
           </p>
         </div>
         <div class="flex flex-wrap gap-3 shrink-0">
-          <a href="#trial-application" class="inline-flex items-center rounded-full bg-forest-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-forest-800 transition-colors">
+          <a href="/access?type=trial" class="inline-flex items-center rounded-full bg-forest-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-forest-800 transition-colors">
             Request a trial
           </a>
           <a href="/docs" class="inline-flex items-center rounded-full border border-forest-700 px-5 py-2.5 text-sm font-semibold text-forest-800 hover:bg-white transition-colors">
@@ -158,81 +157,19 @@ const plans = [
         <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-2">Trial application</p>
         <h2 class="text-2xl font-bold text-forest-800 mb-3">Request a free one-year trial</h2>
         <p class="text-ink-600 leading-relaxed">
-          Tell us a little about your organisation and use case. An admin reviews each request and
-          approves or rejects it. Approved trials run for one year and include the open 110M model
-          and Africa-TTS Server setup instructions. The trial does not include the commercial 40M
-          model and does not permit API inference resale.
+          An admin reviews each request and approves or rejects it. Approved trials run for one
+          year and include the open 110M model and Africa-TTS Server setup instructions. The trial
+          does not include the commercial 40M model and does not permit API inference resale.
         </p>
         <p class="mt-3 text-sm text-ink-500">
           New to the server? Read the <a href="/docs" class="font-semibold text-forest-700 underline underline-offset-4">Africa-TTS Server documentation</a>
           and <a href="/docs#quickstart" class="font-semibold text-forest-700 underline underline-offset-4">quick start</a>.
         </p>
-      </div>
-
-      <form id="trial-license-form" class="mt-8 max-w-3xl rounded-md border border-neutral-200 bg-neutral-50 p-6 shadow-card" novalidate>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div>
-            <label for="organization" class="block text-sm font-semibold text-forest-800 mb-2">Organisation</label>
-            <input id="organization" name="organization" type="text" required class="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm text-ink-700 focus:border-forest-600 focus:ring-2 focus:ring-forest-100" />
-          </div>
-
-          <div>
-            <label for="country-search" class="block text-sm font-semibold text-forest-800 mb-2">Country</label>
-            <CountryPicker />
-          </div>
-
-          <div>
-            <label for="requesterName" class="block text-sm font-semibold text-forest-800 mb-2">Full name</label>
-            <input id="requesterName" name="requesterName" type="text" required class="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm text-ink-700 focus:border-forest-600 focus:ring-2 focus:ring-forest-100" />
-          </div>
-
-          <div>
-            <label for="position" class="block text-sm font-semibold text-forest-800 mb-2">Position</label>
-            <input id="position" name="position" type="text" required class="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm text-ink-700 focus:border-forest-600 focus:ring-2 focus:ring-forest-100" />
-          </div>
-
-          <div class="md:col-span-2">
-            <label for="email" class="block text-sm font-semibold text-forest-800 mb-2">Work email</label>
-            <input id="email" name="email" type="email" required class="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm text-ink-700 focus:border-forest-600 focus:ring-2 focus:ring-forest-100" />
-          </div>
-        </div>
-
         <div class="mt-6">
-          <label for="useCase" class="block text-sm font-semibold text-forest-800 mb-2">What will you use Africa-TTS Server for?</label>
-          <textarea id="useCase" name="useCase" rows="4" required class="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm text-ink-700 focus:border-forest-600 focus:ring-2 focus:ring-forest-100"></textarea>
+          <a href="/access?type=trial" class="inline-flex items-center rounded-full bg-forest-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-forest-800">
+            Request a trial
+          </a>
         </div>
-
-        <div class="mt-6">
-          <span class="block text-sm font-semibold text-forest-800 mb-2">Languages</span>
-          <LanguagePicker />
-        </div>
-
-        <div class="mt-6 flex items-start gap-3">
-          <input id="termsAccepted" name="termsAccepted" type="checkbox" required class="mt-1 h-4 w-4 rounded border-neutral-300 text-forest-700 focus:ring-forest-500" />
-          <label for="termsAccepted" class="text-sm text-ink-600">
-            I agree to the <a href="/terms" class="font-semibold text-forest-700 underline underline-offset-4">Terms of Use</a>, including the trial scope, acceptable use rules and liability terms.
-          </label>
-        </div>
-
-        <div class="mt-8 flex flex-wrap items-center gap-4">
-          <button type="submit" class="inline-flex items-center rounded-full bg-forest-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-forest-800 disabled:opacity-60">
-            Submit trial application
-          </button>
-          <span id="trial-license-status" class="text-sm text-ink-500" aria-live="polite"></span>
-        </div>
-      </form>
-
-      <div id="trial-license-result" class="mt-8 hidden max-w-3xl rounded-md border border-forest-700/20 bg-forest-50 p-6 shadow-card" aria-live="polite">
-        <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-2">Application received</p>
-        <h3 class="text-xl font-bold text-forest-800 mb-2">Waiting for admin review</h3>
-        <p id="trial-result-message" class="text-sm text-ink-600 mb-4"></p>
-        <p class="text-sm text-ink-600 mb-5">
-          <strong class="text-forest-800">Requested period:</strong>
-          <span id="trial-result-period"></span> (one year, free). Approved trials cover the open 110M model only.
-        </p>
-        <a href="/docs#quickstart" class="inline-flex items-center rounded-full bg-forest-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-forest-800 transition-colors">
-          Read the setup docs
-        </a>
       </div>
     </div>
   </section>
@@ -261,79 +198,13 @@ const plans = [
         and help you get set up with the 40M model.
       </p>
       <a
-        href="mailto:michseth@afrispeech.org"
+        href="/access"
         class="inline-flex items-center px-5 py-2.5 rounded-full bg-white text-forest-800 text-sm font-semibold hover:bg-forest-50 transition-colors"
       >
-        michseth@afrispeech.org
+        Request access
       </a>
     </div>
   </section>
 
   <Footer slot="footer" />
 </Base>
-
-<script>
-  const trialForm = document.querySelector('#trial-license-form');
-  const trialStatus = document.querySelector('#trial-license-status');
-  const trialResult = document.querySelector('#trial-license-result');
-  const resultMessage = document.querySelector('#trial-result-message');
-  const resultPeriod = document.querySelector('#trial-result-period');
-
-  function showTrialResult(data) {
-    if (!trialResult) return;
-    if (resultMessage) resultMessage.textContent = data.message || 'Your application is waiting for admin review.';
-    if (resultPeriod) {
-      resultPeriod.textContent = data.requestedFrom && data.requestedTo
-        ? data.requestedFrom + ' to ' + data.requestedTo
-        : 'one year from approval';
-    }
-    trialResult.classList.remove('hidden');
-    trialResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
-
-  trialForm?.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    const submitButton = trialForm.querySelector('button[type="submit"]');
-    trialStatus.textContent = 'Submitting your application...';
-    trialStatus.classList.remove('text-red-600');
-    if (submitButton) submitButton.disabled = true;
-
-    const payload = {
-      organization: document.querySelector('#organization').value,
-      country: document.querySelector('#country-code').value,
-      requesterName: document.querySelector('#requesterName').value,
-      position: document.querySelector('#position').value,
-      email: document.querySelector('#email').value,
-      useCase: document.querySelector('#useCase').value,
-      languageCodes: document.querySelector('#trial-language-codes').value.split(',').filter(Boolean),
-      termsAccepted: document.querySelector('#termsAccepted').checked,
-    };
-
-    try {
-      const response = await fetch('/api/trial-license', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      const data = await response.json().catch(() => ({}));
-
-      if (!response.ok) throw new Error(data.error || 'Could not submit your application.');
-
-      trialStatus.textContent = data.message || 'Application received.';
-      showTrialResult(data);
-      trialForm.reset();
-      const countrySearch = document.querySelector('#country-search');
-      const countryClear = document.querySelector('#country-clear');
-      if (countrySearch) {
-        countrySearch.value = '';
-        countrySearch.placeholder = 'Search for a country\u2026';
-      }
-      if (countryClear) countryClear.classList.add('hidden');
-    } catch (error) {
-      trialStatus.textContent = error.message || 'Could not submit your application.';
-      trialStatus.classList.add('text-red-600');
-    } finally {
-      if (submitButton) submitButton.disabled = false;
-    }
-  });
-</script>

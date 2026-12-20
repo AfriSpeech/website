@@ -21,6 +21,11 @@ let loaded = false;
 let writeQueue = Promise.resolve();
 
 const ADMIN_EMAIL = process.env.TRIAL_LICENSE_ADMIN_EMAIL || 'michseth@afrispeech.org';
+const PLANS = {
+  trial: 'Free one-year trial (110M model)',
+  'commercial-40m': 'Commercial 40M model access',
+  hosting: 'API hosting licence',
+};
 const ADMIN_COOKIE = 'afrispeech_admin_session';
 const LOGIN_TTL_MS = 10 * 60 * 1000;
 const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
@@ -266,6 +271,8 @@ function parseLanguages(value) {
 }
 
 export async function createTrialApplication(body) {
+  const plan = normalize(body.plan, 40) || 'trial';
+  if (!PLANS[plan]) throw new Error('Please choose what you are requesting access to.');
   const organization = normalize(body.organization, 200);
   const useCase = normalize(body.useCase, 2000);
   const country = normalize(body.country, 80);
@@ -277,22 +284,20 @@ export async function createTrialApplication(body) {
 
   if (!organization) throw new Error('Please enter your organisation name.');
   if (!requesterName) throw new Error('Please enter your name.');
-  if (!position) throw new Error('Please enter your position.');
   if (!isEmail(email)) throw new Error('Please enter a valid work email address.');
   if (!country) throw new Error('Please enter your country.');
-  if (!useCase) throw new Error('Please tell us what you will use the server for.');
-  if (!languages.length) throw new Error('Please choose at least one language from the picker.');
-  if (!termsAccepted) throw new Error('You must accept the Licence Terms of Use to apply.');
+  if (!termsAccepted) throw new Error('You must accept the Terms of Use to submit a request.');
 
   await loadApplications();
 
-  const { licenseFrom: requestedFrom, licenseTo: requestedTo } = trialPeriod();
+  const isTrial = plan === 'trial';
+  const period = isTrial ? trialPeriod() : { licenseFrom: null, licenseTo: null };
   const now = new Date().toISOString();
   const id = crypto.randomUUID();
   const application = {
     id,
     status: 'pending',
-    plan: 'trial',
+    plan,
     submittedAt: now,
     approvedAt: null,
     approvedBy: null,
@@ -302,8 +307,8 @@ export async function createTrialApplication(body) {
     requesterName,
     position,
     email,
-    requestedFrom,
-    requestedTo,
+    requestedFrom: period.licenseFrom,
+    requestedTo: period.licenseTo,
     licenseFrom: null,
     licenseTo: null,
     languageCodes: languages.map((l) => l.code),
@@ -348,6 +353,7 @@ export async function approveTrialApplication(id) {
 
   const application = state.applications.find((item) => item.id === id);
   if (!application) throw new Error('Application not found.');
+  if ((application.plan || 'trial') !== 'trial') throw new Error('Only trial applications can be approved here.');
   if (application.status === 'approved') return application;
 
   const { licenseFrom, licenseTo } = trialPeriod();
@@ -396,18 +402,31 @@ function escapeHtml(value) {
   return String(value).replace(/[&<>"\x27]/g, c => map[c.charCodeAt(0)]);
 }
 export async function sendAdminApplicationEmail(application) {
+  const plan = application.plan || 'trial';
+  const planLabel = PLANS[plan] || plan;
+  const subject = plan === 'trial'
+    ? `New trial application: ${application.organization}`
+    : `New ${planLabel} request: ${application.organization}`;
+  const rows = [
+    `<p><strong>Request type:</strong> ${escapeHtml(planLabel)}</p>`,
+    `<p><strong>Organization:</strong> ${escapeHtml(application.organization)}</p>`,
+    `<p><strong>Requester:</strong> ${escapeHtml(application.requesterName)}${application.position ? ` (${escapeHtml(application.position)})` : ''}, ${escapeHtml(application.country)}</p>`,
+    `<p><strong>Email:</strong> ${escapeHtml(application.email)}</p>`,
+  ];
+  if (plan === 'trial' && application.requestedFrom) {
+    rows.push(`<p><strong>Requested period:</strong> ${escapeHtml(application.requestedFrom)} to ${escapeHtml(application.requestedTo)}</p>`);
+  }
+  if (application.useCase) {
+    rows.push(`<p><strong>Use case:</strong> ${escapeHtml(application.useCase)}</p>`);
+  }
+  if ((application.languageNames || []).length) {
+    rows.push(`<p><strong>Languages:</strong> ${escapeHtml(application.languageNames.join(', '))}</p>`);
+  }
+  rows.push(`<p>Review it in the admin dashboard: /admin/trial-licenses</p>`);
   return sendBrevoEmail({
     to: [{ email: ADMIN_EMAIL }],
-    subject: `New trial application: ${application.organization}`,
-    htmlContent:
-      `<p>A new Africa-TTS Server trial application is waiting for review.</p>` +
-      `<p><strong>Organization:</strong> ${escapeHtml(application.organization)}</p>` +
-      `<p><strong>Requester:</strong> ${escapeHtml(application.requesterName)} (${escapeHtml(application.position)}), ${escapeHtml(application.country)}</p>` +
-      `<p><strong>Email:</strong> ${escapeHtml(application.email)}</p>` +
-      `<p><strong>Requested period:</strong> ${escapeHtml(application.requestedFrom)} to ${escapeHtml(application.requestedTo)}</p>` +
-      `<p><strong>Use case:</strong> ${escapeHtml(application.useCase)}</p>` +
-      `<p><strong>Languages:</strong> ${escapeHtml(application.languageNames.join(', '))}</p>` +
-      `<p>Approve or reject it in the admin dashboard: /admin/trial-licenses</p>`,
+    subject,
+    htmlContent: rows.join(''),
   });
 }
 
