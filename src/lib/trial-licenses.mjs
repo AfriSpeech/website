@@ -423,7 +423,7 @@ export async function sendTrialApprovalEmail(application) {
       `<p>Hi ${escapeHtml(application.requesterName)},</p>` +
       `<p>Your free one-year trial for <strong>Africa-TTS Server</strong> has been approved for ${escapeHtml(application.organization)}.</p>` +
       `<p><strong>Trial period:</strong> ${escapeHtml(fromDate)} to ${escapeHtml(toDate)} (one year, free)</p>` +
-      `<p><strong>Included:</strong> the open Africa-TTS 110M GGUF model, audio.cpp runtime adapter, local GUI, HTTP API, voice library and setup documentation. No licence key or activation step is required.</p>` +
+      `<p><strong>Included:</strong> the open Africa-TTS 110M GGUF model, audio.cpp runtime adapter, local GUI, HTTP API, voice library and setup documentation.</p>` +
       `<p><strong>Not included:</strong> the commercial 40M model. It is shared separately with paid customers.</p>` +
       `<p><strong>Scope:</strong> trial use of Africa-TTS Server for commercial projects. Does not permit API inference resale.</p>` +
       `<p><a href="${escapeHtml(setupUrl)}" style="display:inline-block;background:#1B4332;color:#ffffff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:700">Set up Africa-TTS Server</a></p>` +

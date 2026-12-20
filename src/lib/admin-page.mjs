@@ -112,7 +112,7 @@ export function renderAdminPage() {
   function paidAccessCard() {
     const section = el('section', 'card');
     section.append(el('h2', '', 'Commercial 40M access — manual Hugging Face sharing'));
-    section.append(el('p', 'muted', 'There are no licence keys and no activation step. Paid customers are added to the private Hugging Face repo.'));
+    section.append(el('p', 'muted', 'Paid customers are added to the private Hugging Face repo.'));
     const steps = el('ol');
     steps.style.margin = '10px 0 0';
     steps.style.paddingLeft = '20px';
