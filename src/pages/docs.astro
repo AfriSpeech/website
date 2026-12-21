@@ -127,7 +127,7 @@ africa-tts-server hardware benchmark`;
       <p class="max-w-2xl text-lg text-ink-500 leading-relaxed">
         A local desktop-style app and HTTP API for African-language speech synthesis. It runs both
         open Africa-TTS models — Africa TTS Turbo (default, fastest) and the standard model — with
-        the native audio.cpp runtime. No token or key is needed.
+        the native audio.cpp runtime.
       </p>
       <div class="mt-6 flex flex-wrap gap-3">
         <a href="#quickstart" class="inline-flex items-center rounded-full bg-forest-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-forest-800 transition-colors">
@@ -176,15 +176,14 @@ africa-tts-server hardware benchmark`;
             <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">http://127.0.0.1:8765</code>.
             You can also launch it with
             <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">python -m africa_tts_server</code>.
-            No key or activation is required.
           </p>
           <h3 class="text-lg font-bold text-forest-800 mb-3 mt-6">Model and runtime</h3>
           <p class="text-ink-600 leading-relaxed mb-4">
-            On first synthesis the server downloads the public Africa TTS Turbo GGUF model
+            On startup the server downloads the public Africa TTS Turbo GGUF model
             <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">gguf/africa-tts-40m-q8_0.gguf</code>
             and the built-in voice prompts from
-            <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">AfriSpeech/africa-tts-40m</code>,
-            then caches them in your data directory. The standard model
+            <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">AfriSpeech/africa-tts-40m</code>
+            in the background and caches them in your data directory before opening the app. The standard model
             (<code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">AfriSpeech/africa-tts</code>)
             is selectable in Settings. You can pre-download with
             <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">africa-tts-server fetch-model</code>
@@ -194,9 +193,8 @@ africa-tts-server hardware benchmark`;
           <div class="mt-5 rounded-md border border-forest-700/20 bg-forest-50 p-4 text-sm text-ink-600 leading-relaxed">
             <strong class="text-forest-800">Models:</strong> Africa TTS Turbo is the default model.
             Open <strong>Settings</strong> to switch between <strong>Africa TTS Turbo</strong> and
-            <strong>Africa-TTS Standard (110M)</strong>. Both models are public — no Hugging Face
-            token, key or activation is needed. (An optional Hugging Face token can be set only if
-            downloads are rate-limited.)
+            <strong>Africa-TTS Standard (110M)</strong>. Both models are public and download
+            automatically.
           </div>
         </article>
 
@@ -214,8 +212,8 @@ africa-tts-server hardware benchmark`;
                 (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" class="font-semibold text-forest-700 underline underline-offset-4">CC-BY-4.0</a>)
                 and emailed to you with a licence reference. It covers unlimited commercial use of
                 every Africa-TTS model, including Africa TTS Turbo, in products, workflows, hosted
-                services and internal tools — with no fees, keys or per-model charges, provided you
-                credit AfriSpeech and link to the licence. No token is needed to download or run the models.
+                services and internal tools — with no fees or per-model charges, provided you
+                credit AfriSpeech and link to the licence.
               </p>
             </div>
             <div class="rounded-md border border-neutral-200 bg-neutral-50 p-4">
@@ -431,7 +429,7 @@ africa-tts-server hardware benchmark`;
             </div>
             <div class="rounded-md border border-neutral-200 bg-neutral-50 p-4">
               <h3 class="font-bold text-forest-800 mb-1">Model download fails</h3>
-              <p class="text-ink-600 leading-relaxed">Both models are public — no token is required. Select <strong>Africa TTS Turbo</strong> or <strong>Africa-TTS Standard (110M)</strong> in Settings and save. If Hugging Face rate-limits downloads, add an optional Hugging Face token in Settings or run <code class="rounded bg-white px-1.5 py-0.5 text-forest-800">hf auth login</code>.</p>
+              <p class="text-ink-600 leading-relaxed">Both models are public and download automatically on startup. Check your internet connection and restart the server, or pre-download with <code class="rounded bg-white px-1.5 py-0.5 text-forest-800">africa-tts-server fetch-model</code>.</p>
             </div>
             <div class="rounded-md border border-neutral-200 bg-neutral-50 p-4">
               <h3 class="font-bold text-forest-800 mb-1">Browser does not open</h3>

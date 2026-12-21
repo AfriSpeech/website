@@ -467,7 +467,7 @@ export async function sendCommercialLicenceEmail(application) {
       `<p><strong>Get started:</strong> download the models from Hugging Face — ` +
       `<a href="https://huggingface.co/AfriSpeech/africa-tts">the standard model</a> and ` +
       `<a href="https://huggingface.co/AfriSpeech/africa-tts-40m">Africa TTS Turbo</a> — then install ` +
-      `Africa-TTS Server and select the model in <strong>Settings</strong>. No token or activation is needed.</p>` +
+      `Africa-TTS Server and select the model in <strong>Settings</strong>.</p>` +
       `<p><a href="${escapeHtml(DOCS_URL)}" style="display:inline-block;background:#1B4332;color:#ffffff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:700">Read the setup docs</a></p>` +
       `<p>Use is subject to the <a href="${escapeHtml(termsUrl)}">Terms of Use</a> and the summary at <a href="${escapeHtml(licenseUrl)}">${escapeHtml(licenseUrl)}</a>. Keep this email as confirmation of your licence.</p>` +
       `<p>— The AfriSpeech team</p>`,

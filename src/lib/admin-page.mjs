@@ -120,7 +120,7 @@ export function renderAdminPage() {
     [
       'The applicant submits the form on /access.',
       'The licence is approved automatically and a licence reference is emailed to them.',
-      'The models are public on Hugging Face (AfriSpeech/africa-tts and AfriSpeech/africa-tts-40m for Africa TTS Turbo); no token is needed.',
+      'The models are public on Hugging Face (AfriSpeech/africa-tts and AfriSpeech/africa-tts-40m for Africa TTS Turbo).',
       'Managed API hosting requests still arrive as pending and are handled by email.',
     ].forEach(function (text) { steps.append(el('li', '', text)); });
     section.append(steps);
