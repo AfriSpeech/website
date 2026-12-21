@@ -5,31 +5,30 @@ import Footer from '../components/Footer.astro';
 import CountryPicker from '../components/CountryPicker.astro';
 
 const plans = [
-  { value: 'trial', label: 'Free one-year trial (110M model)' },
-  { value: 'commercial-40m', label: 'Commercial 40M model access' },
-  { value: 'hosting', label: 'API hosting licence' },
+  { value: 'commercial', label: 'Unlimited commercial licence (free, issued automatically)' },
+  { value: 'hosting', label: 'Managed API hosting' },
 ];
 
 const requested = String(Astro.url.searchParams.get('type') || '').trim();
-const selected = plans.some((plan) => plan.value === requested) ? requested : 'trial';
+const selected = plans.some((plan) => plan.value === requested) ? requested : 'commercial';
 ---
 
 <Base
-  title="Request access"
-  description="Request a free one-year Africa-TTS Server trial, commercial 40M model access or an API hosting licence. Fill in the form and we will get back to you by email."
->
+  title="Request a commercial licence"
+  description="Request the free unlimited commercial licence for all Africa-TTS models, including Africa TTS Turbo. It is issued automatically by email. You can also ask about managed API hosting."
+  >
   <Navigation slot="nav" />
 
   <section class="bg-white border-b border-neutral-200 pt-20 pb-14 sm:pt-24 sm:pb-16">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-4">Access requests</p>
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-4">Licensing</p>
       <h1 class="max-w-3xl text-3xl sm:text-4xl font-bold text-forest-800 tracking-tight leading-tight mb-4">
-        Request access
+        Request a commercial licence
       </h1>
       <p class="max-w-2xl text-lg text-ink-500 leading-relaxed">
-        Choose what you need — a free one-year trial, commercial 40M model access or an API
-        hosting licence — and fill in the short form below. We will review your request and get
-        back to you by email.
+        The unlimited commercial licence covers every Africa-TTS model, including Africa TTS Turbo.
+        It is free and issued automatically: fill in the short form and your licence confirmation
+        arrives by email. You can also use this form to ask about managed API hosting.
       </p>
     </div>
   </section>
@@ -88,11 +87,11 @@ const selected = plans.some((plan) => plan.value === requested) ? requested : 't
         <h2 class="text-xl font-bold text-forest-800 mb-2">Thank you</h2>
         <p id="access-result-message" class="text-sm text-ink-600 mb-5"></p>
         <p class="text-sm text-ink-600 mb-5">
-          In the meantime you can read the <a href="/docs" class="font-semibold text-forest-700 underline underline-offset-4">Africa-TTS Server documentation</a>
+          You can get started with the <a href="/docs" class="font-semibold text-forest-700 underline underline-offset-4">Africa-TTS Server documentation</a>
           and the <a href="/docs#quickstart" class="font-semibold text-forest-700 underline underline-offset-4">quick start</a>.
         </p>
         <a href="/licensing" class="inline-flex items-center rounded-full border border-forest-700 px-5 py-2.5 text-sm font-semibold text-forest-800 hover:bg-white transition-colors">
-          View access options
+          View licensing
         </a>
       </div>
     </div>

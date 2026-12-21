@@ -5,7 +5,7 @@ import Footer from '../components/Footer.astro';
 
 const toc = [
   { id: 'quickstart', label: 'Quick start' },
-  { id: 'access', label: 'Trial & commercial access' },
+  { id: 'access', label: 'Licensing & commercial use' },
   { id: 'app', label: 'Local app' },
   { id: 'api', label: 'API usage' },
   { id: 'configuration', label: 'Configuration' },
@@ -114,7 +114,7 @@ africa-tts-server hardware benchmark`;
 
 <Base
   title="Africa-TTS Server Docs"
-  description="Documentation for Africa-TTS Server: install the open GGUF/audio.cpp server, use the local desktop-style app and HTTP API, request a 110M trial, and arrange commercial 40M Hugging Face access."
+  description="Documentation for Africa-TTS Server: install the open GGUF/audio.cpp server, use the local desktop-style app and HTTP API with Africa TTS Turbo (default) or the standard model, and get the free unlimited commercial licence."
 >
   <Navigation slot="nav" />
 
@@ -125,15 +125,16 @@ africa-tts-server hardware benchmark`;
         Africa-TTS Server
       </h1>
       <p class="max-w-2xl text-lg text-ink-500 leading-relaxed">
-        A local desktop-style app and HTTP API for African-language speech synthesis. It runs the
-        open Africa-TTS 110M GGUF model with the native audio.cpp runtime.
+        A local desktop-style app and HTTP API for African-language speech synthesis. It runs both
+        open Africa-TTS models — Africa TTS Turbo (default, fastest) and the standard model — with
+        the native audio.cpp runtime. No token or key is needed.
       </p>
       <div class="mt-6 flex flex-wrap gap-3">
         <a href="#quickstart" class="inline-flex items-center rounded-full bg-forest-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-forest-800 transition-colors">
           Quick start
         </a>
-        <a href="/access?type=trial" class="inline-flex items-center rounded-full border border-forest-700 px-5 py-2.5 text-sm font-semibold text-forest-800 hover:bg-forest-50 transition-colors">
-          Request a one-year trial
+        <a href="/access?type=commercial" class="inline-flex items-center rounded-full border border-forest-700 px-5 py-2.5 text-sm font-semibold text-forest-800 hover:bg-forest-50 transition-colors">
+          Request commercial licence
         </a>
       </div>
     </div>
@@ -152,9 +153,9 @@ africa-tts-server hardware benchmark`;
             ))}
           </ul>
           <div class="mt-8 rounded-md border border-neutral-200 bg-white p-4 text-sm">
-            <p class="font-semibold text-forest-800 mb-1">Need the 40M model?</p>
-            <p class="text-ink-500 leading-relaxed mb-3">The open 110M model is free to run. Commercial 40M access is shared manually on Hugging Face.</p>
-            <a href="/licensing" class="font-semibold text-forest-700 underline underline-offset-4">See access options</a>
+            <p class="font-semibold text-forest-800 mb-1">Use Africa-TTS commercially?</p>
+            <p class="text-ink-500 leading-relaxed mb-3">All models, including Africa TTS Turbo, are free for non-commercial use. The unlimited commercial licence is free too and issued automatically.</p>
+            <a href="/licensing" class="font-semibold text-forest-700 underline underline-offset-4">See licensing</a>
           </div>
         </nav>
       </aside>
@@ -179,53 +180,57 @@ africa-tts-server hardware benchmark`;
           </p>
           <h3 class="text-lg font-bold text-forest-800 mb-3 mt-6">Model and runtime</h3>
           <p class="text-ink-600 leading-relaxed mb-4">
-            On first synthesis the server downloads the public GGUF model
-            <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">gguf/africa-tts-q8_0.gguf</code>
-            and the built-in voice prompts from the public
-            <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">AfriSpeech/africa-tts</code>
-            Hugging Face repository, then caches them in your data directory. You can pre-download with
+            On first synthesis the server downloads the public Africa TTS Turbo GGUF model
+            <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">gguf/africa-tts-40m-q8_0.gguf</code>
+            and the built-in voice prompts from
+            <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">AfriSpeech/africa-tts-40m</code>,
+            then caches them in your data directory. The standard model
+            (<code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">AfriSpeech/africa-tts</code>)
+            is selectable in Settings. You can pre-download with
             <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">africa-tts-server fetch-model</code>
             or point to local files with environment variables:
           </p>
           <pre class="rounded-md bg-forest-950 p-4 overflow-x-auto text-sm text-forest-50 font-mono"><code>{envCode}</code></pre>
           <div class="mt-5 rounded-md border border-forest-700/20 bg-forest-50 p-4 text-sm text-ink-600 leading-relaxed">
-            <strong class="text-forest-800">Commercial 40M model:</strong> 110M is the default model.
-            For 40M, open <strong>Settings</strong>, select <strong>Africa-TTS 40M</strong>, enter the
-            Hugging Face token provided with paid model access and save. The server downloads the
-            40M GGUF with that token and shows an access message when the token is missing or denied.
+            <strong class="text-forest-800">Models:</strong> Africa TTS Turbo is the default model.
+            Open <strong>Settings</strong> to switch between <strong>Africa TTS Turbo</strong> and
+            <strong>Africa-TTS Standard (110M)</strong>. Both models are public — no Hugging Face
+            token, key or activation is needed. (An optional Hugging Face token can be set only if
+            downloads are rate-limited.)
           </div>
         </article>
 
         <article id="access" class="scroll-mt-24 rounded-md border border-neutral-200 bg-white p-6 sm:p-8">
-          <h2 class="text-2xl font-bold text-forest-800 mb-4">Trial &amp; commercial access</h2>
+          <h2 class="text-2xl font-bold text-forest-800 mb-4">Licensing &amp; commercial use</h2>
           <p class="text-ink-600 leading-relaxed mb-5">
-            There are two access options:
+            There are two options:
           </p>
           <div class="space-y-4 text-sm">
             <div class="rounded-md border border-neutral-200 bg-neutral-50 p-4">
-              <h3 class="font-bold text-forest-800 mb-1">Free one-year trial — 110M model only</h3>
+              <h3 class="font-bold text-forest-800 mb-1">Unlimited commercial licence — free and automatic</h3>
               <p class="text-ink-600 leading-relaxed">
-                Submit the form on the <a href="/access?type=trial" class="font-semibold text-forest-700 underline underline-offset-4">access request page</a>.
-                Your application is stored as pending and an admin approves or rejects it. If approved,
-                you receive an email with the one-year trial dates and setup instructions. The trial
-                covers the open 110M model, the local app and the HTTP API. It does not include the
-                commercial 40M model and does not permit API inference resale.
+                Submit the short form on the <a href="/access?type=commercial" class="font-semibold text-forest-700 underline underline-offset-4">licence request page</a>.
+                The licence is granted instantly and emailed to you with a licence reference. It
+                covers unlimited commercial use of every Africa-TTS model, including Africa TTS
+                Turbo, in products, workflows and internal tools — with no fees, keys or per-model
+                charges. No token is needed to download or run the models.
               </p>
             </div>
             <div class="rounded-md border border-neutral-200 bg-neutral-50 p-4">
-              <h3 class="font-bold text-forest-800 mb-1">Commercial 40M access and API hosting</h3>
+              <h3 class="font-bold text-forest-800 mb-1">Managed API hosting</h3>
               <p class="text-ink-600 leading-relaxed">
-                Arrange payment by emailing
+                If you would rather not run models yourself, we can host and serve the Africa-TTS
+                API for you. Choose <strong>Managed API hosting</strong> on the
+                <a href="/access?type=hosting" class="font-semibold text-forest-700 underline underline-offset-4">request page</a>
+                or email
                 <a href="mailto:michseth@afrispeech.org" class="font-semibold text-forest-700 underline underline-offset-4">michseth@afrispeech.org</a>.
-                After payment is confirmed, we provide the Hugging Face token for the commercial 40M
-                model. In Africa-TTS Server, select <strong>Africa-TTS 40M</strong> in Settings, paste
-                the token and save.
               </p>
             </div>
           </div>
           <p class="text-sm text-ink-500 leading-relaxed mt-5">
-            Use is subject to the <a href="/terms" class="font-semibold text-forest-700 underline underline-offset-4">Terms of Use</a>.
-            For plan prices and scope, see <a href="/licensing" class="font-semibold text-forest-700 underline underline-offset-4">Licensing</a>.
+            Non-commercial use is free under CC-BY-NC-4.0; use is subject to the
+            <a href="/terms" class="font-semibold text-forest-700 underline underline-offset-4">Terms of Use</a>.
+            For the summary, see <a href="/licensing" class="font-semibold text-forest-700 underline underline-offset-4">Licensing</a>.
           </p>
         </article>
 
@@ -238,7 +243,7 @@ africa-tts-server hardware benchmark`;
           <ul class="space-y-3 text-ink-600">
             <li><strong class="text-forest-800">Speech:</strong> enter text, choose a language and voice, click <strong>Generate</strong>, then play, download or regenerate the WAV result. Character count uses the configured request limit.</li>
             <li><strong class="text-forest-800">Voices:</strong> inspect built-in and custom prompt voices, upload a WAV to add a custom voice, set a voice as the per-language default, or delete custom voices. Built-in voices cannot be removed.</li>
-            <li><strong class="text-forest-800">Settings:</strong> choose the model (110M public default, or 40M with the paid-access Hugging Face token), engine (audio.cpp default, optional local PyTorch development path), audio.cpp backend (auto, CPU, CUDA or Metal), temperature, threads, local GGUF file/folder, and GGUF filename in the repository. Use <strong>Detect &amp; optimise hardware</strong> to tune the machine automatically. The Local HTTP API section sets bind host, port, maximum characters, listener on/off, and shows/copies/rotates the API bearer token.</li>
+            <li><strong class="text-forest-800">Settings:</strong> choose the model (<strong>Africa TTS Turbo</strong> default, or <strong>Africa-TTS Standard (110M)</strong>), engine (audio.cpp default, optional local PyTorch development path), audio.cpp backend (auto, CPU, CUDA or Metal), temperature, threads, local GGUF file/folder, optional Hugging Face token, and GGUF filename in the repository. Use <strong>Detect &amp; optimise hardware</strong> to tune the machine automatically. The Local HTTP API section sets bind host, port, maximum characters, listener on/off, and shows/copies/rotates the API bearer token.</li>
             <li><strong class="text-forest-800">Analytics:</strong> request and error counts, characters, generated audio seconds and latency, with per-language rows for the selected time range.</li>
           </ul>
           <div class="mt-6 rounded-md border border-forest-700/20 bg-forest-50 p-4 text-sm text-ink-600 leading-relaxed">
@@ -419,12 +424,12 @@ africa-tts-server hardware benchmark`;
               <p class="text-ink-600 leading-relaxed">The request queue is full or a per-key rate limit was exceeded. Retry after the <code class="rounded bg-white px-1.5 py-0.5 text-forest-800">Retry-After</code> delay or raise queue/worker limits in Settings.</p>
             </div>
             <div class="rounded-md border border-neutral-200 bg-neutral-50 p-4">
-              <h3 class="font-bold text-forest-800 mb-1">Trial application still pending</h3>
-              <p class="text-ink-600 leading-relaxed">Trials are no longer issued automatically. An admin reviews each application; once approved, the trial dates and setup instructions are emailed to you.</p>
+              <h3 class="font-bold text-forest-800 mb-1">Commercial licence</h3>
+              <p class="text-ink-600 leading-relaxed">The unlimited commercial licence is free and issued automatically when you submit the form on <a href="/access?type=commercial" class="font-semibold text-forest-700 underline underline-offset-4">/access</a>. If the confirmation email does not arrive, check your spam folder or submit the form again.</p>
             </div>
             <div class="rounded-md border border-neutral-200 bg-neutral-50 p-4">
-              <h3 class="font-bold text-forest-800 mb-1">Commercial 40M model access</h3>
-              <p class="text-ink-600 leading-relaxed">Select <strong>Africa-TTS 40M</strong> in Settings and enter the Hugging Face token provided with your paid access. If access is denied, check that the token is valid and has 40M access.</p>
+              <h3 class="font-bold text-forest-800 mb-1">Model download fails</h3>
+              <p class="text-ink-600 leading-relaxed">Both models are public — no token is required. Select <strong>Africa TTS Turbo</strong> or <strong>Africa-TTS Standard (110M)</strong> in Settings and save. If Hugging Face rate-limits downloads, add an optional Hugging Face token in Settings or run <code class="rounded bg-white px-1.5 py-0.5 text-forest-800">hf auth login</code>.</p>
             </div>
             <div class="rounded-md border border-neutral-200 bg-neutral-50 p-4">
               <h3 class="font-bold text-forest-800 mb-1">Browser does not open</h3>
@@ -446,16 +451,16 @@ africa-tts-server hardware benchmark`;
       <div>
         <h2 class="text-2xl font-bold mb-2">Ready to run Africa-TTS Server?</h2>
         <p class="max-w-xl text-white/80 leading-relaxed text-sm">
-          Start with the open 110M model and request a one-year trial, or talk to us about
-          commercial 40M access and API hosting.
+          Start with Africa TTS Turbo and the standard model, request the free unlimited
+          commercial licence, or talk to us about managed API hosting.
         </p>
       </div>
       <div class="flex flex-wrap gap-3">
-        <a href="/access?type=trial" class="inline-flex items-center rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-forest-800 hover:bg-forest-50 transition-colors">
-          Request a trial
+        <a href="/access?type=commercial" class="inline-flex items-center rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-forest-800 hover:bg-forest-50 transition-colors">
+          Request commercial licence
         </a>
         <a href="/licensing" class="inline-flex items-center rounded-full border border-white/40 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors">
-          View access options
+          View licensing
         </a>
       </div>
     </div>

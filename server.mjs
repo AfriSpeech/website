@@ -223,21 +223,23 @@ app.get('/api/hf-stats', async (req, res) => {
   }
 });
 
-// API: Trial access applications (one-year trial, admin-approved, 110M model only)
+// API: Licence applications. Commercial licences are unlimited, free and issued
+// automatically by email; managed API hosting requests are handled manually.
 app.post(['/api/trial-license', '/.netlify/functions/trial-license'], async (req, res) => {
   try {
     const application = await createTrialApplication(req.body || {});
-    const isTrial = (application.plan || 'trial') === 'trial';
+    const plan = application.plan || 'commercial';
+    const isCommercial = plan === 'commercial';
     return res.status(201).json({
       ok: true,
-      message: isTrial
-        ? 'Your trial application has been received and is waiting for admin review. We will email you once it is approved.'
+      message: isCommercial
+        ? 'Your unlimited commercial licence has been granted. We have emailed your licence confirmation — check your inbox.'
         : 'Your request has been received. We will contact you by email.',
       id: application.id,
       status: application.status,
-      plan: application.plan,
-      requestedFrom: application.requestedFrom,
-      requestedTo: application.requestedTo,
+      plan,
+      licenseRef: application.licenseRef || null,
+      approvalEmailSent: Boolean(application.approvalEmailSent),
       docsUrl: '/docs',
     });
   } catch (err) {

@@ -37,7 +37,7 @@ export function renderAdminPage() {
   <div class="row">
     <div>
       <h1>Africa-TTS Admin</h1>
-      <p class="muted">Review access requests: free one-year trials, commercial 40M access and API hosting. Paid 40M access is shared manually on Hugging Face.</p>
+      <p class="muted">Unlimited commercial licences are issued automatically; this dashboard keeps the record. Managed API hosting requests are handled manually.</p>
     </div>
     <button id="logout" class="secondary" type="button" hidden>Log out</button>
   </div>
@@ -109,44 +109,44 @@ export function renderAdminPage() {
     button.addEventListener('click', requestLoginLink);
   }
 
-  function paidAccessCard() {
+  function commercialLicenceCard() {
     const section = el('section', 'card');
-    section.append(el('h2', '', 'Commercial 40M access — manual Hugging Face sharing'));
-    section.append(el('p', 'muted', 'Paid customers are added to the private Hugging Face repo.'));
+    section.append(el('h2', '', 'Unlimited commercial licences — issued automatically'));
+    section.append(el('p', 'muted', 'Every request gets an unlimited commercial licence for all Africa-TTS models, including Africa TTS Turbo. No payment, key or manual approval is involved.'));
     const steps = el('ol');
     steps.style.margin = '10px 0 0';
     steps.style.paddingLeft = '20px';
     steps.style.lineHeight = '1.7';
     [
-      'Confirm payment and plan with the customer by email.',
-      'Ask for their Hugging Face username or account email.',
-      'Add them to the private repo AfriSpeech/africa-tts-40m.',
-      'Send them the setup docs at /docs and ask them to accept the Hugging Face invite. Their token or HF login downloads the 40M model directly.',
+      'The applicant submits the form on /access.',
+      'The licence is approved automatically and a licence reference is emailed to them.',
+      'The models are public on Hugging Face (AfriSpeech/africa-tts and AfriSpeech/africa-tts-40m for Africa TTS Turbo); no token is needed.',
+      'Managed API hosting requests still arrive as pending and are handled by email.',
     ].forEach(function (text) { steps.append(el('li', '', text)); });
     section.append(steps);
     return section;
   }
 
   const PLAN_LABELS = {
-    trial: 'Free one-year trial (110M model)',
-    'commercial-40m': 'Commercial 40M model access',
-    hosting: 'API hosting licence',
+    commercial: 'Unlimited commercial licence (automatic)',
+    hosting: 'Managed API hosting',
+    trial: 'Free one-year trial (legacy)',
+    'commercial-40m': 'Commercial 40M model access (legacy)',
   };
 
   function renderApplications() {
     const section = el('section', 'card');
     const header = el('div', 'row');
-    header.append(el('h2', '', 'Access requests'));
+    header.append(el('h2', '', 'Licence records'));
     const pending = applications.filter(function (a) { return a.status === 'pending'; }).length;
     header.append(el('span', 'muted', pending + ' pending · ' + applications.length + ' total'));
-    section.append(header);
-    section.append(el('p', 'muted', 'Trials can be approved or rejected here; approving starts a one-year trial and emails the applicant setup instructions for the open 110M model only. Commercial 40M and hosting requests are handled manually: confirm payment by email, then share the private Hugging Face repo.'));
+    section.append(el('p', 'muted', 'Commercial licences are issued automatically on request and recorded here. Pending items are managed API hosting requests or legacy trials.'));
 
     const list = el('div');
     if (!applications.length) list.append(el('p', 'muted', 'No access requests yet.'));
 
     applications.forEach(function (a) {
-      const plan = a.plan || 'trial';
+      const plan = a.plan || 'commercial';
       const item = el('article', 'item');
       const top = el('div', 'row');
       const title = el('strong', '', a.organization);
@@ -160,9 +160,11 @@ export function renderAdminPage() {
       const submitted = 'Submitted ' + fmt(a.submittedAt);
       item.append(el('p', 'muted', plan === 'trial' && a.requestedFrom ? submitted + ' · Requested ' + fmt(a.requestedFrom) + ' to ' + fmt(a.requestedTo) : submitted));
       if (a.status === 'approved') {
-        const dates = 'Approved trial: ' + fmt(a.licenseFrom) + ' to ' + fmt(a.licenseTo);
-        const email = a.approvalEmailSent ? ' · approval email sent' : ' · approval email not sent';
-        item.append(el('p', '', dates + email));
+        const issued = plan === 'trial'
+          ? 'Approved trial: ' + fmt(a.licenseFrom) + ' to ' + fmt(a.licenseTo)
+          : 'Licence ' + (a.licenseRef || '') + ' issued ' + fmt(a.approvedAt || a.submittedAt);
+        const email = a.approvalEmailSent ? ' · licence email sent' : ' · licence email not sent';
+        item.append(el('p', '', issued + email));
       }
       if (a.status === 'pending' && plan === 'trial') {
         const actions = el('div', 'actions');
@@ -216,14 +218,14 @@ export function renderAdminPage() {
 
   function renderDashboard() {
     logoutButton.hidden = false;
-    app.replaceChildren(paidAccessCard(), renderApplications());
+    app.replaceChildren(commercialLicenceCard(), renderApplications());
   }
 
   async function loadData() {
     const res = await fetch('/api/admin/trial-licenses', { credentials: 'include' });
     if (res.status === 401) { renderLogin(); return; }
     if (!res.ok) {
-      app.replaceChildren(el('p', 'error', 'Could not load trial applications.'));
+      app.replaceChildren(el('p', 'error', 'Could not load licence records.'));
       return;
     }
     const data = await res.json().catch(function () { return {}; });

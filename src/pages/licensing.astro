@@ -8,67 +8,68 @@ const plans = [
   {
     title: 'Free & Open',
     price: 'Free',
-    cadence: 'open server, GUI and 110M model',
-    summary: 'Africa-TTS Server and the open 110M GGUF model are free to install, inspect and run on your own hardware.',
+    cadence: 'for non-commercial use',
+    summary: 'Africa-TTS Server and every Africa-TTS model, including Africa TTS Turbo, are free to download, inspect and run for non-commercial use.',
     includes: [
       'Open Africa-TTS Server with local GUI and HTTP API',
-      'Open 110M GGUF model and audio.cpp runtime adapter',
+      'Standard and Africa TTS Turbo models, with GGUF builds',
+      'The native audio.cpp runtime adapter',
       'Custom voices, analytics and local settings',
-      'Use for research, education, community, public-interest and commercial projects',
+      'Research, education, community and public-interest projects',
     ],
-    audience: 'Best for developers, researchers, NGOs, public-sector teams and anyone who wants a local African-language TTS server.',
+    audience: 'Best for developers, researchers, NGOs and public-sector teams.',
     cta: 'Get started',
     ctaHref: '/docs#quickstart',
   },
   {
-    title: 'Commercial 40M Access',
-    price: '$595',
-    cadence: 'per year, for commercial use of the 40M model',
-    summary: 'Get access to our best and fastest commercial 40M model.',
+    title: 'Unlimited Commercial Licence',
+    price: 'Free',
+    cadence: 'issued automatically on request',
+    summary: 'Use every Africa-TTS model, including Africa TTS Turbo, commercially without limits. No keys, no fees, no per-model charges.',
     includes: [
-      'Access to the commercial 40M GGUF model',
-      'Works with the free Africa-TTS Server GUI and API',
-      'Commercial use in your own products and workflows',
-      'Setup and updates guidance by email',
+      'Unlimited commercial use of all Africa-TTS models',
+      'Africa TTS Turbo and the standard model included',
+      'Use in products, workflows and internal tools',
+      'Licence confirmation emailed instantly',
+      'One licence covers the whole Africa-TTS package',
     ],
     audience: 'Best for teams building African-language speech into a commercial product or workflow.',
-    cta: 'Request 40M access',
-    ctaHref: '/access?type=commercial-40m',
+    cta: 'Request commercial licence',
+    ctaHref: '/access?type=commercial',
   },
   {
-    title: 'API Hosting Licence',
-    price: '$2,995',
-    cadence: 'per year, for hosting a commercial API',
-    summary: 'Use the commercial 40M model to host Africa-TTS Server as a paid API or inference service.',
+    title: 'Managed API Hosting',
+    price: 'Contact us',
+    cadence: 'managed inference, run by us',
+    summary: 'We host and serve Africa-TTS as a production API, so you do not need to run GPUs or infrastructure yourself.',
     includes: [
-      'Commercial 40M GGUF access',
-      'Commercial hosting of Africa-TTS Server as an API or inference service',
-      'Serving inference to customers as a hosted product',
-      'Priority support and release updates',
+      'Managed inference endpoints for all Africa-TTS models',
+      'Scaling, monitoring and updates handled for you',
+      'Priority support',
     ],
-    audience: 'Best for platforms that plan to sell or serve API inference.',
-    cta: 'Request hosting access',
+    audience: 'Best for platforms that want Africa-TTS as a hosted service.',
+    cta: 'Talk to us',
     ctaHref: '/access?type=hosting',
   },
 ];
 ---
 
 <Base
-  title="Trials & commercial access"
-  description="Request a free one-year trial of the open Africa-TTS 110M model, or arrange manual Hugging Face access to the commercial 40M model."
+  title="Licensing"
+  description="Africa-TTS models, including Africa TTS Turbo, are free for non-commercial use. Request an unlimited commercial licence free of charge — it is issued automatically."
 >
   <Navigation slot="nav" />
 
   <section class="bg-white border-b border-neutral-200 pt-20 pb-14 sm:pt-24 sm:pb-16">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-4">Trials &amp; commercial access</p>
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-4">Licensing</p>
       <h1 class="max-w-3xl text-3xl sm:text-4xl font-bold text-forest-800 tracking-tight leading-tight mb-4">
-        Run Africa-TTS locally. Upgrade only for the 40M model.
+        Free for non-commercial use. Free unlimited commercial licence on request.
       </h1>
       <p class="max-w-2xl text-lg text-ink-500 leading-relaxed">
-        Africa-TTS Server is open and runs the public 110M GGUF model with the audio.cpp runtime.
-        The commercial 40M model is available to paid customers with a Hugging Face access token
-        entered in Africa-TTS Server Settings.
+        Every Africa-TTS model — including Africa TTS Turbo, our fastest model — is open and free
+        for non-commercial use. Commercial use is free too: request an unlimited commercial licence
+        and it is issued automatically by email.
       </p>
     </div>
   </section>
@@ -77,17 +78,17 @@ const plans = [
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="rounded-md border border-forest-700/20 bg-forest-50 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div>
-          <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-2">Free one-year trial</p>
-          <h2 class="text-2xl font-bold text-forest-800 mb-2">Request a one-year trial for the 110M model</h2>
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-2">Unlimited commercial licence</p>
+          <h2 class="text-2xl font-bold text-forest-800 mb-2">One free licence for every model</h2>
           <p class="max-w-3xl text-ink-600 leading-relaxed">
-            Apply below and an admin reviews your request. If approved, you receive an email with your
-            one-year trial dates and setup instructions. The trial covers the open 110M model and the
-            Africa-TTS Server GUI/API. The commercial 40M model is not included.
+            Request once and receive an unlimited commercial licence covering all Africa-TTS models,
+            including Africa TTS Turbo. It is issued automatically, arrives by email with a licence
+            reference, and has no fees, keys or per-model charges.
           </p>
         </div>
         <div class="flex flex-wrap gap-3 shrink-0">
-          <a href="/access?type=trial" class="inline-flex items-center rounded-full bg-forest-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-forest-800 transition-colors">
-            Request a trial
+          <a href="/access?type=commercial" class="inline-flex items-center rounded-full bg-forest-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-forest-800 transition-colors">
+            Request commercial licence
           </a>
           <a href="/docs" class="inline-flex items-center rounded-full border border-forest-700 px-5 py-2.5 text-sm font-semibold text-forest-800 hover:bg-white transition-colors">
             Setup docs
@@ -100,7 +101,7 @@ const plans = [
   <section class="bg-neutral-50 border-b border-neutral-200 py-14 sm:py-16">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-2">Options</p>
-      <h2 class="text-2xl font-bold text-forest-800 mb-8">Open server, commercial model</h2>
+      <h2 class="text-2xl font-bold text-forest-800 mb-8">Open models, free commercial use</h2>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {plans.map(plan => (
@@ -137,52 +138,41 @@ const plans = [
       </div>
 
       <div class="mt-8 rounded-md border border-forest-700/20 bg-forest-50 p-5">
-        <h3 class="text-base font-bold text-forest-800 mb-2">How commercial 40M access works</h3>
-        <p class="text-sm leading-relaxed text-ink-600">
-          The Standard and API Hosting options cover the commercial 40M model. Contact
-          <a href="mailto:michseth@afrispeech.org" class="font-semibold text-forest-700 underline underline-offset-4">michseth@afrispeech.org</a>
-          to arrange payment. Once payment is confirmed, we provide the Hugging Face access token
-          for the commercial 40M model. In Africa-TTS Server, open <strong>Settings</strong>, select
-          <strong>Africa-TTS 40M</strong>, paste the token and save.
-          See the <a href="/docs" class="font-semibold text-forest-700 underline underline-offset-4">Africa-TTS Server documentation</a>
-          for installation and API usage.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section id="trial-application" class="bg-white border-b border-neutral-200 py-14 sm:py-16">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl">
-        <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-2">Trial application</p>
-        <h2 class="text-2xl font-bold text-forest-800 mb-3">Request a free one-year trial</h2>
-        <p class="text-ink-600 leading-relaxed">
-          An admin reviews each request and approves or rejects it. Approved trials run for one
-          year and include the open 110M model and Africa-TTS Server setup instructions. The trial
-          does not include the commercial 40M model and does not permit API inference resale.
-        </p>
+        <h3 class="text-base font-bold text-forest-800 mb-2">How the commercial licence works</h3>
+        <ol class="list-decimal pl-5 space-y-2 text-sm leading-relaxed text-ink-600">
+          <li>
+            Request the licence on the
+            <a href="/access?type=commercial" class="font-semibold text-forest-700 underline underline-offset-4">access request page</a>.
+          </li>
+          <li>
+            The licence is issued automatically and emailed to you with a licence reference. No keys,
+            tokens or activation steps are needed.
+          </li>
+          <li>
+            Download the models from Hugging Face —
+            <a href="https://huggingface.co/AfriSpeech/africa-tts" target="_blank" rel="noopener noreferrer" class="font-semibold text-forest-700 underline underline-offset-4">the standard model</a>
+            and
+            <a href="https://huggingface.co/AfriSpeech/africa-tts-40m" target="_blank" rel="noopener noreferrer" class="font-semibold text-forest-700 underline underline-offset-4">Africa TTS Turbo</a>
+            — then install Africa-TTS Server and select the model in <strong>Settings</strong>.
+          </li>
+        </ol>
         <p class="mt-3 text-sm text-ink-500">
-          New to the server? Read the <a href="/docs" class="font-semibold text-forest-700 underline underline-offset-4">Africa-TTS Server documentation</a>
-          and <a href="/docs#quickstart" class="font-semibold text-forest-700 underline underline-offset-4">quick start</a>.
+          Full setup instructions are in the
+          <a href="/docs" class="font-semibold text-forest-700 underline underline-offset-4">Africa-TTS Server documentation</a>.
         </p>
-        <div class="mt-6">
-          <a href="/access?type=trial" class="inline-flex items-center rounded-full bg-forest-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-forest-800">
-            Request a trial
-          </a>
-        </div>
       </div>
     </div>
   </section>
 
-  <section class="bg-neutral-50 border-b border-neutral-200 py-14 sm:py-16">
+  <section class="bg-white border-b border-neutral-200 py-14 sm:py-16">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-2">Why access fees exist</p>
-      <h2 class="text-2xl font-bold text-forest-800 mb-6">Access fees support African AI research</h2>
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-2">Why free</p>
+      <h2 class="text-2xl font-bold text-forest-800 mb-6">Open models support African AI research</h2>
       <p class="max-w-3xl text-ink-600 leading-relaxed">
-        AfriSpeech is a non-profit African AI research lab. Fees for the commercial 40M model help
-        sustain our research, maintain and update Africa-TTS, expand high-quality African language
-        data, and keep the open server and 110M model available for public, educational and
-        community benefit.
+        AfriSpeech is a non-profit African AI research lab. Keeping Africa-TTS free — for
+        non-commercial use and for commercial use through the unlimited licence — helps more teams
+        build African-language speech technology while our research, data and updates stay open to
+        everyone.
       </p>
       <p class="max-w-3xl text-sm text-ink-500 leading-relaxed mt-4">
         Use is subject to the <a href="/terms" class="font-semibold text-forest-700 underline underline-offset-4">Terms of Use</a>.
@@ -192,17 +182,25 @@ const plans = [
 
   <section class="bg-forest-900 text-white py-14 sm:py-16">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-2xl font-bold mb-3">Need the commercial 40M model or API hosting?</h2>
+      <h2 class="text-2xl font-bold mb-3">Ready to build with Africa-TTS?</h2>
       <p class="max-w-2xl text-white/80 leading-relaxed mb-6">
-        Tell us your use case, deployment plan and organisation. We will confirm the right option
-        and help you get set up with the 40M model.
+        Start with the open models, or request the free unlimited commercial licence. Tell us if you
+        would like us to host the API for you.
       </p>
-      <a
-        href="/access"
-        class="inline-flex items-center px-5 py-2.5 rounded-full bg-white text-forest-800 text-sm font-semibold hover:bg-forest-50 transition-colors"
-      >
-        Request access
-      </a>
+      <div class="flex flex-wrap gap-3">
+        <a
+          href="/access?type=commercial"
+          class="inline-flex items-center px-5 py-2.5 rounded-full bg-white text-forest-800 text-sm font-semibold hover:bg-forest-50 transition-colors"
+        >
+          Request commercial licence
+        </a>
+        <a
+          href="/docs"
+          class="inline-flex items-center px-5 py-2.5 rounded-full border border-white/40 text-white text-sm font-semibold hover:bg-white/10 transition-colors"
+        >
+          Read the docs
+        </a>
+      </div>
     </div>
   </section>
 

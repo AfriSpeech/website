@@ -7,12 +7,11 @@ const sections = [
   {
     title: 'Licence scope',
     items: [
-      'AfriSpeech grants a non-transferable, non-exclusive right to use Africa-TTS Server and the applicable Africa-TTS models under these terms and your access option.',
-      'Private Hugging Face repository access for the commercial 40M model is granted to the licensed organisation and must not be shared, transferred or resold.',
-      'Africa-TTS Server and the open 110M model are free to use for research, education, public-interest, community and commercial projects and developer integration work, subject to these terms.',
-      'Commercial 40M access permits use of the commercial 40M model with Africa-TTS Server for specific projects, products and integrations. It does not permit commercialising the server by selling or reselling model inference as an API or hosted inference service.',
-      'A Trial is requested on the Licensing page and approved by an admin. It permits use of Africa-TTS Server and the open 110M model for commercial projects for one year from the approval date. It does not include the commercial 40M model and does not permit API inference resale.',
-      'API Hosting access permits commercial hosting of Africa-TTS Server with the commercial 40M model as an API or inference service.',
+      'AfriSpeech grants a non-transferable, non-exclusive, royalty-free right to use Africa-TTS Server and the Africa-TTS models under these terms.',
+      'Africa-TTS models — including Africa TTS Turbo — are free for non-commercial use under CC-BY-NC-4.0.',
+      'The unlimited commercial licence is free and issued automatically on request on the Licensing page. It covers unlimited commercial use of every Africa-TTS model, including Africa TTS Turbo, in products, workflows and internal tools.',
+      'You may not resell, share or transfer the licence itself, misrepresent AfriSpeech models as your own, or resell model inference as a hosted API without a separate managed API hosting agreement.',
+      'Managed API Hosting is a separate service provided by agreement for hosting Africa-TTS inference.',
     ],
   },
   {
@@ -30,16 +29,16 @@ const sections = [
     items: [
       'AfriSpeech and its licensors retain all rights, title and interest in Africa-TTS Server, the models, voices, software and datasets.',
       'These terms do not grant you any right to use AfriSpeech trademarks, logos or branding except as reasonably necessary to identify the models.',
-      'No licence transfers ownership of Africa-TTS Server or the models; the API Hosting Licence grants a commercial hosting right.',
+      'No licence transfers ownership of Africa-TTS Server or the models; a managed API hosting agreement grants only the hosting service described in that agreement.',
     ],
   },
   {
-    title: 'Fees and trials',
+    title: 'Fees',
     items: [
-      'Commercial 40M Access and API Hosting fees are stated on the Licensing page and are payable for the access period selected.',
-      'Trials are free, subject to admin approval, and valid for one year from the approval date unless terminated earlier.',
-      'Unless otherwise agreed in writing, fees are non-refundable once a licence term has started.',
-      'You are responsible for any taxes, duties or charges applicable to your licence.',
+      'The unlimited commercial licence is free. No fees apply to the licence or to downloading and running the models.',
+      'Fees apply only to separately agreed services such as managed API hosting, as stated on the Licensing page.',
+      'Unless otherwise agreed in writing, fees for separate services are non-refundable once a service term has started.',
+      'You are responsible for any taxes, duties or charges applicable to separately agreed services.',
     ],
   },
   {
@@ -54,8 +53,8 @@ const sections = [
   {
     title: 'Term and termination',
     items: [
-      'These terms apply from the access start date until the licence or trial ends or is terminated.',
-      'AfriSpeech may suspend or terminate a licence if the licensee materially breaches these terms or uses the models beyond the approved licence scope.',
+      'These terms apply from the date you first use the models or receive a licence until terminated.',
+      'AfriSpeech may suspend or terminate a licence if the licensee materially breaches these terms or uses the models beyond the licence scope.',
       'Upon termination, the licensee must stop using the models unless a replacement licence is granted.',
     ],
   },
@@ -71,7 +70,7 @@ const sections = [
 
 <Base
   title="Terms of Use"
-  description="AfriSpeech Africa-TTS Server terms of use: access scope, acceptable use, disclaimers, liability and free trial conditions."
+  description="AfriSpeech Africa-TTS terms of use: licence scope, acceptable use, disclaimers, liability and the free unlimited commercial licence."
 >
   <Navigation slot="nav" />
 
@@ -83,7 +82,7 @@ const sections = [
       </h1>
       <p class="max-w-2xl text-lg text-ink-500 leading-relaxed">
         These terms apply to all use of Africa-TTS Server and Africa-TTS models, including the
-        open server, free one-year Trial, commercial 40M access and API Hosting access.
+        open models, the free unlimited commercial licence and managed API hosting.
       </p>
     </div>
   </section>
@@ -110,16 +109,23 @@ const sections = [
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 class="text-2xl font-bold mb-3">Need a signed licence agreement?</h2>
       <p class="max-w-2xl text-white/80 leading-relaxed mb-6">
-        For commercial 40M or API Hosting access, we can provide the applicable agreement
-        and invoice before sending your 40M Hugging Face access token. Trial requests
-        on the Licensing page are reviewed by an admin.
+        The unlimited commercial licence is issued automatically on the Licensing page. For a
+        signed custom agreement or managed API hosting, email us.
       </p>
-      <a
-        href="mailto:michseth@afrispeech.org"
-        class="inline-flex items-center px-5 py-2.5 rounded-full bg-white text-forest-800 text-sm font-semibold hover:bg-forest-50 transition-colors"
-      >
-        michseth@afrispeech.org
-      </a>
+      <div class="flex flex-wrap gap-3">
+        <a
+          href="/access?type=commercial"
+          class="inline-flex items-center px-5 py-2.5 rounded-full bg-white text-forest-800 text-sm font-semibold hover:bg-forest-50 transition-colors"
+        >
+          Request commercial licence
+        </a>
+        <a
+          href="mailto:michseth@afrispeech.org"
+          class="inline-flex items-center px-5 py-2.5 rounded-full border border-white/40 text-white text-sm font-semibold hover:bg-white/10 transition-colors"
+        >
+          michseth@afrispeech.org
+        </a>
+      </div>
     </div>
   </section>
 
