@@ -112,7 +112,7 @@ export function renderAdminPage() {
   function commercialLicenceCard() {
     const section = el('section', 'card');
     section.append(el('h2', '', 'Unlimited commercial licences — issued automatically'));
-    section.append(el('p', 'muted', 'Every request gets an unlimited commercial licence for all Africa-TTS models, including Africa TTS Turbo. No payment, key or manual approval is involved.'));
+    section.append(el('p', 'muted', 'Every request gets an unlimited commercial licence under CC-BY-4.0 for all Africa-TTS models, including Africa TTS Turbo. No payment, key or manual approval is involved.'));
     const steps = el('ol');
     steps.style.margin = '10px 0 0';
     steps.style.paddingLeft = '20px';
@@ -128,7 +128,7 @@ export function renderAdminPage() {
   }
 
   const PLAN_LABELS = {
-    commercial: 'Unlimited commercial licence (automatic)',
+    commercial: 'Unlimited commercial licence (CC-BY-4.0, automatic)',
     hosting: 'Managed API hosting',
     trial: 'Free one-year trial (legacy)',
     'commercial-40m': 'Commercial 40M model access (legacy)',

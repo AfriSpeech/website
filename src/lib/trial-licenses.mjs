@@ -22,7 +22,7 @@ let writeQueue = Promise.resolve();
 
 const ADMIN_EMAIL = process.env.TRIAL_LICENSE_ADMIN_EMAIL || 'michseth@afrispeech.org';
 const PLANS = {
-  commercial: 'Unlimited commercial licence',
+  commercial: 'Unlimited commercial licence (CC-BY-4.0)',
   hosting: 'Managed API hosting',
 };
 const LEGACY_PLAN_LABELS = {
@@ -430,7 +430,7 @@ export async function sendAdminApplicationEmail(application) {
     `<p><strong>Email:</strong> ${escapeHtml(application.email)}</p>`,
   ];
   if (plan === 'commercial' && application.licenseRef) {
-    rows.push(`<p><strong>Licence:</strong> ${escapeHtml(application.licenseRef)} — issued automatically, unlimited commercial use of all Africa-TTS models.</p>`);
+    rows.push(`<p><strong>Licence:</strong> ${escapeHtml(application.licenseRef)} — issued automatically under CC-BY-4.0, unlimited commercial use of all Africa-TTS models.</p>`);
   }
   if (plan === 'trial' && application.requestedFrom) {
     rows.push(`<p><strong>Requested period:</strong> ${escapeHtml(application.requestedFrom)} to ${escapeHtml(application.requestedTo)}</p>`);
@@ -462,7 +462,8 @@ export async function sendCommercialLicenceEmail(application) {
       `<p><strong>Licence reference:</strong> ${escapeHtml(application.licenseRef || '')}<br>` +
       `<strong>Issued:</strong> ${escapeHtml(application.licenseFrom || '')}<br>` +
       `<strong>Term:</strong> unlimited</p>` +
-      `<p><strong>Covered:</strong> commercial use of every Africa-TTS model, including Africa TTS Turbo, in products, workflows and internal tools. There are no fees, keys or per-model charges.</p>` +
+      `<p><strong>Licence terms:</strong> Creative Commons Attribution 4.0 International (CC-BY-4.0) — give appropriate credit to AfriSpeech, link to the licence and keep any attribution notices.</p>` +
+      `<p><strong>Covered:</strong> commercial use of every Africa-TTS model, including Africa TTS Turbo, in products, workflows, hosted services and internal tools. There are no fees, keys or per-model charges.</p>` +
       `<p><strong>Get started:</strong> download the models from Hugging Face — ` +
       `<a href="https://huggingface.co/AfriSpeech/africa-tts">the standard model</a> and ` +
       `<a href="https://huggingface.co/AfriSpeech/africa-tts-40m">Africa TTS Turbo</a> — then install ` +
