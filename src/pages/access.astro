@@ -3,9 +3,10 @@ import Base from '../layouts/Base.astro';
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
 import CountryPicker from '../components/CountryPicker.astro';
+import LanguagePicker from '../components/LanguagePicker.astro';
 
 const plans = [
-  { value: 'commercial', label: 'Unlimited commercial licence (free, CC-BY-4.0, issued automatically)' },
+  { value: 'commercial', label: 'Unlimited commercial licence (free, CC-BY-4.0)' },
   { value: 'hosting', label: 'Managed API hosting' },
 ];
 
@@ -14,8 +15,8 @@ const selected = plans.some((plan) => plan.value === requested) ? requested : 'c
 ---
 
 <Base
-  title="Request a commercial licence"
-  description="Request the free unlimited commercial licence (CC-BY-4.0) for all Africa-TTS models, including Africa TTS Turbo. It is issued automatically by email. You can also ask about managed API hosting."
+  title="Request commercial licence or API hosting"
+  description="Request the free unlimited commercial licence (CC-BY-4.0) for all Africa-TTS models, including Africa TTS Turbo, or ask about managed API hosting. We review requests and reply by email."
   >
   <Navigation slot="nav" />
 
@@ -23,13 +24,14 @@ const selected = plans.some((plan) => plan.value === requested) ? requested : 'c
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-4">Licensing</p>
       <h1 class="max-w-3xl text-3xl sm:text-4xl font-bold text-forest-800 tracking-tight leading-tight mb-4">
-        Request a commercial licence
+        Request commercial licence or API hosting
       </h1>
       <p class="max-w-2xl text-lg text-ink-500 leading-relaxed">
         The unlimited commercial licence covers every Africa-TTS model, including Africa TTS Turbo,
-        and is granted under Creative Commons Attribution 4.0 International (CC-BY-4.0). It is free
-        and issued automatically: fill in the short form and your licence confirmation arrives by
-        email. You can also use this form to ask about managed API hosting.
+        and is granted under Creative Commons Attribution 4.0 International (CC-BY-4.0).
+        Tell us the purpose and languages you plan to use; our team reviews every commercial
+        licence request and emails you once approved. Managed API hosting requests are sent
+        directly to our team so we can reply to you by email.
       </p>
     </div>
   </section>
@@ -66,6 +68,28 @@ const selected = plans.some((plan) => plan.value === requested) ? requested : 'c
             <label for="country-search" class="block text-sm font-semibold text-forest-800 mb-2">Country</label>
             <CountryPicker />
           </div>
+        </div>
+
+        <div class="mt-6">
+          <label for="trial-language-search" class="block text-sm font-semibold text-forest-800 mb-2">
+            Which languages will you use the model for?
+          </label>
+          <LanguagePicker />
+        </div>
+
+        <div class="mt-6">
+          <label for="useCase" class="block text-sm font-semibold text-forest-800 mb-2">
+            Purpose for which the model will be used
+          </label>
+          <textarea
+            id="useCase"
+            name="useCase"
+            rows="4"
+            maxlength="2000"
+            required
+            placeholder="Describe your product, project or service and how you plan to use Africa-TTS..."
+            class="w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-ink-700 focus:border-forest-600 focus:ring-2 focus:ring-forest-100 resize-y"
+          ></textarea>
         </div>
 
         <div class="mt-6 flex items-start gap-3">
@@ -106,20 +130,44 @@ const selected = plans.some((plan) => plan.value === requested) ? requested : 'c
   const status = document.querySelector('#access-request-status');
   const result = document.querySelector('#access-request-result');
   const resultMessage = document.querySelector('#access-result-message');
+  const planSelect = document.querySelector('#access-plan');
+
+  const requestedPlan = String(new URLSearchParams(window.location.search).get('type') || '').toLowerCase();
+  if (planSelect && Array.from(planSelect.options).some((option) => option.value === requestedPlan)) {
+    planSelect.value = requestedPlan;
+  }
 
   form?.addEventListener('submit', async (event) => {
     event.preventDefault();
     const submitButton = form.querySelector('button[type="submit"]');
-    status.textContent = 'Submitting your request...';
     status.classList.remove('text-red-600');
+
+    const languageCodes = document.querySelector('#trial-language-codes').value.split(',').filter(Boolean);
+    const useCase = document.querySelector('#useCase').value.trim();
+    if (!languageCodes.length) {
+      status.textContent = 'Please choose at least one language from the list.';
+      status.classList.add('text-red-600');
+      document.querySelector('#trial-language-search')?.focus();
+      return;
+    }
+    if (!useCase) {
+      status.textContent = 'Please tell us the purpose for which the model will be used.';
+      status.classList.add('text-red-600');
+      document.querySelector('#useCase')?.focus();
+      return;
+    }
+
+    status.textContent = 'Submitting your request...';
     if (submitButton) submitButton.disabled = true;
 
     const payload = {
-      plan: document.querySelector('#access-plan').value,
+      plan: planSelect.value,
       requesterName: document.querySelector('#requesterName').value,
       email: document.querySelector('#email').value,
       organization: document.querySelector('#organization').value,
       country: document.querySelector('#country-code').value,
+      languageCodes,
+      useCase,
       termsAccepted: document.querySelector('#termsAccepted').checked,
     };
 

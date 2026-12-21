@@ -223,8 +223,9 @@ app.get('/api/hf-stats', async (req, res) => {
   }
 });
 
-// API: Licence applications. Commercial licences are unlimited, free and issued
-// automatically by email; managed API hosting requests are handled manually.
+// API: Licence applications. Commercial licence requests are stored for admin
+// review and emailed to the applicant only after approval. Managed API hosting
+// requests are sent directly to the admin email for a reply.
 app.post(['/api/trial-license', '/.netlify/functions/trial-license'], async (req, res) => {
   try {
     const application = await createTrialApplication(req.body || {});
@@ -233,8 +234,8 @@ app.post(['/api/trial-license', '/.netlify/functions/trial-license'], async (req
     return res.status(201).json({
       ok: true,
       message: isCommercial
-        ? 'Your unlimited commercial licence has been granted. We have emailed your licence confirmation — check your inbox.'
-        : 'Your request has been received. We will contact you by email.',
+        ? 'Your commercial licence request has been received. We will review it and email you once it has been approved.'
+        : 'Your API hosting request has been sent to our team. We will reply to you by email.',
       id: application.id,
       status: application.status,
       plan,
@@ -243,7 +244,8 @@ app.post(['/api/trial-license', '/.netlify/functions/trial-license'], async (req
       docsUrl: '/docs',
     });
   } catch (err) {
-    return res.status(400).json({ ok: false, error: err.message || 'Could not submit application.' });
+    const status = /Could not send/i.test(err.message || '') ? 502 : 400;
+    return res.status(status).json({ ok: false, error: err.message || 'Could not submit application.' });
   }
 });
 

@@ -65,7 +65,7 @@ function cleanSessions() {
   }
 }
 
-export async function sendBrevoEmail({ to, subject, htmlContent }) {
+export async function sendBrevoEmail({ to, subject, htmlContent, replyTo }) {
   const key = process.env.BREVO_API_KEY || process.env.BRVO_API_KEY;
   if (!key) {
     console.error('[trial-license] Brevo email credentials are not configured.');
@@ -73,6 +73,17 @@ export async function sendBrevoEmail({ to, subject, htmlContent }) {
   }
 
   try {
+    const payload = {
+      sender: {
+        email: process.env.BREVO_FROM_EMAIL || 'community@afrispeech.org',
+        name: 'AfriSpeech',
+      },
+      to,
+      subject,
+      htmlContent,
+    };
+    if (replyTo && replyTo.email) payload.replyTo = replyTo;
+
     const response = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
       headers: {
@@ -80,15 +91,7 @@ export async function sendBrevoEmail({ to, subject, htmlContent }) {
         'content-type': 'application/json',
         Accept: 'application/json',
       },
-      body: JSON.stringify({
-        sender: {
-          email: process.env.BREVO_FROM_EMAIL || 'community@afrispeech.org',
-          name: 'AfriSpeech',
-        },
-        to,
-        subject,
-        htmlContent,
-      }),
+      body: JSON.stringify(payload),
     });
 
     if (!response.ok) {
@@ -293,40 +296,48 @@ export async function createTrialApplication(body) {
   if (!requesterName) throw new Error('Please enter your name.');
   if (!isEmail(email)) throw new Error('Please enter a valid work email address.');
   if (!country) throw new Error('Please enter your country.');
+  if (!languages.length) throw new Error('Please choose at least one language from the list.');
+  if (!useCase) throw new Error('Please tell us the purpose for which the model will be used.');
   if (!termsAccepted) throw new Error('You must accept the Terms of Use to submit a request.');
 
-  await loadApplications();
-
-  const isCommercial = plan === 'commercial';
   const now = new Date().toISOString();
   const id = crypto.randomUUID();
-  const licenseFrom = todayUtc();
-  const licenseRef = isCommercial
-    ? `ATCL-${licenseFrom.slice(0, 4)}-${crypto.randomBytes(4).toString('hex').toUpperCase()}`
-    : null;
-  const application = {
+  const base = {
     id,
-    status: isCommercial ? 'approved' : 'pending',
     plan,
     submittedAt: now,
-    approvedAt: isCommercial ? now : null,
-    approvedBy: isCommercial ? 'automatic' : null,
     organization,
     useCase,
     country,
     requesterName,
     position,
     email,
-    requestedFrom: null,
-    requestedTo: null,
-    licenseFrom,
-    licenseTo: null,
-    licenseRef,
     languageCodes: languages.map((l) => l.code),
     languageNames: languages.map((l) => l.name),
     spokenIn: spokenIn(languages),
     termsAccepted: true,
     termsVersion: '2026-12',
+  };
+
+  if (plan === 'hosting') {
+    const request = { ...base, status: 'sent' };
+    const sent = await sendHostingRequestEmail(request);
+    if (!sent) throw new Error('Could not send your API hosting request. Please try again.');
+    return request;
+  }
+
+  await loadApplications();
+
+  const application = {
+    ...base,
+    status: 'pending',
+    approvedAt: null,
+    approvedBy: null,
+    requestedFrom: null,
+    requestedTo: null,
+    licenseFrom: null,
+    licenseTo: null,
+    licenseRef: null,
     approvalEmailSent: false,
     adminNotified: false,
     applicantNotified: false,
@@ -335,11 +346,6 @@ export async function createTrialApplication(body) {
   state.applications.unshift(application);
   const adminNotified = await sendAdminApplicationEmail(application);
   application.adminNotified = adminNotified;
-  if (isCommercial) {
-    const emailSent = await sendCommercialLicenceEmail(application);
-    application.approvalEmailSent = emailSent;
-    application.applicantNotified = emailSent;
-  }
   state.applications[0] = { ...application };
   await queueWrite(save);
 
@@ -369,13 +375,38 @@ export async function approveTrialApplication(id) {
 
   const application = state.applications.find((item) => item.id === id);
   if (!application) throw new Error('Application not found.');
-  if ((application.plan || 'trial') !== 'trial') throw new Error('Only trial applications can be approved here.');
   if (application.status === 'approved') return application;
+  if (application.status !== 'pending') throw new Error('Only pending requests can be approved.');
+
+  const plan = application.plan || 'trial';
+  const now = new Date().toISOString();
+
+  if (plan === 'commercial') {
+    const licenseFrom = todayUtc();
+    const licenseRef = application.licenseRef
+      || `ATCL-${licenseFrom.slice(0, 4)}-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
+    Object.assign(application, {
+      status: 'approved',
+      approvedAt: now,
+      approvedBy: 'admin',
+      licenseFrom,
+      licenseTo: null,
+      licenseRef,
+      applicantNotified: false,
+      approvalEmailSent: false,
+    });
+
+    const emailSent = await sendCommercialLicenceEmail(application);
+    application.approvalEmailSent = emailSent;
+    application.applicantNotified = emailSent;
+    await queueWrite(save);
+    return application;
+  }
+
+  if (plan !== 'trial') throw new Error('This request cannot be approved here.');
 
   const { licenseFrom, licenseTo } = trialPeriod();
-  const now = new Date().toISOString();
-  const updated = {
-    ...application,
+  Object.assign(application, {
     status: 'approved',
     plan: 'trial',
     approvedAt: now,
@@ -384,13 +415,11 @@ export async function approveTrialApplication(id) {
     licenseTo,
     applicantNotified: false,
     approvalEmailSent: false,
-  };
+  });
 
-  Object.assign(application, updated);
   const emailSent = await sendTrialApprovalEmail(application);
   application.approvalEmailSent = emailSent;
   application.applicantNotified = emailSent;
-
   await queueWrite(save);
   return application;
 }
@@ -421,7 +450,7 @@ export async function sendAdminApplicationEmail(application) {
   const plan = application.plan || 'commercial';
   const label = planLabel(plan);
   const subject = plan === 'commercial'
-    ? `Commercial licence issued: ${application.organization}`
+    ? `New commercial licence request: ${application.organization}`
     : `New ${label} request: ${application.organization}`;
   const rows = [
     `<p><strong>Request type:</strong> ${escapeHtml(label)}</p>`,
@@ -429,22 +458,39 @@ export async function sendAdminApplicationEmail(application) {
     `<p><strong>Requester:</strong> ${escapeHtml(application.requesterName)}${application.position ? ` (${escapeHtml(application.position)})` : ''}, ${escapeHtml(application.country)}</p>`,
     `<p><strong>Email:</strong> ${escapeHtml(application.email)}</p>`,
   ];
-  if (plan === 'commercial' && application.licenseRef) {
-    rows.push(`<p><strong>Licence:</strong> ${escapeHtml(application.licenseRef)} — issued automatically under CC-BY-4.0, unlimited commercial use of all Africa-TTS models.</p>`);
-  }
   if (plan === 'trial' && application.requestedFrom) {
     rows.push(`<p><strong>Requested period:</strong> ${escapeHtml(application.requestedFrom)} to ${escapeHtml(application.requestedTo)}</p>`);
   }
   if (application.useCase) {
-    rows.push(`<p><strong>Use case:</strong> ${escapeHtml(application.useCase)}</p>`);
+    rows.push(`<p><strong>Purpose:</strong> ${escapeHtml(application.useCase)}</p>`);
   }
   if ((application.languageNames || []).length) {
     rows.push(`<p><strong>Languages:</strong> ${escapeHtml(application.languageNames.join(', '))}</p>`);
   }
-  rows.push(`<p>Review it in the admin dashboard: /admin/trial-licenses</p>`);
+  rows.push(`<p>Review and approve it in the admin dashboard: <a href="${escapeHtml(SITE_ORIGIN)}/admin/trial-licenses">${escapeHtml(SITE_ORIGIN)}/admin/trial-licenses</a></p>`);
   return sendBrevoEmail({
     to: [{ email: ADMIN_EMAIL }],
     subject,
+    htmlContent: rows.join(''),
+  });
+}
+
+export async function sendHostingRequestEmail(request) {
+  const rows = [
+    `<p><strong>Request type:</strong> ${escapeHtml(planLabel(request.plan))}</p>`,
+    `<p><strong>Organization:</strong> ${escapeHtml(request.organization)}</p>`,
+    `<p><strong>Requester:</strong> ${escapeHtml(request.requesterName)}${request.position ? ` (${escapeHtml(request.position)})` : ''}, ${escapeHtml(request.country)}</p>`,
+    `<p><strong>Email:</strong> ${escapeHtml(request.email)}</p>`,
+    `<p><strong>Purpose:</strong> ${escapeHtml(request.useCase)}</p>`,
+  ];
+  if ((request.languageNames || []).length) {
+    rows.push(`<p><strong>Languages:</strong> ${escapeHtml(request.languageNames.join(', '))}</p>`);
+  }
+  rows.push(`<p>Reply directly to this email to respond to ${escapeHtml(request.requesterName)}.</p>`);
+  return sendBrevoEmail({
+    to: [{ email: ADMIN_EMAIL }],
+    replyTo: { email: request.email, name: request.requesterName },
+    subject: `New API hosting request: ${request.organization}`,
     htmlContent: rows.join(''),
   });
 }
@@ -463,7 +509,7 @@ export async function sendCommercialLicenceEmail(application) {
       `<strong>Issued:</strong> ${escapeHtml(application.licenseFrom || '')}<br>` +
       `<strong>Term:</strong> unlimited</p>` +
       `<p><strong>Licence terms:</strong> Creative Commons Attribution 4.0 International (CC-BY-4.0) — give appropriate credit to AfriSpeech, link to the licence and keep any attribution notices.</p>` +
-      `<p><strong>Covered:</strong> commercial use of every Africa-TTS model, including Africa TTS Turbo, in products, workflows, hosted services and internal tools. There are no fees, keys or per-model charges.</p>` +
+      `<p><strong>Covered:</strong> commercial use of every Africa-TTS model, including Africa TTS Turbo, in products, workflows, hosted services and internal tools. There are no fees or per-model charges.</p>` +
       `<p><strong>Get started:</strong> download the models from Hugging Face — ` +
       `<a href="https://huggingface.co/AfriSpeech/africa-tts">the standard model</a> and ` +
       `<a href="https://huggingface.co/AfriSpeech/africa-tts-40m">Africa TTS Turbo</a> — then install ` +

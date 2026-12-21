@@ -37,7 +37,7 @@ export function renderAdminPage() {
   <div class="row">
     <div>
       <h1>Africa-TTS Admin</h1>
-      <p class="muted">Unlimited commercial licences are issued automatically; this dashboard keeps the record. Managed API hosting requests are handled manually.</p>
+      <p class="muted">Review and approve commercial licence requests here. Approved licences are emailed to the applicant. Managed API hosting requests arrive by email only.</p>
     </div>
     <button id="logout" class="secondary" type="button" hidden>Log out</button>
   </div>
@@ -111,24 +111,24 @@ export function renderAdminPage() {
 
   function commercialLicenceCard() {
     const section = el('section', 'card');
-    section.append(el('h2', '', 'Unlimited commercial licences — issued automatically'));
-    section.append(el('p', 'muted', 'Every request gets an unlimited commercial licence under CC-BY-4.0 for all Africa-TTS models, including Africa TTS Turbo. No payment, key or manual approval is involved.'));
+    section.append(el('h2', '', 'Commercial licence requests — admin approval'));
+    section.append(el('p', 'muted', 'Commercial licence requests wait for review here. Once approved, the applicant receives an unlimited commercial licence under CC-BY-4.0 for all Africa-TTS models, including Africa TTS Turbo.'));
     const steps = el('ol');
     steps.style.margin = '10px 0 0';
     steps.style.paddingLeft = '20px';
     steps.style.lineHeight = '1.7';
     [
-      'The applicant submits the form on /access.',
-      'The licence is approved automatically and a licence reference is emailed to them.',
+      'The applicant submits the form on /access with their intended purpose and languages.',
+      'The request appears below as pending; approving it generates a licence reference and emails the confirmation.',
       'The models are public on Hugging Face (AfriSpeech/africa-tts and AfriSpeech/africa-tts-40m for Africa TTS Turbo).',
-      'Managed API hosting requests still arrive as pending and are handled by email.',
+      'Managed API hosting requests are sent directly to the admin email for a reply and do not appear in this queue.',
     ].forEach(function (text) { steps.append(el('li', '', text)); });
     section.append(steps);
     return section;
   }
 
   const PLAN_LABELS = {
-    commercial: 'Unlimited commercial licence (CC-BY-4.0, automatic)',
+    commercial: 'Unlimited commercial licence (CC-BY-4.0)',
     hosting: 'Managed API hosting',
     trial: 'Free one-year trial (legacy)',
     'commercial-40m': 'Commercial 40M model access (legacy)',
@@ -140,7 +140,7 @@ export function renderAdminPage() {
     header.append(el('h2', '', 'Licence records'));
     const pending = applications.filter(function (a) { return a.status === 'pending'; }).length;
     header.append(el('span', 'muted', pending + ' pending · ' + applications.length + ' total'));
-    section.append(el('p', 'muted', 'Commercial licences are issued automatically on request and recorded here. Pending items are managed API hosting requests or legacy trials.'));
+    section.append(el('p', 'muted', 'Pending commercial licence requests and legacy trials await review. Approved licences are recorded here.'));
 
     const list = el('div');
     if (!applications.length) list.append(el('p', 'muted', 'No access requests yet.'));
@@ -155,7 +155,7 @@ export function renderAdminPage() {
       item.append(top);
       item.append(el('p', '', PLAN_LABELS[plan] || plan));
       item.append(el('p', 'muted', [a.requesterName, a.position, a.country, a.email].filter(Boolean).join(' · ')));
-      if (a.useCase) item.append(el('p', '', 'Use case: ' + a.useCase));
+      if (a.useCase) item.append(el('p', '', 'Purpose: ' + a.useCase));
       if ((a.languageNames || []).length) item.append(el('p', 'muted', 'Languages: ' + a.languageNames.join(', ')));
       const submitted = 'Submitted ' + fmt(a.submittedAt);
       item.append(el('p', 'muted', plan === 'trial' && a.requestedFrom ? submitted + ' · Requested ' + fmt(a.requestedFrom) + ' to ' + fmt(a.requestedTo) : submitted));
@@ -166,9 +166,9 @@ export function renderAdminPage() {
         const email = a.approvalEmailSent ? ' · licence email sent' : ' · licence email not sent';
         item.append(el('p', '', issued + email));
       }
-      if (a.status === 'pending' && plan === 'trial') {
+      if (a.status === 'pending' && (plan === 'commercial' || plan === 'trial')) {
         const actions = el('div', 'actions');
-        const approve = el('button', 'primary', 'Approve & email');
+        const approve = el('button', 'primary', plan === 'commercial' ? 'Approve & email licence' : 'Approve & email');
         approve.type = 'button';
         const reject = el('button', 'danger', 'Reject');
         reject.type = 'button';
@@ -183,7 +183,7 @@ export function renderAdminPage() {
             if (!res.ok) throw new Error(data.error || 'Could not approve application.');
             await loadData();
             if (data.emailSent === false) {
-              window.alert('Application approved, but the approval email could not be sent. Check Brevo settings.');
+              window.alert('Request approved, but the approval email could not be sent. Check Brevo settings.');
             }
           } catch (err) {
             note.textContent = err.message;
