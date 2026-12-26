@@ -14,7 +14,7 @@ const benefits = [
   'Dedicated setup and service, with your own GPU resources — never shared',
   'Use your bundle over 20 months, at your own pace',
   'Deployment customised to your usage and integration needs',
-  'All 92 languages in every bundle',
+  'All 750+ languages in every bundle',
   'API keys, a usage dashboard and a usage report',
   'Audio in Opus and MP3',
   'Email support',
@@ -35,7 +35,7 @@ const terms = [
   ['Legal form', 'Registered in Malawi as a company limited by guarantee.'],
   ['Contract', 'No subscription. Buy a bundle when you need one and use it at your own pace.'],
   ['Running out', 'Buy another bundle at any time. Unused requests stay in your account.'],
-  ['Validity', 'Each bundle is valid for 20 months from purchase. Use requests at your own pace in any of the 92 languages; unused requests expire at the end of the 20 months.'],
+  ['Validity', 'Each bundle is valid for 20 months from purchase. Use requests at your own pace in any of the 750+ languages; unused requests expire at the end of the 20 months.'],
   ['Price changes', 'Prices are fixed for 12 months. Any change is announced 60 days ahead.'],
   ['Start small', 'Buy the smallest bundle to run a test batch before you go live.'],
 ];
@@ -64,7 +64,7 @@ const terms = [
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 class="text-2xl font-bold text-forest-800 mb-6">What you get</h2>
       <p class="max-w-3xl text-ink-600 leading-relaxed mb-8">
-        A hosted text-to-speech API for 92 African languages. Every project gets its own dedicated
+        A hosted text-to-speech API for 750+ languages. Every project gets its own dedicated
         deployment, service and GPU resources — nothing is shared. You buy a bundle of requests at
         one published price, and we shape the deployment around how you use it. No subscription, no
         monthly commitment.
