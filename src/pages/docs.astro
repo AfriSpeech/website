@@ -5,15 +5,35 @@ import Footer from '../components/Footer.astro';
 
 const toc = [
   { id: 'quickstart', label: 'Quick start' },
+  { id: 'offline', label: 'Offline & devices' },
   { id: 'access', label: 'Licensing & commercial use' },
+  { id: 'server', label: 'Africa-TTS Server (optional)' },
   { id: 'app', label: 'Local app' },
-  { id: 'api', label: 'API usage' },
-  { id: 'configuration', label: 'Configuration' },
+  { id: 'api', label: 'Server API' },
+  { id: 'configuration', label: 'Server configuration' },
   { id: 'hardware', label: 'Hardware & optimisation' },
   { id: 'troubleshooting', label: 'Troubleshooting' },
 ];
 
-const installCode = `pip install africa-tts-server
+const pythonInstallCode = `pip install africa-tts
+africa-tts "Akwaaba! Yɛfrɛ me Kofi." --lang twi -o twi.wav`;
+
+const pythonApiCode = `from africa_tts import AfricaTTS
+
+tts = AfricaTTS.load()                                   # PyTorch, CPU by default
+audio = tts.generate("Akwaaba! Yɛfrɛ me Kofi.", lang="twi")
+tts.save(audio, "twi.wav")                               # or tts.stream(...) for chunks`;
+
+const offlineCode = `# Text -> IPA (Python, or native afrig2p on no-Python devices)
+africa-g2p twi "Akwaaba! Yɛfrɛ me Kofi." --ipa
+
+# audio.cpp CLI: for scripts, tests and prototypes (not in-process)
+audiocpp_cli --task tts --family pocket_tts \
+  --model africa-tts-40m-q8_0.gguf --backend cpu \
+  --text "<IPA>" --voice-ref voices/twi.wav \
+  --request-option temperature=0.3 --out out.wav`;
+
+const serverInstallCode = `pip install africa-tts-server
 africa-tts-server`;
 
 const dataDirCode = `# Linux
@@ -29,7 +49,7 @@ const dataDirCode = `# Linux
 export AFRICA_TTS_HOME=/path/to/africa-tts-server`;
 
 const envCode = `export AFRICA_TTS_AUDIOCPP_CLI=/path/to/audiocpp_cli
-export AFRICA_TTS_GGUF=/path/to/africa-tts-q8_0.gguf
+export AFRICA_TTS_GGUF=/path/to/africa-tts-40m-q8_0.gguf
 export AFRICA_TTS_VOICES_DIR=/path/to/voices
 export AFRICA_TTS_BUNDLE_DIR=/path/to/model-cache`;
 
@@ -113,8 +133,8 @@ africa-tts-server hardware benchmark`;
 ---
 
 <Base
-  title="Africa-TTS Server Docs"
-  description="Documentation for Africa-TTS Server: install the open GGUF/audio.cpp server, use the local desktop-style app and HTTP API with Africa TTS Turbo (default) or the standard model, and get the free unlimited commercial licence."
+  title="Africa-TTS Docs"
+  description="Documentation for Africa-TTS: install the open Python package, run it offline or in-process with native GGUF/C API or sherpa-onnx, or use the optional Africa-TTS Server local app and HTTP API."
 >
   <Navigation slot="nav" />
 
@@ -122,12 +142,13 @@ africa-tts-server hardware benchmark`;
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-4">Documentation</p>
       <h1 class="max-w-3xl text-3xl sm:text-4xl font-bold text-forest-800 tracking-tight leading-tight mb-4">
-        Africa-TTS Server
+        Africa-TTS documentation
       </h1>
       <p class="max-w-2xl text-lg text-ink-500 leading-relaxed">
-        A local desktop-style app and HTTP API for African-language speech synthesis. It runs both
-        open Africa-TTS models — Africa TTS Turbo (default, fastest) and the standard model — with
-        the native audio.cpp runtime.
+        Africa-TTS is an open text-to-speech model and Python package for African languages and
+        English. Start with <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">pip install africa-tts</code>,
+        or run it offline inside your own app with the native GGUF/C API, on Android with
+        sherpa-onnx, or as an optional local app and HTTP API with Africa-TTS Server.
       </p>
       <div class="mt-6 flex flex-wrap gap-3">
         <a href="#quickstart" class="inline-flex items-center rounded-full bg-forest-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-forest-800 transition-colors">
@@ -163,18 +184,109 @@ africa-tts-server hardware benchmark`;
       <div class="lg:col-span-9 space-y-10">
 
         <article id="quickstart" class="scroll-mt-24 rounded-md border border-neutral-200 bg-white p-6 sm:p-8">
-          <h2 class="text-2xl font-bold text-forest-800 mb-4">Quick start</h2>
+          <h2 class="text-2xl font-bold text-forest-800 mb-4">Quick start: install Africa-TTS</h2>
+          <p class="text-ink-600 leading-relaxed mb-4">
+            Africa-TTS is the model and Python package. It runs on CPU or GPU with PyTorch, needs
+            Python 3.10 or newer, and gives the highest-fidelity speech. Install it and synthesise
+            directly:
+          </p>
+          <pre class="rounded-md bg-forest-950 p-4 overflow-x-auto text-sm text-forest-50 font-mono"><code>{pythonInstallCode}</code></pre>
+          <p class="text-ink-600 leading-relaxed mt-4 mb-4">
+            The first run downloads the model (about 440 MB) from Hugging Face and caches it for
+            offline use. In scripts, pre-approve the download with
+            <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">AfricaTTS.load(download=True)</code>
+            or <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">africa-tts --download</code>.
+            English also needs espeak-ng (<code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">apt install espeak-ng</code>
+            or <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">brew install espeak-ng</code>).
+          </p>
+          <h3 class="text-lg font-bold text-forest-800 mb-3 mt-6">Python API</h3>
+          <pre class="rounded-md bg-forest-950 p-4 overflow-x-auto text-sm text-forest-50 font-mono"><code>{pythonApiCode}</code></pre>
+          <p class="text-ink-600 leading-relaxed mt-4 mb-4">
+            Use ISO 639-3 language codes such as <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">twi</code>,
+            <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">hau</code>,
+            <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">yor</code> and
+            <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">eng</code>;
+            run <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">africa-tts --list-languages</code>
+            to list them. A 3–10 s clean clip can be used as a custom voice, and
+            <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">tts.stream(...)</code>
+            yields audio in small chunks.
+          </p>
+          <h3 class="text-lg font-bold text-forest-800 mb-3 mt-6">Models and resources</h3>
+          <ul class="space-y-2 text-sm text-ink-600">
+            <li><strong class="text-forest-800">Africa-TTS Standard (110M):</strong> the default Python model, highest quality — <a href="https://huggingface.co/AfriSpeech/africa-tts" target="_blank" rel="noopener noreferrer" class="font-semibold text-forest-700 underline underline-offset-4">AfriSpeech/africa-tts</a>.</li>
+            <li><strong class="text-forest-800">Africa TTS Turbo (40M):</strong> fastest and smallest; also available as GGUF for offline devices — <a href="https://huggingface.co/AfriSpeech/africa-tts-40m" target="_blank" rel="noopener noreferrer" class="font-semibold text-forest-700 underline underline-offset-4">AfriSpeech/africa-tts-40m</a>.</li>
+            <li><strong class="text-forest-800">Code and full docs:</strong> <a href="https://github.com/AfriSpeech/africa-tts" target="_blank" rel="noopener noreferrer" class="font-semibold text-forest-700 underline underline-offset-4">github.com/AfriSpeech/africa-tts</a>.</li>
+          </ul>
+          <div class="mt-5 rounded-md border border-forest-700/20 bg-forest-50 p-4 text-sm text-ink-600 leading-relaxed">
+            <strong class="text-forest-800">Need a local GUI or HTTP API?</strong> Africa-TTS Server is
+            an optional package that wraps the open GGUF models with a desktop-style app and
+            OpenAI-compatible API. It is not required to use Africa-TTS; see
+            <a href="#server" class="font-semibold text-forest-700 underline underline-offset-4">Africa-TTS Server</a> below.
+          </div>
+        </article>
+
+        <article id="offline" class="scroll-mt-24 rounded-md border border-neutral-200 bg-white p-6 sm:p-8">
+          <h2 class="text-2xl font-bold text-forest-800 mb-4">Offline, embedded and other devices</h2>
+          <p class="text-ink-600 leading-relaxed mb-4">
+            For applications that cannot ship Python or PyTorch — assistive apps, desktop apps,
+            kiosks, Raspberry Pi and other embedded Linux devices — use the native GGUF path.
+            The standard choice for an offline, in-process app is the
+            <strong class="text-forest-800">libaudiocpp C API</strong> with the
+            <strong class="text-forest-800">40M Turbo</strong> GGUF:
+          </p>
+          <ul class="space-y-2 text-sm text-ink-600 mb-5">
+            <li><strong class="text-forest-800">libaudiocpp C API</strong> — recommended default for offline/in-process apps and devices. No Python; keeps the model and session warm; callable from C/C++, C#, Rust, Go, Swift, Python <code class="rounded bg-neutral-100 px-1 text-xs text-forest-800">ctypes</code>, Java/JNA and more.</li>
+            <li><strong class="text-forest-800">audiocpp_cli</strong> — for scripts, tests and prototypes. It is a separate process per request and reloads the model, so it is not the in-process engine.</li>
+            <li><strong class="text-forest-800">sherpa-onnx</strong> — the in-process ONNX alternative for Android/iOS and teams already using ONNX. It is not needed on desktop, Linux or Raspberry Pi if you use libaudiocpp.</li>
+            <li><strong class="text-forest-800">Africa-TTS Server</strong> — an optional local GUI and HTTP API in Python, not required inside a single app or on embedded devices.</li>
+          </ul>
+          <pre class="rounded-md bg-forest-950 p-4 overflow-x-auto text-sm text-forest-50 font-mono"><code>{offlineCode}</code></pre>
+          <p class="text-ink-600 leading-relaxed mt-4 mb-4">
+            GGUF models are <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">q8_0</code>
+            quantized: 40M Turbo is about 82 MB and 110M Standard about 144 MB. Voices are 24 kHz
+            mono WAV clips in <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">voices/&lt;lang&gt;.wav</code>.
+            Native interfaces take IPA, so convert text first with <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">africa-g2p</code>
+            or the native front end.
+          </p>
+          <p class="text-ink-600 leading-relaxed mb-4">
+            audio.cpp publishes prebuilt CPU/GPU binaries and C API libraries for Linux x86-64,
+            Windows x86-64 and macOS. Linux ARM64 / 64-bit Raspberry Pi builds from source with the
+            CPU backend. Android uses the sherpa-onnx bundle.
+          </p>
+          <div class="rounded-md border border-neutral-200 bg-neutral-50 p-4 text-sm">
+            <p class="font-semibold text-forest-800 mb-2">Full guides</p>
+            <ul class="space-y-2 text-ink-600">
+              <li><a href="https://github.com/AfriSpeech/africa-tts/blob/main/docs/OFFLINE.md" target="_blank" rel="noopener noreferrer" class="font-semibold text-forest-700 underline underline-offset-4">Offline, embedded and on-device deployment</a> — platform matrix, bundle layout, Raspberry Pi, licensing.</li>
+              <li><a href="https://github.com/AfriSpeech/africa-tts/blob/main/docs/AUDIO_CPP.md" target="_blank" rel="noopener noreferrer" class="font-semibold text-forest-700 underline underline-offset-4">audio.cpp guide</a> — CLI, in-process C API example, prebuilt archives and custom GGUF conversion.</li>
+              <li><a href="https://github.com/AfriSpeech/africa-tts/tree/main/mobile" target="_blank" rel="noopener noreferrer" class="font-semibold text-forest-700 underline underline-offset-4">sherpa-onnx mobile guide</a> — ONNX bundle, C G2P front end and Android wrapper.</li>
+              <li><a href="https://github.com/AfriSpeech/africa-g2p" target="_blank" rel="noopener noreferrer" class="font-semibold text-forest-700 underline underline-offset-4">africa-g2p</a> — Python and native C text-to-IPA front ends.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article id="server" class="scroll-mt-24 rounded-md border border-neutral-200 bg-white p-6 sm:p-8">
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-2">Optional</p>
+          <h2 class="text-2xl font-bold text-forest-800 mb-4">Africa-TTS Server (local app + HTTP API)</h2>
+          <p class="text-ink-600 leading-relaxed mb-4">
+            Africa-TTS Server is a local desktop-style app and HTTP API for the open GGUF models.
+            It downloads the public <strong>Africa TTS Turbo (40M)</strong> model and voices on
+            startup by default and lets you switch to the <strong>Africa-TTS Standard (110M)</strong>
+            model in Settings. Use it if you want a local GUI, an OpenAI-compatible HTTP API or
+            multi-client access; the Python package and native runtimes above do not require it.
+          </p>
           <p class="text-ink-600 leading-relaxed mb-4">
             You need Python 3.10 or newer and the native <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">audiocpp_cli</code>
             binary on your <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">PATH</code>, or pointed to by
             <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">AFRICA_TTS_AUDIOCPP_CLI</code>.
             Install and launch the server:
           </p>
-          <pre class="rounded-md bg-forest-950 p-4 overflow-x-auto text-sm text-forest-50 font-mono"><code>{installCode}</code></pre>
+          <pre class="rounded-md bg-forest-950 p-4 overflow-x-auto text-sm text-forest-50 font-mono"><code>{serverInstallCode}</code></pre>
           <p class="text-ink-600 leading-relaxed mt-4 mb-4">
-            The desktop-style app opens at
-            <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">http://127.0.0.1:8765</code>.
-            You can also launch it with
+            The local app opens at
+            <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">http://127.0.0.1:8765</code>
+            and the API listener is on by default at
+            <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">http://127.0.0.1:8766</code>
+            (token auth; copy the bearer token from Settings). You can also launch it with
             <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">python -m africa_tts_server</code>.
           </p>
           <h3 class="text-lg font-bold text-forest-800 mb-3 mt-6">Model and runtime</h3>
@@ -184,7 +296,8 @@ africa-tts-server hardware benchmark`;
             and the built-in voice prompts from
             <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">AfriSpeech/africa-tts-40m</code>
             in the background and caches them in your data directory before opening the app. The standard model
-            (<code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">AfriSpeech/africa-tts</code>)
+            (<code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">AfriSpeech/africa-tts</code>,
+            <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">gguf/africa-tts-q8_0.gguf</code>)
             is selectable in Settings. You can pre-download with
             <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">africa-tts-server fetch-model</code>
             or point to local files with environment variables:
@@ -248,18 +361,18 @@ africa-tts-server hardware benchmark`;
             <li><strong class="text-forest-800">Analytics:</strong> request and error counts, characters, generated audio seconds and latency, with per-language rows for the selected time range.</li>
           </ul>
           <div class="mt-6 rounded-md border border-forest-700/20 bg-forest-50 p-4 text-sm text-ink-600 leading-relaxed">
-            <strong class="text-forest-800">Enabling the API:</strong> open <strong>Settings</strong>, tick
-            <strong>Enable API listener</strong>, save, then copy the API bearer token from the same section.
-            The API listens on <code class="rounded bg-white px-1.5 py-0.5 text-forest-800">127.0.0.1:8766</code>
-            by default and is off until you enable it.
+            <strong class="text-forest-800">API listener:</strong> it is on by default at
+            <code class="rounded bg-white px-1.5 py-0.5 text-forest-800">127.0.0.1:8766</code>
+            with token authentication. Copy the bearer token from <strong>Settings</strong>; you can
+            disable the listener or change auth mode there.
           </div>
         </article>
 
         <article id="api" class="scroll-mt-24 rounded-md border border-neutral-200 bg-white p-6 sm:p-8">
           <h2 class="text-2xl font-bold text-forest-800 mb-4">API usage</h2>
           <p class="text-ink-600 leading-relaxed mb-5">
-            Enable the listener in Settings, then check health and readiness. These two endpoints
-            do not require authentication:
+            The API listener is enabled by default at <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-forest-800">127.0.0.1:8766</code>.
+            Check health and readiness first; these two endpoints do not require authentication:
           </p>
           <pre class="rounded-md bg-forest-950 p-4 overflow-x-auto text-sm text-forest-50 font-mono"><code>{healthCode}</code></pre>
 
@@ -365,11 +478,11 @@ africa-tts-server hardware benchmark`;
               </thead>
               <tbody class="divide-y divide-neutral-200 text-ink-600">
                 <tr><td class="px-3 py-2">Local app</td><td class="px-3 py-2 font-mono">127.0.0.1:8765</td></tr>
-                <tr><td class="px-3 py-2">API listener</td><td class="px-3 py-2 font-mono">off · 127.0.0.1:8766</td></tr>
+                <tr><td class="px-3 py-2">API listener</td><td class="px-3 py-2 font-mono">on · 127.0.0.1:8766</td></tr>
                 <tr><td class="px-3 py-2">API authentication</td><td class="px-3 py-2 font-mono">token</td></tr>
                 <tr><td class="px-3 py-2">Max characters per request</td><td class="px-3 py-2 font-mono">4000</td></tr>
                 <tr><td class="px-3 py-2">Engine</td><td class="px-3 py-2 font-mono">audio.cpp</td></tr>
-                <tr><td class="px-3 py-2">GGUF repository / file</td><td class="px-3 py-2 font-mono">AfriSpeech/africa-tts · gguf/africa-tts-q8_0.gguf</td></tr>
+                <tr><td class="px-3 py-2">Model / GGUF file</td><td class="px-3 py-2 font-mono">40M Turbo · AfriSpeech/africa-tts-40m · gguf/africa-tts-40m-q8_0.gguf</td></tr>
                 <tr><td class="px-3 py-2">audio.cpp backend</td><td class="px-3 py-2 font-mono">auto</td></tr>
                 <tr><td class="px-3 py-2">Temperature</td><td class="px-3 py-2 font-mono">0.3</td></tr>
                 <tr><td class="px-3 py-2">Threads</td><td class="px-3 py-2 font-mono">0 (auto)</td></tr>
@@ -450,18 +563,18 @@ africa-tts-server hardware benchmark`;
   <section class="bg-forest-900 text-white py-14 sm:py-16">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
       <div>
-        <h2 class="text-2xl font-bold mb-2">Ready to run Africa-TTS Server?</h2>
+        <h2 class="text-2xl font-bold mb-2">Ready to build with Africa-TTS?</h2>
         <p class="max-w-xl text-white/80 leading-relaxed text-sm">
-          Start with Africa TTS Turbo and the standard model, request the free unlimited
-          commercial licence, or talk to us about managed API hosting.
+          Install the Python package, choose an offline/native runtime for your devices, request the
+          free unlimited commercial licence, or talk to us about managed API hosting.
         </p>
       </div>
       <div class="flex flex-wrap gap-3">
-        <a href="/access?type=commercial" class="inline-flex items-center rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-forest-800 hover:bg-forest-50 transition-colors">
-          Request commercial licence
+        <a href="#quickstart" class="inline-flex items-center rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-forest-800 hover:bg-forest-50 transition-colors">
+          Quick start
         </a>
-        <a href="/licensing" class="inline-flex items-center rounded-full border border-white/40 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors">
-          View licensing
+        <a href="/access?type=commercial" class="inline-flex items-center rounded-full border border-white/40 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors">
+          Request commercial licence
         </a>
       </div>
     </div>

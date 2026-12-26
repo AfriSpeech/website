@@ -2,45 +2,63 @@
 const year = new Date().getFullYear();
 ---
 
-<div id="t4-footnav" class="bg-forest-900 text-white/80 border-t border-forest-800">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-sm">
-      <div class="md:col-span-2">
-        <p class="font-semibold text-white mb-2">AfriSpeech</p>
-        <p class="max-w-md leading-relaxed">
-          Open-source speech and phoneme tools for African languages, built by AfriSpeech in Malawi.
+<footer id="t4-footer" class="border-t border-forest-100 bg-forest-50">
+  <div id="t4-footnav" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-12 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <a href="/" class="inline-flex items-center gap-3" aria-label="AfriSpeech home">
+          <img src="/images/afrispeech-emblem.svg" alt="" width="135" height="94" class="h-11 w-auto" />
+          <span class="font-display text-2xl font-bold tracking-tight text-forest-900">AfriSpeech</span>
+        </a>
+        <p class="mt-5 max-w-sm text-sm leading-relaxed text-ink-600">
+          Open speech and language infrastructure for African languages — built in Malawi, made to
+          run anywhere.
         </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="/docs" class="inline-flex items-center gap-2 rounded-full bg-forest-700 px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-forest-800">
+            Read the docs
+            <span class="flex h-6 w-6 items-center justify-center rounded-full bg-white text-forest-700">&rarr;</span>
+          </a>
+          <a href="https://github.com/AfriSpeech" target="_blank" rel="noopener" class="inline-flex items-center rounded-full border border-forest-200 px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-forest-800 transition-colors hover:bg-white">
+            GitHub
+          </a>
+        </div>
       </div>
-      <div>
-        <p class="font-semibold text-white mb-3">Flagship</p>
-        <ul class="space-y-2">
-          <li><a href="/africa-tts" class="hover:text-forest-300 transition-colors">Africa-TTS</a></li>
-          <li><a href="/docs" class="hover:text-forest-300 transition-colors">Docs</a></li>
-          <li><a href="/licensing" class="hover:text-forest-300 transition-colors">Licensing</a></li>
+
+      <div class="md:col-span-2">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-forest-700">Product</p>
+        <ul class="mt-5 space-y-3 text-sm text-ink-600">
+          <li><a href="/africa-tts" class="transition-colors hover:text-forest-800">Africa-TTS</a></li>
+          <li><a href="/africa-g2p" class="transition-colors hover:text-forest-800">Africa-G2P</a></li>
+          <li><a href="/docs" class="transition-colors hover:text-forest-800">Documentation</a></li>
+          <li><a href="/licensing" class="transition-colors hover:text-forest-800">Licensing</a></li>
         </ul>
       </div>
-      <div>
-        <p class="font-semibold text-white mb-3">More</p>
-        <ul class="space-y-2">
-          <li><a href="/models" class="hover:text-forest-300 transition-colors">Models</a></li>
-          <li><a href="/datasets" class="hover:text-forest-300 transition-colors">Datasets</a></li>
-          <li><a href="/projects" class="hover:text-forest-300 transition-colors">Projects</a></li>
-          <li><a href="/blog" class="hover:text-forest-300 transition-colors">Blog</a></li>
-          <li><a href="/community" class="hover:text-forest-300 transition-colors">Community</a></li>
+
+      <div class="md:col-span-2">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-forest-700">Explore</p>
+        <ul class="mt-5 space-y-3 text-sm text-ink-600">
+          <li><a href="/models" class="transition-colors hover:text-forest-800">Models</a></li>
+          <li><a href="/datasets" class="transition-colors hover:text-forest-800">Datasets</a></li>
+          <li><a href="/projects" class="transition-colors hover:text-forest-800">Projects</a></li>
+          <li><a href="/blog" class="transition-colors hover:text-forest-800">Blog</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-3">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-forest-700">Community</p>
+        <ul class="mt-5 space-y-3 text-sm text-ink-600">
+          <li><a href="/about" class="transition-colors hover:text-forest-800">About AfriSpeech</a></li>
+          <li><a href="/community" class="transition-colors hover:text-forest-800">Community</a></li>
+          <li><a href="/terms" class="transition-colors hover:text-forest-800">Terms</a></li>
+          <li><a href="#top" class="transition-colors hover:text-forest-800">Back to top &uarr;</a></li>
         </ul>
       </div>
     </div>
-  </div>
-</div>
 
-<footer id="t4-footer" class="bg-forest-950 text-white/70">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+    <div class="mt-14 flex flex-col gap-4 border-t border-forest-100 pt-6 text-xs text-ink-500 sm:flex-row sm:items-center sm:justify-between">
       <p>&copy; {year} AfriSpeech. Open source for African languages.</p>
-      <div class="flex items-center gap-6">
-        <a href="https://github.com/AfriSpeech" target="_blank" rel="noopener" class="hover:text-forest-300 transition-colors">GitHub</a>
-        <a href="#top" class="hover:text-forest-300 transition-colors">Back to top &uarr;</a>
-      </div>
+      <p>Speech, language and data infrastructure for Africa.</p>
     </div>
   </div>
 </footer>

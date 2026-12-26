@@ -13,69 +13,70 @@ const links = [
 const isActive = (href) => href === '/' ? currentPath === '/' : currentPath.startsWith(href);
 ---
 
-<header class="sticky top-0 z-40 bg-white border-b border-neutral-200 shadow-sm">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="h-[70px] flex items-center justify-between gap-6">
-      <a href="/" class="flex items-center gap-3 shrink-0 group" aria-label="AfriSpeech home">
-        <img src="/images/afrispeech-emblem.svg" alt="" width="135" height="94" class="h-9 w-auto" />
-        <span class="text-lg font-semibold tracking-tight text-forest-800 group-hover:text-forest-600 transition-colors">AfriSpeech</span>
+<header class="sticky top-0 z-40 border-b border-forest-100 bg-white/95 backdrop-blur">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex h-[78px] items-center justify-between gap-6">
+      <a href="/" class="group flex shrink-0 items-center gap-3" aria-label="AfriSpeech home">
+        <img src="/images/afrispeech-emblem.svg" alt="" width="135" height="94" class="h-10 w-auto" />
+        <span class="font-display text-xl font-bold tracking-tight text-forest-900 transition-colors group-hover:text-forest-600">AfriSpeech</span>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-8" aria-label="Main navigation">
+      <nav class="hidden items-center gap-7 lg:flex" aria-label="Main navigation">
         {links.map(link => (
           <a
             href={link.href}
             aria-current={isActive(link.href) ? 'page' : undefined}
             class:list={[
-              'text-sm font-medium transition-colors',
-              isActive(link.href) ? 'text-forest-700' : 'text-ink-600 hover:text-forest-700',
+              'relative py-2 text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors',
+              isActive(link.href) ? 'text-forest-800' : 'text-ink-500 hover:text-forest-800',
             ]}
           >
             {link.label}
+            {isActive(link.href) && <span class="absolute inset-x-0 -bottom-[29px] h-[3px] rounded-full bg-forest-600"></span>}
           </a>
         ))}
       </nav>
 
-      <div class="hidden lg:flex items-center gap-4">
-        <a href="https://github.com/AfriSpeech" target="_blank" rel="noopener" class="text-ink-500 hover:text-forest-700 transition-colors" aria-label="GitHub">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+      <div class="hidden items-center gap-4 lg:flex">
+        <a href="https://github.com/AfriSpeech" target="_blank" rel="noopener" class="text-ink-500 transition-colors hover:text-forest-700" aria-label="GitHub">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
         </a>
-        <a href="/licensing" class="inline-flex items-center px-4 py-2 rounded-full bg-forest-700 text-white text-sm font-semibold hover:bg-forest-800 transition-colors">
-          Licensing
+        <a href="/docs" class="inline-flex items-center rounded-full bg-forest-700 px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-forest-800">
+          Get started
         </a>
       </div>
 
-      <button id="af-menu-toggle" class="lg:hidden p-2 text-ink-600 hover:text-forest-700" aria-label="Open menu" aria-controls="af-offcanvas" aria-expanded="false">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
+      <button id="af-menu-toggle" class="p-2 text-ink-600 transition-colors hover:text-forest-700 lg:hidden" aria-label="Open menu" aria-controls="af-offcanvas" aria-expanded="false">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
       </button>
     </div>
   </div>
 </header>
 
-<div id="af-backdrop" class="fixed inset-0 z-50 bg-black/50 opacity-0 pointer-events-none transition-opacity duration-200 lg:hidden" aria-hidden="true"></div>
+<div id="af-backdrop" class="pointer-events-none fixed inset-0 z-50 bg-black/50 opacity-0 transition-opacity duration-200 lg:hidden" aria-hidden="true"></div>
 
-<aside id="af-offcanvas" class="fixed inset-y-0 left-0 z-[60] w-[300px] max-w-[85vw] -translate-x-full transition-transform duration-200 bg-white shadow-xl lg:hidden" aria-label="Mobile navigation">
-  <div class="flex items-center justify-between h-[70px] px-5 border-b border-neutral-200">
+<aside id="af-offcanvas" class="fixed inset-y-0 left-0 z-[60] w-[300px] max-w-[85vw] -translate-x-full bg-white shadow-xl transition-transform duration-200 lg:hidden" aria-label="Mobile navigation">
+  <div class="flex h-[78px] items-center justify-between border-b border-forest-100 px-5">
     <a href="/" class="flex items-center gap-2">
-      <img src="/images/afrispeech-emblem.svg" alt="" width="135" height="94" class="h-8 w-auto" />
-      <span class="text-base font-semibold text-forest-800">AfriSpeech</span>
+      <img src="/images/afrispeech-emblem.svg" alt="" width="135" height="94" class="h-9 w-auto" />
+      <span class="font-display text-lg font-bold text-forest-900">AfriSpeech</span>
     </a>
-    <button id="af-menu-close" class="p-2 text-ink-500 hover:text-forest-700 text-2xl leading-none" aria-label="Close menu">&times;</button>
+    <button id="af-menu-close" class="p-2 text-2xl leading-none text-ink-500 hover:text-forest-700" aria-label="Close menu">&times;</button>
   </div>
-  <nav class="px-3 py-4" aria-label="Mobile main navigation">
+  <nav class="px-3 py-5" aria-label="Mobile main navigation">
     {links.map(link => (
       <a
         href={link.href}
         class:list={[
-          'block px-4 py-3 rounded-md text-sm font-medium transition-colors',
-          isActive(link.href) ? 'bg-forest-50 text-forest-800' : 'text-ink-600 hover:bg-neutral-50 hover:text-forest-700',
+          'block rounded-xl px-4 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition-colors',
+          isActive(link.href) ? 'bg-forest-50 text-forest-800' : 'text-ink-600 hover:bg-forest-50 hover:text-forest-700',
         ]}
       >
         {link.label}
       </a>
     ))}
-    <a href="/licensing" class="block mt-4 px-4 py-3 rounded-full bg-forest-700 text-white text-sm font-semibold text-center">
-      Licensing
+    <a href="/docs" class="mt-4 block rounded-full bg-forest-700 px-4 py-3 text-center text-xs font-semibold uppercase tracking-[0.16em] text-white">
+      Get started
     </a>
   </nav>
 </aside>

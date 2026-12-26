@@ -9,12 +9,12 @@ const plans = [
     title: 'Free & Open',
     price: 'Free',
     cadence: 'for non-commercial use',
-    summary: 'Africa-TTS Server and every Africa-TTS model, including Africa TTS Turbo, are free to download, inspect and run for non-commercial use.',
+    summary: 'Africa-TTS and every Africa-TTS model, including Africa TTS Turbo, are free to download, inspect and run for non-commercial use.',
     includes: [
-      'Open Africa-TTS Server with local GUI and HTTP API',
+      'Africa-TTS Python package and CLI',
       'Standard and Africa TTS Turbo models, with GGUF builds',
-      'The native audio.cpp runtime adapter',
-      'Custom voices, analytics and local settings',
+      'Native audio.cpp C API and CLI; optional local server with GUI and HTTP API',
+      'Voice cloning, streaming and open G2P front ends',
       'Research, education, community and public-interest projects',
     ],
     audience: 'Best for developers, researchers, NGOs and public-sector teams.',
@@ -155,7 +155,7 @@ const plans = [
             <a href="https://huggingface.co/AfriSpeech/africa-tts" target="_blank" rel="noopener noreferrer" class="font-semibold text-forest-700 underline underline-offset-4">the standard model</a>
             and
             <a href="https://huggingface.co/AfriSpeech/africa-tts-40m" target="_blank" rel="noopener noreferrer" class="font-semibold text-forest-700 underline underline-offset-4">Africa TTS Turbo</a>
-            — then install Africa-TTS Server and select the model in <strong>Settings</strong>.
+            — then install <code class="rounded bg-neutral-100 px-1 text-xs text-forest-800">africa-tts</code> or use the native GGUF/audio.cpp path.
           </li>
           <li>
             Give appropriate credit to AfriSpeech, link to the
@@ -165,7 +165,7 @@ const plans = [
         </ol>
         <p class="mt-3 text-sm text-ink-500">
           Full setup instructions are in the
-          <a href="/docs" class="font-semibold text-forest-700 underline underline-offset-4">Africa-TTS Server documentation</a>.
+          <a href="/docs" class="font-semibold text-forest-700 underline underline-offset-4">Africa-TTS documentation</a>.
         </p>
       </div>
     </div>

@@ -513,7 +513,7 @@ export async function sendCommercialLicenceEmail(application) {
       `<p><strong>Get started:</strong> download the models from Hugging Face — ` +
       `<a href="https://huggingface.co/AfriSpeech/africa-tts">the standard model</a> and ` +
       `<a href="https://huggingface.co/AfriSpeech/africa-tts-40m">Africa TTS Turbo</a> — then install ` +
-      `Africa-TTS Server and select the model in <strong>Settings</strong>.</p>` +
+      `<code>pip install africa-tts</code> or use the native GGUF/audio.cpp path in the <a href="${escapeHtml(DOCS_URL)}">documentation</a>.</p>` +
       `<p><a href="${escapeHtml(DOCS_URL)}" style="display:inline-block;background:#1B4332;color:#ffffff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:700">Read the setup docs</a></p>` +
       `<p>Use is subject to the <a href="${escapeHtml(termsUrl)}">Terms of Use</a> and the summary at <a href="${escapeHtml(licenseUrl)}">${escapeHtml(licenseUrl)}</a>. Keep this email as confirmation of your licence.</p>` +
       `<p>— The AfriSpeech team</p>`,
@@ -527,16 +527,15 @@ export async function sendTrialApprovalEmail(application) {
 
   return sendBrevoEmail({
     to: [{ email: application.email, name: application.requesterName }],
-    subject: 'Your Africa-TTS Server trial has been approved',
+    subject: 'Your Africa-TTS commercial licence has been approved',
     htmlContent:
       `<p>Hi ${escapeHtml(application.requesterName)},</p>` +
-      `<p>Your free one-year trial for <strong>Africa-TTS Server</strong> has been approved for ${escapeHtml(application.organization)}.</p>` +
+      `<p>Your <strong>Africa-TTS commercial licence</strong> has been approved for ${escapeHtml(application.organization)}.</p>` +
       `<p><strong>Trial period:</strong> ${escapeHtml(fromDate)} to ${escapeHtml(toDate)} (one year, free)</p>` +
-      `<p><strong>Included:</strong> the open Africa-TTS 110M GGUF model, audio.cpp runtime adapter, local GUI, HTTP API, voice library and setup documentation.</p>` +
-      `<p><strong>Not included:</strong> the commercial 40M model. It is shared separately with paid customers.</p>` +
-      `<p><strong>Scope:</strong> trial use of Africa-TTS Server for commercial projects. Does not permit API inference resale.</p>` +
-      `<p><a href="${escapeHtml(setupUrl)}" style="display:inline-block;background:#1B4332;color:#ffffff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:700">Set up Africa-TTS Server</a></p>` +
-      `<p>Install Africa-TTS Server, run the audiocpp_cli binary with the public GGUF model, then open the local app. Full instructions, including API examples, are in the <a href="${escapeHtml(DOCS_URL)}">documentation</a>.</p>` +
+      `<p><strong>Included:</strong> commercial use of every Africa-TTS model, including the standard 110M model and 40M Turbo, under CC-BY-4.0. The Python package, native GGUF/C API, mobile bundles and optional local server are all covered.</p>` +
+      `<p><strong>Scope:</strong> use in products, workflows, hosted services and internal tools. Give appropriate credit to AfriSpeech, link to the licence and keep attribution notices.</p>` +
+      `<p><a href="${escapeHtml(setupUrl)}" style="display:inline-block;background:#1B4332;color:#ffffff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:700">Set up Africa-TTS</a></p>` +
+      `<p>Install <code>africa-tts</code> with pip, or use the native GGUF/C API for offline and in-process apps. Full instructions are in the <a href="${escapeHtml(DOCS_URL)}">documentation</a>.</p>` +
       `<p><strong>Languages requested:</strong> ${escapeHtml(application.languageNames.join(', '))}</p>` +
       `<p>Please keep this email as your trial confirmation. The trial starts on ${escapeHtml(fromDate)} and ends on ${escapeHtml(toDate)}.</p>` +
       `<p>— The AfriSpeech team</p>`,

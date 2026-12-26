@@ -4,7 +4,7 @@ import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
 ---
 
-<Base title="Africa-TTS" description="Text-to-speech for 92 African languages and English, with experimental coverage for hundreds more. Open source, CPU-first, with dedicated deployments available on request.">
+<Base title="Africa-TTS" description="Open text-to-speech for 92 African languages and English: Python package, native GGUF/C API, mobile bundles and an optional local server. CPU-first and offline-ready.">
   <Navigation slot="nav" />
 
   <section class="bg-white border-b border-neutral-200 pt-20 pb-14 sm:pt-24 sm:pb-16">
@@ -12,8 +12,8 @@ import Footer from '../components/Footer.astro';
       <p class="font-mono text-xs uppercase tracking-[0.2em] text-forest-600 mb-4">Flagship / Speech</p>
       <h1 class="text-3xl sm:text-4xl font-bold text-forest-800 tracking-tight mb-4">Africa-TTS</h1>
       <p class="max-w-2xl text-lg text-ink-500 leading-relaxed">
-        Text-to-speech for 92 African languages and English, with experimental coverage for hundreds more.
-        Built on Pocket TTS, open source, and fast enough to run on an ordinary CPU.
+        Open text-to-speech for 92 African languages and English, with experimental coverage for hundreds more.
+        Start with <code class="rounded bg-forest-50 px-1.5 py-0.5 text-sm text-forest-800">pip install africa-tts</code>, embed the native GGUF/C API, or run it offline on a device — CPU-first and built on Pocket TTS.
       </p>
     </div>
   </section>
@@ -25,7 +25,7 @@ import Footer from '../components/Footer.astro';
           <h2 class="text-2xl font-bold text-forest-800 mb-3">Hear Africa-TTS in your browser</h2>
 <p class="text-ink-600 leading-relaxed">
           Type text, choose a language from the full Africa TTS demo catalogue, and generate audio with the
-          official model server. Trained languages include examples from the official demo; experimental
+          Africa-TTS model. Trained languages include examples from the official demo; experimental
           languages start blank because you can enter your own text.
         </p>
       </div>
@@ -126,8 +126,8 @@ import Footer from '../components/Footer.astro';
           used to clone a voice.
         </p>
         <p class="text-ink-600 leading-relaxed mb-6">
-          The model runs on CPU or GPU through the audio.cpp GGUF runtime, with local voice prompts
-          and a self-contained server app for running it on your own machine.
+          Use the Python package with PyTorch, embed the native audio.cpp C API with GGUF for offline
+          and in-process apps, or run the optional local server when you need a GUI or HTTP API.
         </p>
         <div class="flex flex-wrap gap-5 text-sm font-semibold">
           <a href="https://github.com/AfriSpeech/africa-tts" target="_blank" rel="noopener" class="text-forest-700 hover:underline underline-offset-4">GitHub &rarr;</a>
@@ -160,7 +160,7 @@ import Footer from '../components/Footer.astro';
       </div>
       <div class="p-6 border border-neutral-200 rounded-md">
         <h3 class="font-semibold text-forest-800 mb-2">Deployable</h3>
-        <p class="text-sm text-ink-600 leading-relaxed">OpenAI-compatible server, streaming, Docker and Modal support.</p>
+        <p class="text-sm text-ink-600 leading-relaxed">Python, native C API/GGUF, mobile bundles, streaming and an optional OpenAI-compatible server.</p>
       </div>
     </div>
   </section>
