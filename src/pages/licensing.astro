@@ -75,24 +75,36 @@ const plans = [
 
   <section class="bg-white border-b border-neutral-200 py-8 sm:py-10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="rounded-md bg-forest-900 p-6 text-white sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <div>
-          <h2 class="text-2xl font-bold text-white mb-2">One free licence for every model, under CC-BY-4.0</h2>
-          <p class="max-w-3xl text-white leading-relaxed">
-            Request once and receive an unlimited commercial licence under Creative Commons
-            Attribution 4.0 International (CC-BY-4.0) covering all Africa-TTS models, including
-            Africa TTS Turbo. Our team reviews each request; once approved, your licence reference
-            arrives by email. There are no fees or per-model charges. Give appropriate credit to
-            AfriSpeech and link to the licence as required by CC-BY-4.0.
-          </p>
+      <div class="rounded-md bg-forest-900 p-6 text-white sm:p-8">
+        <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <div class="max-w-2xl">
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mb-3 leading-tight">One free licence for every model, under CC-BY-4.0</h2>
+            <p class="text-white/80 leading-relaxed">
+              Request once. Unlimited commercial use across every Africa-TTS model.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3 shrink-0">
+            <a href="/access?type=commercial" class="inline-flex items-center rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-forest-800 hover:bg-forest-50 transition-colors">
+              Request commercial licence
+            </a>
+            <a href="/docs" class="inline-flex items-center rounded-full border border-white/40 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors">
+              Setup docs
+            </a>
+          </div>
         </div>
-        <div class="flex flex-wrap gap-3 shrink-0">
-          <a href="/access?type=commercial" class="inline-flex items-center rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-forest-800 hover:bg-forest-50 transition-colors">
-            Request commercial licence
-          </a>
-          <a href="/docs" class="inline-flex items-center rounded-full border border-white/40 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors">
-            Setup docs
-          </a>
+        <div class="mt-7 grid gap-3 sm:grid-cols-3">
+          <div class="rounded-md border border-white/10 bg-white/5 p-4">
+            <p class="text-sm font-semibold text-white">Every model included</p>
+            <p class="mt-1 text-sm text-white/70">Africa-TTS and Africa TTS Turbo included.</p>
+          </div>
+          <div class="rounded-md border border-white/10 bg-white/5 p-4">
+            <p class="text-sm font-semibold text-white">Reviewed by our team</p>
+            <p class="mt-1 text-sm text-white/70">Licence reference by email once approved.</p>
+          </div>
+          <div class="rounded-md border border-white/10 bg-white/5 p-4">
+            <p class="text-sm font-semibold text-white">CC-BY-4.0</p>
+            <p class="mt-1 text-sm text-white/70">Credit AfriSpeech and link to the licence.</p>
+          </div>
         </div>
       </div>
     </div>
